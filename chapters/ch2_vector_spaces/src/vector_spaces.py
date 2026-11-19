@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Callable
+
+import matplotlib.pyplot as plt
 import numpy as np
 
 
@@ -108,8 +111,9 @@ def unit_ball_r2(ord: float | str = 2, num_points: int = 361) -> tuple[np.ndarra
 
 def change_of_basis_matrix(B_cols: np.ndarray, S_cols: np.ndarray, tol: float = 1e-10) -> np.ndarray:
     """
-    Tìm ma trận chuyển P(B -> S) bằng phép biến đổi hàng trên [B_cols | S_cols] -> [I | A],
-    sao cho [u]_B = A @ [u]_S (với B_cols, S_cols là các ma trận cột cơ sở trong cùng hệ tọa độ).
+    Tìm ma trận A từ phép biến đổi hàng (B_cols | S_cols) -> (I | A).
+    Quy ước tọa độ là [u]_B = A @ [u]_S, với B_cols và S_cols là các ma trận
+    cột cơ sở trong cùng hệ tọa độ.
     """
     B = np.array(B_cols, dtype=float)
     S = np.array(S_cols, dtype=float)
@@ -259,9 +263,6 @@ def orthogonal_diagonalize_symmetric(A: np.ndarray, tol: float = 1e-10) -> tuple
         if not matched:
             eigvals_clean.append(float(rt))
 
-    if len(eigvals_clean) < n:
-        eigvals_clean = [float(x) for x in np.real(raw_roots)]
-
     ortho_cols: list[np.ndarray] = []
     diag_vals: list[float] = []
     visited_vals: list[float] = []
@@ -375,3 +376,29 @@ def pca_from_scratch(X: np.ndarray, k: int) -> tuple[np.ndarray, np.ndarray, np.
     components = P_sorted[:, :k]
     X_proj = centered @ components
     return X_proj, components, eigvals_sorted[:k]
+
+
+def plot_unit_balls_r2(
+    ords: list[float | str] | None = None,
+    save_path: str | Path | None = None,
+    num_points: int = 361,
+) -> plt.Figure:
+    """Vẽ biên các hình cầu đơn vị trong R^2 theo những chuẩn được chọn."""
+    if ords is None:
+        ords = [1.0, 2.0, 4.0, "inf"]
+
+    fig, ax = plt.subplots()
+    for ord_val in ords:
+        xs, ys = unit_ball_r2(ord=ord_val, num_points=num_points)
+        ord_label = str(ord_val) if isinstance(ord_val, str) else f"{ord_val:g}"
+        ax.plot(xs, ys, label=f"||x||_{ord_label}")
+
+    ax.set_aspect("equal")
+    ax.set_xlabel("x_1")
+    ax.set_ylabel("x_2")
+    ax.legend()
+
+    if save_path is not None:
+        fig.savefig(save_path, bbox_inches="tight")
+
+    return fig

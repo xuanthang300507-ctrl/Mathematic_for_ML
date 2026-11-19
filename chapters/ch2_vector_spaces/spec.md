@@ -1,5 +1,5 @@
 # Spec: Chương 2 – Không gian vector, Ánh xạ tuyến tính, Chéo hóa trực giao & Cholesky
-
+> **Ghi chú quy ước đổi cơ sở:** Thuật toán biến đổi hàng trên ma trận ghép $(B^* \mid S^*) \to (I \mid A)$ trả về ma trận $A$ thỏa mãn hệ thức tọa độ $[u]_B = A \cdot [u]_S$ (với $B^*, S^*$ là ma trận cột biểu diễn các vector cơ sở $B$ và $S$ trong cùng hệ quy chiếu chuẩn). Khi vấn đáp hoặc đối chiếu với tài liệu khác, cần nêu rõ chiều biến đổi của $[u]_B = A \cdot [u]_S$ để tránh nhầm lẫn ký hiệu $P(B \to S)$ và $P(S \to B)$.
 ## 1. Mục tiêu
 Cài đặt đầy đủ các nội dung trọng tâm Chương 2 bằng Python/NumPy/SciPy/Matplotlib cho kích thước/số chiều tổng quát (không hardcode một kích thước cố định):
 1. Độc lập tuyến tính, hạng hệ vector, trích cơ sở, số chiều.

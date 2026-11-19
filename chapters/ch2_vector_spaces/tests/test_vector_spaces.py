@@ -1,3 +1,6 @@
+from pathlib import Path
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from scipy.linalg import null_space
@@ -16,6 +19,7 @@ from chapters.ch2_vector_spaces.src.vector_spaces import (
     matrix_power_via_diag,
     orthogonal_diagonalize_symmetric,
     pca_from_scratch,
+    plot_unit_balls_r2,
     unit_ball_r2,
     vector_norm,
 )
@@ -132,3 +136,52 @@ def test_pca_from_scratch():
     assert comps.shape == (3, 2)
     assert np.allclose(comps.T @ comps, np.eye(2), atol=1e-7)
     assert var_k[0] >= var_k[1]
+
+
+def test_lecture_example_gram_schmidt_r3():
+    A = np.array([[1.0, 1.0, 1.0], [1.0, 1.0, 0.0], [0.0, 1.0, 1.0]])
+    Q = gram_schmidt_orthonormal(A).T
+    q_ref, _ = np.linalg.qr(A.T)
+
+    assert np.allclose(Q.T @ Q, np.eye(3), atol=1e-8)
+    assert np.allclose(Q @ Q.T, q_ref @ q_ref.T, atol=1e-8)
+
+
+def test_lecture_example_orthogonal_diag_matrix_b():
+    B = np.array([[3.0, -2.0, 0.0], [-2.0, 3.0, 0.0], [0.0, 0.0, 5.0]])
+    P, D = orthogonal_diagonalize_symmetric(B)
+
+    assert np.allclose(P.T @ P, np.eye(3), atol=1e-8)
+    assert np.allclose(P @ D @ P.T, B, atol=1e-8)
+    assert np.isclose(np.trace(B), 11.0)
+    assert np.isclose(np.linalg.det(B), 25.0)
+
+
+def test_hermitian_cholesky_and_zero_leading_minor():
+    H = np.array([[4 + 0j, 1 - 1j], [1 + 1j, 3 + 0j]])
+    assert is_positive_definite_sylvester(H) is True
+    L = cholesky_decompose(H)
+    assert np.allclose(L @ L.conj().T, H, atol=1e-8)
+
+    zero_leading_minor = np.array([[0.0, 1.0], [1.0, 0.0]])
+    assert is_positive_definite_sylvester(zero_leading_minor) is False
+    with pytest.raises(ValueError):
+        cholesky_decompose(zero_leading_minor)
+
+
+def test_plot_unit_balls_r2():
+    image_path = Path("chapters/ch2_vector_spaces/.tmp_unit_balls.png")
+    fig: plt.Figure | None = None
+    try:
+        fig = plot_unit_balls_r2(
+            ords=[1, 2, 4, "inf"],
+            save_path=image_path,
+            num_points=64,
+        )
+
+        assert image_path.exists()
+        assert image_path.stat().st_size > 0
+    finally:
+        if fig is not None:
+            plt.close(fig)
+        image_path.unlink(missing_ok=True)
