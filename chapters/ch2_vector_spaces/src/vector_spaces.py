@@ -1,0 +1,377 @@
+from __future__ import annotations
+
+from typing import Callable
+import numpy as np
+
+
+def matrix_rank_rows(vectors: np.ndarray, tol: float = 1e-10) -> int:
+    """Tính hạng của hệ vector (mỗi hàng là một vector) bằng khử Gauss về bậc thang."""
+    M = np.array(vectors, dtype=float, copy=True)
+    if M.ndim == 1:
+        M = M.reshape(1, -1)
+    if M.ndim != 2:
+        raise ValueError("Đầu vào phải là mảng 1D hoặc 2D.")
+    rows, cols = M.shape
+    r = 0
+    for c in range(cols):
+        pivot_row = None
+        for i in range(r, rows):
+            if abs(M[i, c]) > tol:
+                pivot_row = i
+                break
+        if pivot_row is None:
+            continue
+        if pivot_row != r:
+            M[[r, pivot_row]] = M[[pivot_row, r]]
+        pivot_val = M[r, c]
+        M[r, c:] = M[r, c:] / pivot_val
+        for i in range(rows):
+            if i != r and abs(M[i, c]) > tol:
+                M[i, c:] = M[i, c:] - M[i, c] * M[r, c:]
+        r += 1
+        if r == rows:
+            break
+    return r
+
+
+def is_linearly_independent(vectors: np.ndarray, tol: float = 1e-10) -> bool:
+    """Kiểm tra hệ vector (mỗi hàng là 1 vector) có độc lập tuyến tính hay không."""
+    V = np.array(vectors, dtype=float)
+    if V.ndim != 2 or V.shape[0] == 0:
+        raise ValueError("Cần hệ vector 2D không rỗng.")
+    m, _ = V.shape
+    return matrix_rank_rows(V, tol=tol) == m
+
+
+def extract_basis_and_dim(spanning_set: np.ndarray, tol: float = 1e-10) -> tuple[np.ndarray, int]:
+    """Trích một cơ sở độc lập tuyến tính từ tập sinh (mỗi hàng là 1 vector) và trả về số chiều."""
+    S = np.array(spanning_set, dtype=float)
+    if S.ndim != 2:
+        raise ValueError("Tập sinh phải là mảng 2D.")
+    basis: list[np.ndarray] = []
+    current_rank = 0
+    for vec in S:
+        candidate = np.vstack(basis + [vec]) if basis else vec.reshape(1, -1)
+        new_rank = matrix_rank_rows(candidate, tol=tol)
+        if new_rank > current_rank:
+            basis.append(vec.astype(float, copy=True))
+            current_rank = new_rank
+    if not basis:
+        return np.empty((0, S.shape[1]), dtype=float), 0
+    return np.array(basis, dtype=float), len(basis)
+
+
+def vector_norm(x: np.ndarray, ord: float | str = 2) -> float:
+    """Tính chuẩn vector ||x||_2, ||x||_inf, hoặc ||x||_p (p >= 1)."""
+    v = np.asarray(x, dtype=float).ravel()
+    if v.size == 0:
+        raise ValueError("Vector không được rỗng.")
+    if ord == "inf" or ord == np.inf:
+        return float(np.max(np.abs(v)))
+    if isinstance(ord, (int, float)):
+        if ord == 2:
+            return float(np.sqrt(np.sum(v * v)))
+        if ord < 1:
+            raise ValueError("Bậc chuẩn p phải >= 1 để đảm bảo tính chuẩn.")
+        return float(np.sum(np.abs(v) ** ord) ** (1.0 / ord))
+    raise ValueError("Tham số ord không hợp lệ.")
+
+
+def frobenius_norm(A: np.ndarray) -> float:
+    """Tính chuẩn Frobenius ||A||_F = sqrt(sum |a_ij|^2)."""
+    M = np.asarray(A)
+    if M.ndim != 2:
+        raise ValueError("Đầu vào phải là ma trận 2D.")
+    return float(np.sqrt(np.sum(np.abs(M) ** 2)))
+
+
+def unit_ball_r2(ord: float | str = 2, num_points: int = 361) -> tuple[np.ndarray, np.ndarray]:
+    """Sinh tọa độ biên hình cầu đơn vị {x in R^2 : ||x|| <= 1} theo chuẩn 2, inf hoặc p."""
+    if num_points < 8:
+        raise ValueError("num_points phải >= 8.")
+    if ord == "inf" or ord == np.inf:
+        xs = np.array([1.0, 1.0, -1.0, -1.0, 1.0])
+        ys = np.array([1.0, -1.0, -1.0, 1.0, 1.0])
+        return xs, ys
+    if isinstance(ord, (int, float)):
+        if ord == 2:
+            theta = np.linspace(0.0, 2.0 * np.pi, num_points)
+            return np.cos(theta), np.sin(theta)
+        if ord < 1:
+            raise ValueError("Bậc chuẩn p phải >= 1.")
+        theta = np.linspace(0.0, 2.0 * np.pi, num_points)
+        c, s = np.cos(theta), np.sin(theta)
+        denom = (np.abs(c) ** ord + np.abs(s) ** ord) ** (1.0 / ord)
+        return c / denom, s / denom
+    raise ValueError("Tham số ord không hợp lệ.")
+
+
+def change_of_basis_matrix(B_cols: np.ndarray, S_cols: np.ndarray, tol: float = 1e-10) -> np.ndarray:
+    """
+    Tìm ma trận chuyển P(B -> S) bằng phép biến đổi hàng trên [B_cols | S_cols] -> [I | A],
+    sao cho [u]_B = A @ [u]_S (với B_cols, S_cols là các ma trận cột cơ sở trong cùng hệ tọa độ).
+    """
+    B = np.array(B_cols, dtype=float)
+    S = np.array(S_cols, dtype=float)
+    if B.ndim != 2 or S.ndim != 2 or B.shape != S.shape or B.shape[0] != B.shape[1]:
+        raise ValueError("B_cols và S_cols phải là hai ma trận vuông cùng kích thước n x n.")
+    n = B.shape[0]
+    if matrix_rank_rows(B.T, tol=tol) < n or matrix_rank_rows(S.T, tol=tol) < n:
+        raise ValueError("Ít nhất một hệ cột không phải cơ sở đầy đủ (phụ thuộc tuyến tính).")
+
+    aug = np.hstack([B.copy(), S.copy()])
+    for col in range(n):
+        pivot_row = col + int(np.argmax(np.abs(aug[col:, col])))
+        if abs(aug[pivot_row, col]) <= tol:
+            raise ValueError("Gặp pivot suy biến khi đổi cơ sở.")
+        if pivot_row != col:
+            aug[[col, pivot_row]] = aug[[pivot_row, col]]
+        pivot = aug[col, col]
+        aug[col, :] = aug[col, :] / pivot
+        for r in range(n):
+            if r != col:
+                aug[r, :] = aug[r, :] - aug[r, col] * aug[col, :]
+
+    A = aug[:, n:]
+    return A
+
+
+def gram_schmidt_orthonormal(vectors: np.ndarray, tol: float = 1e-10) -> np.ndarray:
+    """
+    Trực chuẩn hóa hệ vector độc lập tuyến tính (mỗi hàng là 1 vector) bằng Gram-Schmidt.
+    Trả về ma trận Q kích thước (k, d) với các hàng trực chuẩn.
+    """
+    V = np.array(vectors, dtype=float)
+    if V.ndim != 2 or V.shape[0] == 0:
+        raise ValueError("Đầu vào phải là mảng 2D không rỗng.")
+    Q_rows: list[np.ndarray] = []
+    for v in V:
+        proj = np.zeros_like(v, dtype=float)
+        for q in Q_rows:
+            proj = proj + float(np.dot(v, q)) * q
+        u = v - proj
+        norm_u = vector_norm(u, ord=2)
+        if norm_u <= tol:
+            raise ValueError("Hệ vector phụ thuộc tuyến tính hoặc suy biến.")
+        Q_rows.append(u / norm_u)
+    return np.array(Q_rows, dtype=float)
+
+
+def linear_map_standard_matrix(f: Callable[[np.ndarray], np.ndarray], dim_in: int) -> np.ndarray:
+    """Lập ma trận biểu diễn ánh xạ tuyến tính f: R^n -> R^m trong cơ sở chính tắc (dạng cột)."""
+    if dim_in <= 0:
+        raise ValueError("dim_in phải dương.")
+    cols: list[np.ndarray] = []
+    for j in range(dim_in):
+        e_j = np.zeros(dim_in, dtype=float)
+        e_j[j] = 1.0
+        img = np.asarray(f(e_j), dtype=float).ravel()
+        cols.append(img)
+    return np.column_stack(cols)
+
+
+def image_and_kernel_basis(A: np.ndarray, tol: float = 1e-10) -> tuple[np.ndarray, np.ndarray]:
+    """
+    Với ma trận A kích thước (m, n) ứng với ánh xạ tuyến tính R^n -> R^m:
+    - Trả về cơ sở Im(A) (các cột độc lập của A, shape (m, r))
+    - Trả về cơ sở Ker(A) (các vector nghiệm của Ax = 0, shape (n, k))
+    Thỏa mãn dim(Im A) + dim(Ker A) = n.
+    """
+    M = np.array(A, dtype=float, copy=True)
+    if M.ndim != 2:
+        raise ValueError("A phải là ma trận 2D.")
+    m, n = M.shape
+
+    im_cols: list[np.ndarray] = []
+    current_rank = 0
+    for j in range(n):
+        col_vec = M[:, j]
+        cand = np.column_stack(im_cols + [col_vec]) if im_cols else col_vec.reshape(-1, 1)
+        rk = matrix_rank_rows(cand.T, tol=tol)
+        if rk > current_rank:
+            im_cols.append(col_vec)
+            current_rank = rk
+    im_basis = np.column_stack(im_cols) if im_cols else np.empty((m, 0), dtype=float)
+
+    rref = M.copy()
+    pivot_cols: list[int] = []
+    row = 0
+    for col in range(n):
+        if row >= m:
+            break
+        piv = row + int(np.argmax(np.abs(rref[row:, col])))
+        if abs(rref[piv, col]) <= tol:
+            continue
+        if piv != row:
+            rref[[row, piv]] = rref[[piv, row]]
+        rref[row, :] = rref[row, :] / rref[row, col]
+        for r in range(m):
+            if r != row and abs(rref[r, col]) > tol:
+                rref[r, :] = rref[r, :] - rref[r, col] * rref[row, :]
+        pivot_cols.append(col)
+        row += 1
+
+    free_cols = [c for c in range(n) if c not in pivot_cols]
+    ker_vecs: list[np.ndarray] = []
+    for fc in free_cols:
+        vec = np.zeros(n, dtype=float)
+        vec[fc] = 1.0
+        for r_idx, p_col in enumerate(pivot_cols):
+            vec[p_col] = -rref[r_idx, fc]
+        ker_vecs.append(vec)
+
+    ker_basis = np.column_stack(ker_vecs) if ker_vecs else np.empty((n, 0), dtype=float)
+    return im_basis, ker_basis
+
+
+def change_linear_map_basis(A: np.ndarray, P_cols: np.ndarray) -> np.ndarray:
+    """Đổi cơ sở cho ma trận tự đồng cấu A trên không gian n chiều: A' = P^{-1} A P."""
+    M = np.asarray(A, dtype=float)
+    P = np.asarray(P_cols, dtype=float)
+    if M.ndim != 2 or M.shape[0] != M.shape[1] or P.shape != M.shape:
+        raise ValueError("A và P phải là ma trận vuông cùng kích thước.")
+    P_inv = np.linalg.inv(P)
+    return P_inv @ M @ P
+
+
+def orthogonal_diagonalize_symmetric(A: np.ndarray, tol: float = 1e-10) -> tuple[np.ndarray, np.ndarray]:
+    """
+    Chéo hóa trực giao ma trận đối xứng thực A (kích thước n x n):
+    Trả về (P, D) sao cho P^T P = I và A = P D P^T (tương đương P^{-1} A P = D).
+    """
+    M = np.asarray(A, dtype=float)
+    if M.ndim != 2 or M.shape[0] != M.shape[1]:
+        raise ValueError("Ma trận phải vuông.")
+    if not np.allclose(M, M.T, atol=tol):
+        raise ValueError("Ma trận phải đối xứng thực để chéo hóa trực giao.")
+
+    n = M.shape[0]
+    poly_coeffs = np.poly(M)
+    raw_roots = np.roots(poly_coeffs)
+    eigvals_clean: list[float] = []
+    for rt in np.real(raw_roots):
+        matched = False
+        for idx, existing in enumerate(eigvals_clean):
+            if abs(rt - existing) <= 1e-6:
+                eigvals_clean[idx] = 0.5 * (existing + float(rt))
+                matched = True
+                break
+        if not matched:
+            eigvals_clean.append(float(rt))
+
+    if len(eigvals_clean) < n:
+        eigvals_clean = [float(x) for x in np.real(raw_roots)]
+
+    ortho_cols: list[np.ndarray] = []
+    diag_vals: list[float] = []
+    visited_vals: list[float] = []
+
+    for lam in sorted(eigvals_clean):
+        if any(abs(lam - v) <= 1e-6 for v in visited_vals):
+            continue
+        visited_vals.append(lam)
+        _, ker = image_and_kernel_basis(M - lam * np.eye(n), tol=1e-7)
+        if ker.shape[1] == 0:
+            continue
+        q_block = gram_schmidt_orthonormal(ker.T, tol=1e-9).T
+        for c in range(q_block.shape[1]):
+            col_vec = q_block[:, c]
+            for prev in ortho_cols:
+                col_vec = col_vec - np.dot(col_vec, prev) * prev
+            nrm = vector_norm(col_vec, ord=2)
+            if nrm > 1e-9:
+                ortho_cols.append(col_vec / nrm)
+                rayleigh = float((col_vec / nrm) @ M @ (col_vec / nrm))
+                diag_vals.append(rayleigh)
+
+    if len(ortho_cols) != n:
+        raise ValueError("Không đủ vector riêng trực giao độc lập cho ma trận đầu vào.")
+
+    P = np.column_stack(ortho_cols)
+    D = np.diag(np.array(diag_vals, dtype=float))
+    return P, D
+
+
+def matrix_power_via_diag(A: np.ndarray, k: int) -> np.ndarray:
+    """Tính lũy thừa A^k (k nguyên >= 0) của ma trận đối xứng thực qua chéo hóa trực giao P D^k P^T."""
+    if not isinstance(k, (int, np.integer)) or k < 0:
+        raise ValueError("Số mũ k phải là số nguyên không âm.")
+    M = np.asarray(A, dtype=float)
+    n = M.shape[0]
+    if k == 0:
+        return np.eye(n, dtype=float)
+    P, D = orthogonal_diagonalize_symmetric(M)
+    d_pow = np.diag(np.diag(D) ** k)
+    return P @ d_pow @ P.T
+
+
+def is_positive_definite_sylvester(A: np.ndarray, tol: float = 1e-12) -> bool:
+    """Kiểm tra ma trận đối xứng/Hermitian xác định dương bằng tiêu chuẩn định thức con chính Sylvester."""
+    M = np.asarray(A)
+    if M.ndim != 2 or M.shape[0] != M.shape[1]:
+        raise ValueError("Ma trận phải vuông.")
+    if not np.allclose(M, M.conj().T, atol=tol):
+        return False
+    n = M.shape[0]
+    for k in range(1, n + 1):
+        sub = M[:k, :k]
+        det_k = np.linalg.det(sub)
+        if np.real(det_k) <= tol or abs(np.imag(det_k)) > tol:
+            return False
+    return True
+
+
+def cholesky_decompose(A: np.ndarray, tol: float = 1e-12) -> np.ndarray:
+    """
+    Tự cài khai triển Cholesky: A = L @ L^H cho ma trận Hermitian/đối xứng xác định dương.
+    Trả về ma trận tam giác dưới L.
+    """
+    M = np.asarray(A)
+    if M.ndim != 2 or M.shape[0] != M.shape[1]:
+        raise ValueError("Ma trận phải vuông.")
+    if not is_positive_definite_sylvester(M, tol=tol):
+        raise ValueError("Ma trận không xác định dương.")
+
+    is_complex = np.iscomplexobj(M)
+    dtype = np.complex128 if is_complex else np.float64
+    M_c = M.astype(dtype, copy=False)
+    n = M_c.shape[0]
+    L = np.zeros((n, n), dtype=dtype)
+
+    for i in range(n):
+        for j in range(i + 1):
+            s = np.vdot(L[j, :j], L[i, :j]) if is_complex else float(np.dot(L[i, :j], L[j, :j]))
+            if i == j:
+                val = np.real(M_c[i, i] - s)
+                if val <= tol:
+                    raise ValueError("Ma trận không xác định dương (suy biến số học).")
+                L[i, j] = np.sqrt(val)
+            else:
+                L[i, j] = (M_c[i, j] - s) / L[j, j]
+    return L
+
+
+def pca_from_scratch(X: np.ndarray, k: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """
+    PCA từ đầu:
+    - X có shape (n_samples, n_features)
+    - Trả về (X_proj, components, explained_variance) với components shape (n_features, k).
+    """
+    data = np.asarray(X, dtype=float)
+    if data.ndim != 2:
+        raise ValueError("X phải là ma trận 2D (n_samples, n_features).")
+    n, d = data.shape
+    if n < 2 or not (1 <= k <= d):
+        raise ValueError("Cần n >= 2 và 1 <= k <= số chiều đặc trưng.")
+
+    centered = data - np.mean(data, axis=0, keepdims=True)
+    cov = (centered.T @ centered) / (n - 1)
+    P, D = orthogonal_diagonalize_symmetric(cov)
+    eigvals = np.diag(D)
+    order = np.argsort(eigvals)[::-1]
+    eigvals_sorted = eigvals[order]
+    P_sorted = P[:, order]
+
+    components = P_sorted[:, :k]
+    X_proj = centered @ components
+    return X_proj, components, eigvals_sorted[:k]

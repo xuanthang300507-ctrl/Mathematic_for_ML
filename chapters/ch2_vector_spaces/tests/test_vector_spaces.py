@@ -1,0 +1,134 @@
+import numpy as np
+import pytest
+from scipy.linalg import null_space
+
+from chapters.ch2_vector_spaces.src.vector_spaces import (
+    change_linear_map_basis,
+    change_of_basis_matrix,
+    cholesky_decompose,
+    extract_basis_and_dim,
+    frobenius_norm,
+    gram_schmidt_orthonormal,
+    image_and_kernel_basis,
+    is_linearly_independent,
+    is_positive_definite_sylvester,
+    linear_map_standard_matrix,
+    matrix_power_via_diag,
+    orthogonal_diagonalize_symmetric,
+    pca_from_scratch,
+    unit_ball_r2,
+    vector_norm,
+)
+
+
+def test_linear_independence_and_basis():
+    indep = np.array([[1.0, 0.0, 1.0], [0.0, 1.0, 1.0]])
+    assert is_linearly_independent(indep) is True
+
+    dep = np.array([[1.0, 2.0, 3.0], [2.0, 4.0, 6.0], [1.0, 1.0, 0.0]])
+    assert is_linearly_independent(dep) is False
+    basis, dim = extract_basis_and_dim(dep)
+    assert dim == 2
+    assert basis.shape == (2, 3)
+
+
+def test_norms_and_unit_ball():
+    x = np.array([3.0, -4.0])
+    assert np.isclose(vector_norm(x, ord=2), 5.0)
+    assert np.isclose(vector_norm(x, ord="inf"), 4.0)
+    assert np.isclose(vector_norm(x, ord=1), 7.0)
+
+    A = np.array([[1.0, 2.0], [2.0, 1.0]])
+    assert np.isclose(frobenius_norm(A), np.linalg.norm(A, ord="fro"))
+
+    for ord_val in [1, 2, 4, "inf"]:
+        xs, ys = unit_ball_r2(ord=ord_val, num_points=64)
+        assert xs.shape == ys.shape
+        assert len(xs) >= 4
+
+
+def test_change_of_basis_r3():
+    B = np.array([[1.0, 1.0, 0.0], [1.0, 0.0, 1.0], [0.0, 1.0, 1.0]])
+    S = np.eye(3)
+    P_b_to_s = change_of_basis_matrix(B, S)
+    u_S = np.array([2.0, 3.0, 5.0])
+    u_B_from_fn = P_b_to_s @ u_S
+    u_B_ref = np.linalg.solve(B, u_S)
+    assert np.allclose(u_B_from_fn, u_B_ref, atol=1e-8)
+
+
+@pytest.mark.parametrize("n", [2, 3, 4])
+def test_gram_schmidt_and_qr_oracle(n):
+    rng = np.random.default_rng(42 + n)
+    A = rng.normal(size=(n, n))
+    A = A + 3.0 * np.eye(n)
+    Q_rows = gram_schmidt_orthonormal(A)
+    Q = Q_rows.T
+    assert np.allclose(Q.T @ Q, np.eye(n), atol=1e-8)
+
+    q_ref, _ = np.linalg.qr(A.T)
+    proj_self = Q @ (Q.T @ A.T)
+    proj_ref = q_ref @ (q_ref.T @ A.T)
+    assert np.allclose(proj_self, proj_ref, atol=1e-8)
+
+
+def test_linear_map_im_ker_and_similarity():
+    def f(v):
+        x, y, z = v
+        return np.array([2 * x, x + y, x - y, x + z], dtype=float)
+
+    M = linear_map_standard_matrix(f, dim_in=3)
+    assert M.shape == (4, 3)
+
+    im_b, ker_b = image_and_kernel_basis(M)
+    assert im_b.shape[1] + ker_b.shape[1] == 3
+    if ker_b.shape[1] > 0:
+        assert np.allclose(M @ ker_b, np.zeros((4, ker_b.shape[1])), atol=1e-8)
+
+    ns = null_space(M)
+    assert ker_b.shape[1] == ns.shape[1]
+
+    S_sym = np.array([[3.0, -2.0, 0.0], [-2.0, 3.0, 0.0], [0.0, 0.0, 5.0]])
+    P = np.array([[1.0, 1.0, 0.0], [0.0, 1.0, 1.0], [1.0, 0.0, 1.0]])
+    S_prime = change_linear_map_basis(S_sym, P)
+    assert np.allclose(P @ S_prime @ np.linalg.inv(P), S_sym, atol=1e-8)
+
+
+@pytest.mark.parametrize("size", [2, 3, 4])
+def test_orthogonal_diag_and_cholesky(size):
+    rng = np.random.default_rng(100 + size)
+    X = rng.normal(size=(size, size))
+    A = X.T @ X + 2.0 * np.eye(size)
+
+    assert is_positive_definite_sylvester(A) is True
+    L = cholesky_decompose(A)
+    assert np.allclose(L @ L.T, A, atol=1e-8)
+    assert np.allclose(L, np.linalg.cholesky(A), atol=1e-8)
+
+    P, D = orthogonal_diagonalize_symmetric(A)
+    assert np.allclose(P.T @ P, np.eye(size), atol=1e-7)
+    assert np.allclose(P @ D @ P.T, A, atol=1e-7)
+    assert np.isclose(np.trace(A), np.sum(np.diag(D)), atol=1e-7)
+    assert np.isclose(np.linalg.det(A), np.prod(np.diag(D)), atol=1e-6)
+
+    A_pow2 = matrix_power_via_diag(A, 2)
+    assert np.allclose(A_pow2, A @ A, atol=1e-6)
+
+
+def test_non_positive_definite_raises():
+    non_pd = np.array([[-1.0, 0.0], [0.0, 2.0]])
+    assert is_positive_definite_sylvester(non_pd) is False
+    with pytest.raises(ValueError):
+        cholesky_decompose(non_pd)
+
+
+def test_pca_from_scratch():
+    rng = np.random.default_rng(7)
+    z1 = rng.normal(0.0, 3.0, size=(80, 1))
+    z2 = rng.normal(0.0, 0.5, size=(80, 1))
+    X = np.hstack([z1 + z2, z1 - z2, 0.5 * z1])
+    proj, comps, var_k = pca_from_scratch(X, k=2)
+    assert proj.shape == (80, 2)
+    assert comps.shape == (3, 2)
+    assert np.allclose(comps.T @ comps, np.eye(2), atol=1e-7)
+    assert var_k[0] >= var_k[1]
