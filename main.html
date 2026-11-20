@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 5 – Hệ thống Trực quan Tối ưu hoá</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    header {
+      padding: 18px 24px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, #0f172a, #172554);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    header .sub { color: var(--muted); font-size: 13px; }
+    .badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--panel);
+    }
+    .badge.ok { color: var(--ok); border-color: #166534; }
+    .badge.warn { color: var(--warn); border-color: #854d0e; }
+    nav {
+      display: flex; gap: 6px; padding: 12px 24px; overflow-x: auto;
+      background: var(--panel-2); border-bottom: 1px solid var(--border);
+    }
+    nav button {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; white-space: nowrap;
+    }
+    nav button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    main { max-width: 1220px; margin: 20px auto; padding: 0 20px 40px; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 18px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .card h3 { margin: 14px 0 8px; font-size: 14px; color: #cbd5e1; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      font-family: inherit; font-size: 13px;
+    }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    button.btn {
+      background: var(--accent); color: #0f172a; border: none; padding: 8px 14px;
+      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+    button.btn.sec { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    button.btn:hover { opacity: 0.9; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+    th { background: var(--panel-2); color: var(--accent); }
+    pre.mat {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; overflow-x: auto; font-size: 12.5px; margin: 6px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .step-box {
+      border-left: 3px solid var(--accent); background: var(--panel-2);
+      padding: 10px 12px; border-radius: 0 8px 8px 0; margin: 8px 0;
+      transition: all 0.2s ease;
+    }
+    .step-box.active-step { border-left-color: var(--ok); background: #0f291e; }
+    canvas {
+      width: 100%; max-width: 720px; height: 420px; background: #070d19;
+      border: 1px solid var(--border); border-radius: 10px; display: block;
+    }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; margin: 8px 0; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    .err-msg { color: var(--err); font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Hệ thống Trực quan Tối ưu hoá – Chương 5</h1>
+    <div class="sub">Chạy trực tiếp các module Python (<code>optim/</code> &amp; <code>Áp dụng thực tế/</code>) – hoạt ảnh từng bước tính toán</div>
+  </div>
+  <div id="serverStatus" class="badge warn">Đang kiểm tra kết nối server...</div>
+</header>
+
+<nav>
+  <button class="active" onclick="openTab('tab-convex', this)">1. Tính lồi &amp; Sylvester</button>
+  <button onclick="openTab('tab-descent', this)">2. GD / Momentum / Newton (Động)</button>
+  <button onclick="openTab('tab-lp', this)">3. LP: NXB / Vận tải / Cắt thanh</button>
+  <button onclick="openTab('tab-lagrange', this)">4. Nhân tử Lagrange</button>
+  <button onclick="openTab('tab-qp', this)">5. QP: Con thuyền – Đảo &amp; PGD / FW</button>
+  <button onclick="openTab('tab-gp', this)">6. Quy hoạch hình học (GP)</button>
+</nav>
+
+<main>
+  <!-- TAB 1: CONVEXITY -->
+  <section id="tab-convex" class="tab active">
+    <div class="grid">
+      <div class="card">
+        <h2>Cấu hình Tính lồi &amp; Sylvester</h2>
+        <button class="btn" onclick="runConvexCompare()">Chạy bảng so sánh 7 hàm (Jensen vs Hessian)</button>
+        <h3>Tiêu chuẩn Sylvester (Ma trận đối xứng n×n)</h3>
+        <label>Nhập ma trận từng dòng (hỗ trợ phân số, vd <code>1/2</code>):</label>
+        <textarea id="sylMatrix" rows="4">0 0
+0 -1</textarea>
+        <div class="row">
+          <button class="btn" onclick="runSylvester()">Kiểm tra Sylvester</button>
+          <button class="btn sec" onclick="document.getElementById('sylMatrix').value='2 -1\n-1 2'">Mẫu PD</button>
+          <button class="btn sec" onclick="document.getElementById('sylMatrix').value='0 0\n0 -1'">Phản ví dụ</button>
+        </div>
+        <div id="convexErr" class="err-msg"></div>
+      </div>
+      <div class="card">
+        <h2>Kết quả &amp; Các bước kiểm tra</h2>
+        <div id="convexOut">Nhấn nút bên trái để chạy kiểm tra tính lồi hoặc Sylvester.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: DESCENT ANIMATION -->
+  <section id="tab-descent" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h2>Cấu hình Thuật toán lặp</h2>
+        <label>Chọn hàm mục tiêu:</label>
+        <select id="descHam" onchange="presetDescent()">
+          <option value="kappa25">f(x) = 0.5(x₁² + 25x₂²) (κ = 25)</option>
+          <option value="sphere">f(x) = x₁² + x₂²</option>
+        </select>
+        <label>Điểm khởi tạo x₀ (hỗ trợ phân số):</label>
+        <input id="descX0" value="10 2" />
+        <label>Bước nhảy α (GD / Momentum):</label>
+        <input id="descAlpha" value="0.05" />
+        <label>Quán tính β (Heavy-ball / Nesterov):</label>
+        <input id="descBeta" value="0.7" />
+        <div class="row">
+          <button class="btn" onclick="runDescent()">Chạy &amp; Vẽ quỹ đạo động</button>
+        </div>
+        <h3>Điều khiển hoạt ảnh từng bước</h3>
+        <div class="row">
+          <button class="btn" onclick="toggleDescPlay()" id="btnDescPlay">▶ Chạy</button>
+          <button class="btn sec" onclick="stepDesc(-1)">◀ Lùi</button>
+          <button class="btn sec" onclick="stepDesc(1)">▶ Tiến</button>
+          <button class="btn sec" onclick="resetDescAnim()">↺ Đầu</button>
+        </div>
+        <label>Bước hiện tại: <strong id="descStepLabel">0</strong></label>
+        <input type="range" id="descSlider" min="0" max="0" value="0" oninput="setDescStep(Number(this.value))" />
+        <div id="descErr" class="err-msg"></div>
+      </div>
+      <div class="card">
+        <h2>Trực quan quỹ đạo hội tụ trên đường đồng mức</h2>
+        <div class="legend">
+          <span><i class="dot" style="background:#f59e0b"></i>GD cố định</span>
+          <span><i class="dot" style="background:#38bdf8"></i>Heavy-ball</span>
+          <span><i class="dot" style="background:#a855f7"></i>Nesterov</span>
+          <span><i class="dot" style="background:#22c55e"></i>Newton</span>
+        </div>
+        <canvas id="descCanvas" width="720" height="420"></canvas>
+        <div id="descTable"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: LP & REAL PROBLEMS -->
+  <section id="tab-lp" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h2>Chọn bài toán LP / MILP thực tế</h2>
+        <div class="row">
+          <button class="btn" onclick="runPublisher(true)">1. Nhà xuất bản (2×2 = 64 000)</button>
+          <button class="btn" onclick="runTransport(true)">2. Vận tải (Mở vs Cân bằng)</button>
+          <button class="btn" onclick="runCutting(true)">3. Cắt thanh (LP vs MILP)</button>
+        </div>
+        <h3>Tùy chỉnh Nhà xuất bản (m × n)</h3>
+        <label>Tồn kho các NXB (cách nhau dấu cách):</label>
+        <input id="pubSupply" value="500 600" />
+        <label>Nhu cầu các đích đến:</label>
+        <input id="pubDemand" value="300 400 200" />
+        <label>Ma trận đơn giá (m dòng × n cột):</label>
+        <textarea id="pubCost" rows="3">10 30 50
+40 20 10</textarea>
+        <button class="btn sec" style="margin-top:8px" onclick="runPublisher(false)">Giải NXB tuỳ chỉnh</button>
+
+        <h3>Tùy chỉnh Cắt thanh</h3>
+        <label>Thanh gốc L / Chiều dài con l / Nhu cầu d:</label>
+        <input id="cutL" value="10" placeholder="L" />
+        <input id="cutl" value="4 3 2" style="margin-top:4px" placeholder="l_i" />
+        <input id="cutd" value="11 13 7" style="margin-top:4px" placeholder="d_i" />
+        <button class="btn sec" style="margin-top:8px" onclick="runCutting(false)">Giải Cắt thanh tuỳ chỉnh</button>
+        <div id="lpErr" class="err-msg"></div>
+      </div>
+      <div class="card">
+        <h2>Các bước tính toán &amp; Ma trận ràng buộc</h2>
+        <div class="row" style="margin-bottom:8px">
+          <button class="btn sec" onclick="playSteps('lpSteps')">▶ Diễn hoạt từng bước</button>
+        </div>
+        <div id="lpSteps">Chọn một bài toán bên trái để xem từng bước giải.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: LAGRANGE -->
+  <section id="tab-lagrange" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h2>Nhân tử Lagrange (SymPy vs Newton-KKT)</h2>
+        <label>Biến (cách nhau bởi dấu phẩy):</label>
+        <input id="lagVars" value="x, y" />
+        <label>Hàm mục tiêu f(x):</label>
+        <input id="lagF" value="x**2 + y**2" />
+        <label>Ràng buộc đẳng thức (mỗi dòng 1 phương trình):</label>
+        <textarea id="lagH" rows="3">x + y = 1</textarea>
+        <label>Điểm khởi tạo x₀ cho Newton-KKT:</label>
+        <input id="lagX0" value="2 -1" />
+        <div class="row">
+          <button class="btn" onclick="runLagrange()">Giải &amp; Đối chiếu Giải tích vs Số</button>
+        </div>
+        <div id="lagErr" class="err-msg"></div>
+      </div>
+      <div class="card">
+        <h2>Từng bước giải tích &amp; Ma trận KKT</h2>
+        <div id="lagOut">Nhấn nút bên trái để chạy SymPy và Newton-KKT.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: QP & BOAT-ISLAND -->
+  <section id="tab-qp" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h2>Con thuyền – Đảo &amp; PGD vs Frank–Wolfe</h2>
+        <label>Vị trí con thuyền a (x y):</label>
+        <input id="boatA" value="6 4" />
+        <label>Các đỉnh đa giác đảo (mỗi dòng 1 đỉnh x y):</label>
+        <textarea id="boatPoly" rows="5">1 1
+4 1
+4 3
+2 4</textarea>
+        <div class="row">
+          <button class="btn" onclick="runBoatIsland(false)">Giải QP &amp; Vẽ hoạt ảnh PGD/FW</button>
+          <button class="btn sec" onclick="runBoatIsland(true)">Mẫu mặc định</button>
+        </div>
+        <div class="row">
+          <button class="btn sec" onclick="toggleQpPlay()" id="btnQpPlay">▶ Chạy PGD / FW</button>
+        </div>
+        <div id="qpErr" class="err-msg"></div>
+      </div>
+      <div class="card">
+        <h2>Hình học đảo, đoạn nối ngắn nhất &amp; quỹ đạo PGD/FW</h2>
+        <div class="legend">
+          <span><i class="dot" style="background:#38bdf8"></i>Đa giác đảo</span>
+          <span><i class="dot" style="background:#ef4444"></i>Thuyền a</span>
+          <span><i class="dot" style="background:#22c55e"></i>Điểm cập bờ x*</span>
+          <span><i class="dot" style="background:#f59e0b"></i>Quỹ đạo PGD</span>
+          <span><i class="dot" style="background:#a855f7"></i>Quỹ đạo Frank–Wolfe</span>
+        </div>
+        <canvas id="qpCanvas" width="720" height="420"></canvas>
+        <div id="qpOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: GP -->
+  <section id="tab-gp" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h2>Quy hoạch hình học (Đổi biến log)</h2>
+        <label>Thể tích hình hộp V &gt; 0 (hỗ trợ phân số, vd <code>8</code> hoặc <code>27/8</code>):</label>
+        <input id="gpV" value="8" />
+        <div class="row">
+          <button class="btn" onclick="runGP()">Giải GP tối thiểu diện tích S*</button>
+          <button class="btn sec" onclick="document.getElementById('gpV').value='27/8'; runGP()">Mẫu V = 27/8</button>
+        </div>
+        <div id="gpErr" class="err-msg"></div>
+      </div>
+      <div class="card">
+        <h2>Các bước đổi biến logarit &amp; Kết quả</h2>
+        <div id="gpOut">Nhập thể tích V và nhấn Giải để xem từng bước.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+function openTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function fmtNum(v) {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  const n = Number(v);
+  if (Math.abs(n) < 1e-10) return '0';
+  if (Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
+  // Xấp xỉ phân số gọn mẫu <= 1000
+  for (let d = 2; d <= 1000; d++) {
+    const num = Math.round(n * d);
+    if (Math.abs(num / d - n) < 1e-9) return `${num}/${d}`;
+  }
+  return Number(n.toPrecision(6)).toString();
+}
+
+function fmtMatrix(mat) {
+  const rows = mat.map(r => r.map(fmtNum));
+  const w = Math.max(...rows.flat().map(s => s.length));
+  return rows.map(r => '[ ' + r.map(s => s.padStart(w, ' ')).join(', ') + ' ]').join('\n');
+}
+
+async function callApi(url, payload = {}) {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Lỗi máy chủ');
+  return data;
+}
+
+function playSteps(containerId) {
+  const boxes = document.querySelectorAll(`#${containerId} .step-box`);
+  boxes.forEach(b => b.classList.remove('active-step'));
+  boxes.forEach((b, idx) => {
+    setTimeout(() => {
+      boxes.forEach(x => x.classList.remove('active-step'));
+      b.classList.add('active-step');
+      b.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, idx * 700);
+  });
+}
+
+// Kiểm tra server lúc mở trang
+(async () => {
+  const badge = document.getElementById('serverStatus');
+  try {
+    const r = await fetch('/report/results.json');
+    if (r.ok) {
+      badge.textContent = '● Đã kết nối Python Server (Live)';
+      badge.className = 'badge ok';
+      runConvexCompare();
+      runDescent();
+      runBoatIsland(true);
+    } else throw new Error();
+  } catch {
+    badge.textContent = 'Chạy .venv/bin/python scripts/web_server.py để bật tính toán động';
+    badge.className = 'badge warn';
+  }
+})();
+
+// --- TAB 1: CONVEXITY ---
+async function runConvexCompare() {
+  document.getElementById('convexErr').textContent = '';
+  try {
+    const d = await callApi('/api/convexity/compare', { seed: 42 });
+    let html = `<h3>Bảng so sánh 2 phương pháp (${d.so_luong_ham} hàm, seed=${d.seed})</h3>
+      <table><tr><th>Hàm</th><th>Công thức</th><th>Lý thuyết</th><th>Định nghĩa Jensen</th><th>Hessian trị riêng</th><th>Khớp</th></tr>`;
+    for (const r of d.bang_so_sanh) {
+      html += `<tr><td><code>${r.ten_ham}</code></td><td>${r.cong_thuc}</td><td>${r.loi_ly_thuyet ? 'Lồi' : 'Không lồi'}</td>
+        <td><code>${r.dinh_nghia_ket_luan}</code></td><td><code>${r.hessian_ket_luan}</code></td>
+        <td style="color:${r.khop_ly_thuyet ? '#22c55e' : '#ef4444'}">${r.khop_ly_thuyet ? 'Đạt' : 'Lệch'}</td></tr>`;
+    }
+    html += `</table>`;
+    document.getElementById('convexOut').innerHTML = html;
+  } catch (e) { document.getElementById('convexErr').textContent = e.message; }
+}
+
+async function runSylvester() {
+  document.getElementById('convexErr').textContent = '';
+  try {
+    const mat = document.getElementById('sylMatrix').value.trim().split('\n').map(r => r.trim().split(/[\s,]+/));
+    const d = await callApi('/api/convexity/sylvester', { ma_tran: mat });
+    let html = `<div class="step-box active-step"><strong>Ma trận H (${d.kich_thuoc}×${d.kich_thuoc}):</strong><pre class="mat">${fmtMatrix(d.ma_tran)}</pre></div>
+      <div class="step-box"><strong>Định thức con chính dẫn đầu (PD):</strong> ${d.dinh_thuc_dan_dau.map(m => `Δ<sub>${m.cap}</sub>=${fmtNum(m.det)}`).join(', ')} → PD = <b>${d.la_pd}</b></div>
+      <div class="step-box"><strong>Tất cả ${d.so_con_chinh} định thức con chính (PSD):</strong> PSD = <b>${d.la_psd}</b> | Phân loại: <code>${d.phan_loai}</code>
+      ${d.phan_vi_du_psd ? `<br/>Phản ví dụ: I = {${d.phan_vi_du_psd.tap_chi_so.join(', ')}} có det = <b>${fmtNum(d.phan_vi_du_psd.det)}</b> &lt; 0` : ''}</div>`;
+    document.getElementById('convexOut').innerHTML = html;
+  } catch (e) { document.getElementById('convexErr').textContent = e.message; }
+}
+
+// --- TAB 2: DESCENT ANIMATION ---
+let descData = null, descStep = 0, descTimer = null;
+function presetDescent() {
+  const k = document.getElementById('descHam').value;
+  document.getElementById('descX0').value = k === 'kappa25' ? '10 2' : '3 -4';
+  document.getElementById('descAlpha').value = k === 'kappa25' ? '0.05' : '0.1';
+}
+
+async function runDescent() {
+  document.getElementById('descErr').textContent = '';
+  stopDescPlay();
+  try {
+    const x0 = document.getElementById('descX0').value.trim().split(/[\s,]+/);
+    descData = await callApi('/api/descent/compare', {
+      ham: document.getElementById('descHam').value,
+      x0, alpha: document.getElementById('descAlpha').value, beta: document.getElementById('descBeta').value
+    });
+    const maxS = Math.max(...descData.ket_qua.map(r => r.xs.length - 1));
+    const sl = document.getElementById('descSlider');
+    sl.max = maxS; sl.value = 0; descStep = 0;
+    let tbl = `<table><tr><th>Phương pháp</th><th>Vòng lặp</th><th>Hội tụ</th><th>f* cuối</th><th>||∇f|| cuối</th></tr>`;
+    for (const r of descData.ket_qua) {
+      tbl += `<tr><td><code>${r.method}</code></td><td>${r.iters}</td><td>${r.converged}</td><td>${r.f_str}</td><td>${r.gnorm_final.toExponential(2)}</td></tr>`;
+    }
+    tbl += `</table>`;
+    document.getElementById('descTable').innerHTML = tbl;
+    drawDescent(0);
+    toggleDescPlay();
+  } catch (e) { document.getElementById('descErr').textContent = e.message; }
+}
+
+function drawDescent(step) {
+  if (!descData) return;
+  document.getElementById('descStepLabel').textContent = step;
+  const cv = document.getElementById('descCanvas'), ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const allPts = descData.ket_qua.flatMap(r => r.xs);
+  const xs = allPts.map(p => p[0]), ys = allPts.map(p => p[1]);
+  const pad = 1.2;
+  const xmin = Math.min(...xs, -1) - pad, xmax = Math.max(...xs, 1) + pad;
+  const ymin = Math.min(...ys, -1) - pad, ymax = Math.max(...ys, 1) + pad;
+  const tx = x => ((x - xmin) / (xmax - xmin)) * (cv.width - 60) + 30;
+  const ty = y => cv.height - 30 - ((y - ymin) / (ymax - ymin)) * (cv.height - 60);
+
+  // Vẽ đường đồng mức elip/tròn quanh (0,0)
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+  const ryScale = descData.kieu === 'kappa25' ? 0.2 : 1.0;
+  for (const r of [1, 2, 4, 6, 8, 10]) {
+    ctx.beginPath();
+    for (let t = 0; t <= 64; t++) {
+      const a = (t / 64) * Math.PI * 2;
+      const px = tx(r * Math.cos(a)), py = ty(r * ryScale * Math.sin(a));
+      t === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+  // Điểm cực tiểu (0,0)
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(tx(0), ty(0), 4, 0, Math.PI * 2); ctx.fill();
+
+  const colors = ['#f59e0b', '#38bdf8', '#a855f7', '#22c55e'];
+  descData.ket_qua.forEach((r, idx) => {
+    const k = Math.min(step, r.xs.length - 1);
+    ctx.strokeStyle = colors[idx]; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let i = 0; i <= k; i++) {
+      const px = tx(r.xs[i][0]), py = ty(r.xs[i][1]);
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    const cur = r.xs[k];
+    ctx.fillStyle = colors[idx];
+    ctx.beginPath(); ctx.arc(tx(cur[0]), ty(cur[1]), 5, 0, Math.PI * 2); ctx.fill();
+  });
+}
+
+function setDescStep(s) { descStep = s; drawDescent(s); }
+function stepDesc(d) {
+  const sl = document.getElementById('descSlider');
+  descStep = Math.max(0, Math.min(Number(sl.max), descStep + d));
+  sl.value = descStep; drawDescent(descStep);
+}
+function resetDescAnim() { stopDescPlay(); setDescStep(0); document.getElementById('descSlider').value = 0; }
+function stopDescPlay() {
+  if (descTimer) { clearInterval(descTimer); descTimer = null; }
+  document.getElementById('btnDescPlay').textContent = '▶ Chạy';
+}
+function toggleDescPlay() {
+  if (descTimer) return stopDescPlay();
+  document.getElementById('btnDescPlay').textContent = '⏸ Dừng';
+  const maxS = Number(document.getElementById('descSlider').max);
+  descTimer = setInterval(() => {
+    if (descStep >= maxS) return stopDescPlay();
+    stepDesc(1);
+  }, 60);
+}
+
+// --- TAB 3: LP ---
+async function runPublisher(macDinh) {
+  document.getElementById('lpErr').textContent = '';
+  try {
+    const payload = macDinh ? { mac_dinh: true } : {
+      mac_dinh: false,
+      ton_kho: document.getElementById('pubSupply').value.trim().split(/[\s,]+/),
+      nhu_cau: document.getElementById('pubDemand').value.trim().split(/[\s,]+/),
+      ma_tran_don_gia: document.getElementById('pubCost').value.trim().split('\n').map(r => r.trim().split(/[\s,]+/))
+    };
+    const d = await callApi('/api/publisher', payload);
+    let html = `<h3>${d.ten_bai_toan} – Chi phí: <b>${fmtNum(d.gia_tri_toi_uu)}</b> ngàn đồng</h3>`;
+    for (const b of d.cac_buoc) {
+      html += `<div class="step-box"><b>[Bước ${b.buoc}] ${b.tieu_de}</b><br/>${b.giai_thich || ''}`;
+      if (b.A_eq) html += `<pre class="mat">A_eq:\n${fmtMatrix(b.A_eq)}\nA_ub:\n${fmtMatrix(b.A_ub)}</pre>`;
+      if (b.ma_tran_phuong_an) html += `<pre class="mat">Ma trận phương án:\n${fmtMatrix(b.ma_tran_phuong_an)}</pre>`;
+      if (b.khop_nghiem_tay !== undefined) html += `<br/>Khớp nghiệm tay (64 000): <b>${b.khop_nghiem_tay}</b>`;
+      html += `</div>`;
+    }
+    document.getElementById('lpSteps').innerHTML = html;
+    playSteps('lpSteps');
+  } catch (e) { document.getElementById('lpErr').textContent = e.message; }
+}
+
+async function runTransport(macDinh) {
+  document.getElementById('lpErr').textContent = '';
+  try {
+    const d = await callApi('/api/transport', { mac_dinh: macDinh });
+    const mo = d.mo, cb = d.can_bang;
+    let html = `<h3>So sánh Vận tải Mở vs Cân bằng</h3>
+      <div class="step-box"><b>[Bước 1] Cân bằng cung – cầu:</b> Loại <code>${mo.thong_tin_can_bang.loai_van_tai}</code>, thêm <code>${mo.thong_tin_can_bang.loai_diem_gia}</code> = ${fmtNum(mo.thong_tin_can_bang.gia_tri_gia)} (giá = 0)</div>
+      <div class="step-box"><b>[Bước 2] Ma trận phương án đầy đủ:</b><pre class="mat">${fmtMatrix(mo.ma_tran_phuong_an_day_du)}</pre></div>
+      <div class="step-box"><b>[Bước 3] Đối chiếu chi phí:</b> Mở = <b>${fmtNum(mo.gia_tri_toi_uu)}</b> | Cân bằng = <b>${cb ? fmtNum(cb.gia_tri_toi_uu) : '—'}</b></div>`;
+    document.getElementById('lpSteps').innerHTML = html;
+    playSteps('lpSteps');
+  } catch (e) { document.getElementById('lpErr').textContent = e.message; }
+}
+
+async function runCutting(macDinh) {
+  document.getElementById('lpErr').textContent = '';
+  try {
+    const payload = macDinh ? { mac_dinh: true } : {
+      mac_dinh: false,
+      L: document.getElementById('cutL').value,
+      l: document.getElementById('cutl').value.trim().split(/[\s,]+/),
+      d: document.getElementById('cutd').value.trim().split(/[\s,]+/)
+    };
+    const ss = await callApi('/api/cutting_stock', payload);
+    const lp = ss.ket_qua_lp, milp = ss.ket_qua_milp;
+    const cacMau = lp.cac_buoc[0].cac_mau;
+    const ch = lp.cau_hinh;
+    let tbl = `<table><tr><th>Mẫu j</th>${ch.chieu_dai_con.map((l, i) => `<th>Loại ${i+1} (${fmtNum(l)})</th>`).join('')}<th>Chiều dài dùng</th><th>Phế liệu</th></tr>`;
+    for (const m of cacMau) {
+      tbl += `<tr><td>${m.mau_so}</td>${m.so_luong_moi_loai.map(v => `<td>${v}</td>`).join('')}<td>${fmtNum(m.tong_do_dai)}</td><td>${fmtNum(m.phan_du)}</td></tr>`;
+    }
+    tbl += `</table>`;
+    let html = `<h3>Bài toán Cắt thanh – LP vs MILP</h3>
+      <div class="step-box"><b>[Bước 1] Bảng ${cacMau.length} mẫu cắt tối đại:</b>${tbl}</div>
+      <div class="step-box"><b>[Bước 2] Nghiệm LP nới lỏng:</b> Z<sub>LP</sub>* = <b>${fmtNum(ss.z_lp)}</b> (Nguyên: ${lp.nghiem_nguyen})</div>
+      <div class="step-box"><b>[Bước 3] Nghiệm nguyên MILP:</b> Z<sub>MILP</sub>* = <b>${fmtNum(ss.z_milp)}</b> | Integrality Gap = <b>${ss.gap_phan_tram.toFixed(4)}%</b> | Quan hệ cận: <b>${ss.thoa_quan_he_can}</b></div>`;
+    document.getElementById('lpSteps').innerHTML = html;
+    playSteps('lpSteps');
+  } catch (e) { document.getElementById('lpErr').textContent = e.message; }
+}
+
+// --- TAB 4: LAGRANGE ---
+async function runLagrange() {
+  document.getElementById('lagErr').textContent = '';
+  try {
+    const d = await callApi('/api/lagrange', {
+      vars_list: document.getElementById('lagVars').value.split(',').map(s => s.trim()).filter(Boolean),
+      f_expr: document.getElementById('lagF').value,
+      constraints: document.getElementById('lagH').value.trim().split('\n').filter(Boolean),
+      x0: document.getElementById('lagX0').value.trim().split(/[\s,]+/)
+    });
+    const sym = d.ket_qua_giai_tich, num = d.ket_qua_so, ng = d.nghiem_giai_tich_doi_chieu;
+    let html = `<div class="step-box"><b>[Bước 1] Hàm Lagrangian (L = f + λᵀh):</b><pre class="mat">L = ${sym.ham_lagrangian}</pre></div>
+      <div class="step-box"><b>[Bước 2] Hệ điều kiện dừng bậc 1:</b><pre class="mat">${sym.cac_buoc[1].he_phuong_trinh.map(p => `∂L/∂${p.bien}: ${p.bieu_thuc}`).join('\n')}</pre></div>
+      <div class="step-box"><b>[Bước 3] Đối chiếu Giải tích (SymPy) vs Số (Newton-KKT):</b>
+        <table><tr><th>Phương pháp</th><th>x*</th><th>λ*</th><th>f*</th><th>Vòng lặp</th></tr>
+        <tr><td>SymPy</td><td>${JSON.stringify(ng.x_bieu_tuong)}</td><td>${JSON.stringify(ng.lambda_bieu_tuong)}</td><td>${ng.f_bieu_tuong}</td><td>Đóng</td></tr>
+        <tr><td>Newton-KKT</td><td>[${num.x.map(fmtNum).join(', ')}]</td><td>[${num.lambda.map(fmtNum).join(', ')}]</td><td>${fmtNum(num.f)}</td><td>${num.iters}</td></tr></table>
+        <div style="margin-top:6px">Sai khác: ||x<sub>num</sub> - x<sub>sym</sub>||₂ = <b>${d.sai_khac_x.toExponential(2)}</b> | ||λ<sub>num</sub> - λ<sub>sym</sub>||₂ = <b>${d.sai_khac_lambda.toExponential(2)}</b> (Đạt &lt; 10⁻⁸: <b>${d.dat_nguong_1e_8}</b>)</div>
+      </div>`;
+    if (num.cac_buoc.length > 1 && num.cac_buoc[1].ma_tran_kkt) {
+      html += `<div class="step-box"><b>[Bước 4] Ma trận KKT bước 1:</b><pre class="mat">${fmtMatrix(num.cac_buoc[1].ma_tran_kkt)}</pre></div>`;
+    }
+    document.getElementById('lagOut').innerHTML = html;
+    playSteps('lagOut');
+  } catch (e) { document.getElementById('lagErr').textContent = e.message; }
+}
+
+// --- TAB 5: QP & BOAT-ISLAND ---
+let qpData = null, qpStep = 0, qpTimer = null;
+async function runBoatIsland(macDinh) {
+  document.getElementById('qpErr').textContent = '';
+  if (qpTimer) { clearInterval(qpTimer); qpTimer = null; }
+  try {
+    const payload = macDinh ? { mac_dinh: true } : {
+      mac_dinh: false,
+      vi_tri_thuyen: document.getElementById('boatA').value.trim().split(/[\s,]+/),
+      dinh_dao: document.getElementById('boatPoly').value.trim().split('\n').map(r => r.trim().split(/[\s,]+/))
+    };
+    qpData = await callApi('/api/boat_island', payload);
+    qpStep = 0;
+    document.getElementById('qpOut').innerHTML = `
+      <div class="step-box"><b>Điểm cập bờ x*:</b> [${qpData.x_cap_bo.map(fmtNum).join(', ')}] |
+      <b>Khoảng cách d*:</b> ${fmtNum(qpData.khoang_cach)} |
+      <b>in_polytope:</b> ${qpData.nam_trong_da_dien} |
+      <b>PGD:</b> ${qpData.pgd_iters} bước | <b>Frank–Wolfe:</b> ${qpData.fw_iters} bước</div>`;
+    drawBoat(0);
+    toggleQpPlay();
+  } catch (e) { document.getElementById('qpErr').textContent = e.message; }
+}
+
+function drawBoat(step) {
+  if (!qpData) return;
+  const cv = document.getElementById('qpCanvas'), ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const pts = [...qpData.dinh_dao, qpData.vi_tri_thuyen, qpData.x_cap_bo];
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const pad = 1.0;
+  const xmin = Math.min(...xs) - pad, xmax = Math.max(...xs) + pad;
+  const ymin = Math.min(...ys) - pad, ymax = Math.max(...ys) + pad;
+  const scale = Math.min((cv.width - 60) / (xmax - xmin), (cv.height - 60) / (ymax - ymin));
+  const tx = x => 30 + (x - xmin) * scale;
+  const ty = y => cv.height - 30 - (y - ymin) * scale;
+
+  // Vẽ đa giác đảo
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.2)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+  ctx.beginPath();
+  qpData.dinh_dao.forEach((p, i) => i === 0 ? ctx.moveTo(tx(p[0]), ty(p[1])) : ctx.lineTo(tx(p[0]), ty(p[1])));
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Đoạn nối ngắn nhất a -> x*
+  ctx.setLineDash([6, 4]); ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(tx(qpData.vi_tri_thuyen[0]), ty(qpData.vi_tri_thuyen[1]));
+  ctx.lineTo(tx(qpData.x_cap_bo[0]), ty(qpData.x_cap_bo[1]));
+  ctx.stroke(); ctx.setLineDash([]);
+
+  // Quỹ đạo PGD & Frank-Wolfe
+  const drawTraj = (arr, color) => {
+    const k = Math.min(step, arr.length - 1);
+    ctx.strokeStyle = color; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let i = 0; i <= k; i++) {
+      const px = tx(arr[i][0]), py = ty(arr[i][1]);
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(tx(arr[k][0]), ty(arr[k][1]), 4.5, 0, Math.PI * 2); ctx.fill();
+  };
+  drawTraj(qpData.pgd_xs, '#f59e0b');
+  drawTraj(qpData.fw_xs, '#a855f7');
+
+  // Điểm thuyền a & cập bờ x*
+  ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(tx(qpData.vi_tri_thuyen[0]), ty(qpData.vi_tri_thuyen[1]), 6, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(tx(qpData.x_cap_bo[0]), ty(qpData.x_cap_bo[1]), 6, 0, Math.PI * 2); ctx.fill();
+}
+
+function toggleQpPlay() {
+  if (qpTimer) { clearInterval(qpTimer); qpTimer = null; document.getElementById('btnQpPlay').textContent = '▶ Chạy PGD / FW'; return; }
+  if (!qpData) return;
+  const maxS = Math.max(qpData.pgd_xs.length, qpData.fw_xs.length) - 1;
+  qpStep = 0;
+  document.getElementById('btnQpPlay').textContent = '⏸ Dừng';
+  qpTimer = setInterval(() => {
+    drawBoat(qpStep);
+    if (qpStep >= maxS) { clearInterval(qpTimer); qpTimer = null; document.getElementById('btnQpPlay').textContent = '▶ Chạy PGD / FW'; return; }
+    qpStep++;
+  }, 140);
+}
+
+// --- TAB 6: GP ---
+async function runGP() {
+  document.getElementById('gpErr').textContent = '';
+  try {
+    const d = await callApi('/api/gp', { V: document.getElementById('gpV').value });
+    let html = d.cac_buoc.map(b => `<div class="step-box"><b>[Bước ${b.buoc}] ${b.tieu_de}</b>
+      ${b.y_log ? `<br/>y* = ln(x*) = [${b.y_log.map(fmtNum).join(', ')}]` : ''}
+      ${b.x ? `<br/>Kích thước x* = (w, h, d) = <b>[${b.x.map(fmtNum).join(', ')}]</b><br/>Diện tích S* = <b>${fmtNum(b.gia_tri_toi_uu)}</b> | Khả thi: <b>${b.kha_thi}</b>` : ''}
+    </div>`).join('');
+    document.getElementById('gpOut').innerHTML = html;
+    playSteps('gpOut');
+  } catch (e) { document.getElementById('gpErr').textContent = e.message; }
+}
+</script>
+</body>
+</html>
