@@ -119,8 +119,9 @@ Every public mathematical function must include a docstring describing:
 
 - Avoid unexplained magic numbers.
 - Prefer readable algorithms over unnecessary optimization.
-- Do not silently modify input arrays.
+- Do not modify input arrays in place unless the specification explicitly requires it.
 - Use explicit validation for incompatible dimensions.
+- Define and test behavior for empty arrays, wrong dimensions, incompatible shapes, and relevant degenerate inputs.
 - Separate mathematical implementation from visualization and testing.
 - Use reproducible random seeds for stochastic experiments.
 
@@ -151,14 +152,16 @@ AI must explicitly distinguish exact mathematical identities from floating-point
 | Library | Permitted purpose |
 |---|---|
 | Python standard library | Basic programming and utilities |
-| NumPy | Arrays and permitted basic numerical operations |
-| SciPy | Verification and explicitly permitted algorithms |
-| Matplotlib | Mathematical visualization |
+| NumPy | Array representation, basic array operations, and independent numerical oracles |
+| SciPy | Independent verification and algorithms explicitly permitted by the assignment |
+| Matplotlib | Mathematical visualization; keep plotting separate from numerical implementations |
 | pytest | Automated testing |
-| SymPy | Symbolic verification |
+| SymPy | Symbolic derivation and independent symbolic verification |
 | CVXOPT | Optimization tasks in Chapter 5 |
 | scikit-learn | Independent oracle where appropriate |
 | PyTorch/JAX | Independent oracle where appropriate |
+
+Availability in a library does not make an algorithm permissible in the implementation. Follow the chapter specification: a restricted built-in may be used only in a clearly separated oracle/test when the assignment allows it.
 
 ### 5.2. Restricted Operations
 
@@ -228,6 +231,7 @@ Implementation code and oracle code must be clearly separated.
 Every implemented mathematical function must have automated tests.
 
 AI must propose test cases before or alongside implementation.
+For each mathematical implementation, explain the formula and algorithm and include tests with an independent oracle where applicable.
 
 Required test categories:
 

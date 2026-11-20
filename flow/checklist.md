@@ -17,7 +17,7 @@ A task is considered complete only when its mathematical correctness, implementa
 
 ### Gate 1 — Specification and Oracle
 
-- [ ] F01. The function has a documented mathematical objective.
+- [ ] F01. The relevant chapter `spec.md` documents the function's mathematical objective.
 - [ ] F02. The relevant mathematical formula is provided.
 - [ ] F03. Input types, dimensions, and constraints are defined.
 - [ ] F04. Output type and expected shape are specified.
@@ -30,7 +30,7 @@ A task is considered complete only when its mathematical correctness, implementa
 
 - [ ] F07. The algorithm is implemented according to the mathematical specification.
 - [ ] F08. Restricted library functions are not used to replace required manual algorithms.
-- [ ] F09. The implementation follows `RULES.md`.
+- [ ] F09. The implementation follows `RULES.md` and does not mutate input arrays in place unless the specification permits it.
 - [ ] F10. The function includes appropriate type hints.
 - [ ] F11. A docstring explains the mathematical formula, parameters, return values, and assumptions.
 - [ ] F12. Invalid inputs are handled explicitly where appropriate.

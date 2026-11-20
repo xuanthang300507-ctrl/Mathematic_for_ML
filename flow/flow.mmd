@@ -1,0 +1,42 @@
+```mermaid
+flowchart TD
+    S["1. Đặc tả spec.md"]
+    O["2. Xác lập oracle độc lập"]
+    G1{"Gate 1: Spec và oracle đã rõ?"}
+    P["3. Prompt có ngữ cảnh"]
+    C["4. Sinh mã theo bước nhỏ"]
+    U["5. Đọc, hiểu và giải thích mã"]
+    V["6. Kiểm chứng bằng test và đối chiếu"]
+    G2{"Gate 2: Test và oracle đều đạt?"}
+    D["7. Gỡ lỗi và lặp"]
+    R["8. Tái cấu trúc và ghi tài liệu"]
+    G3{"Gate 3: Hiểu mã và regression đạt?"}
+    F["9. Phản tư"]
+    DONE(["Hoàn tất"])
+
+    S --> O --> G1
+    G1 -->|Chưa đạt| S
+    G1 -->|Đạt| P --> C --> U --> V --> G2
+    G2 -->|Không| D
+    D --> P
+    D -. Sai đặc tả hoặc oracle .-> S
+    G2 -->|Có| R --> G3
+    G3 -->|Không| D
+    G3 -->|Có| F --> DONE
+```
+
+## Vì sao flow theo thứ tự này?
+
+Đặc tả `spec.md` xác định công thức, giả thiết, kiểu/kích thước đầu vào, kết quả và các trường hợp biên. Oracle phải được chọn độc lập ngay sau đó; vì vậy mã chỉ được sinh khi **cả spec lẫn oracle đã rõ**. Điều này tránh để lời giải do AI tạo ra tự quyết định luôn tiêu chuẩn đúng/sai.
+
+Prompt có ngữ cảnh giúp giới hạn phạm vi và nhắc quy tắc thư viện. Sinh mã theo bước nhỏ làm cho việc đọc hiểu, giải thích công thức và tìm lỗi cụ thể hơn. Sau khi đọc hiểu, kiểm chứng dùng test có kết quả giải tích hoặc bất biến và đối chiếu với thư viện chuẩn phù hợp (ví dụ NumPy, SciPy hoặc SymPy); hàm thư viện bị cấm chỉ được dùng làm oracle nếu quy định bài tập cho phép.
+
+Khi test hoặc oracle không đạt, ghi lại đầu vào nhỏ nhất, kết quả mong đợi, kết quả thực tế và lỗi quan sát được; sau đó gỡ lỗi rồi quay lại prompt. Nếu phát hiện sai ở spec hoặc oracle, quay lại bước đặc tả thay vì sửa test để hợp thức hóa kết quả.
+
+## Các quality gate bắt buộc
+
+1. **Gate 1 — Spec & Oracle trước code:** không sinh mã nếu thiếu công thức/giả thiết hoặc cách kiểm chứng độc lập.
+2. **Gate 2 — Test & đối chiếu:** phải chạy test và so sánh với oracle độc lập; chỉ “chạy không lỗi” hoặc đúng shape là chưa đủ.
+3. **Gate 3 — Tự giải thích trước khi chốt:** thành viên phải giải thích được công thức, thuật toán và các quyết định chính. Sau tái cấu trúc phải chạy lại regression test và xác nhận oracle.
+
+Không đạt gate nào thì chưa được đánh dấu hoàn tất. Phản tư ghi nhận điều đã kiểm chứng, lỗi thực tế (nếu có), giới hạn và bài học; không được bịa lỗi hoặc kết quả.
