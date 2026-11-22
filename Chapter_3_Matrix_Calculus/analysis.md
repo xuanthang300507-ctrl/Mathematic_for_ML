@@ -1,6 +1,8 @@
 # Phân tích kết quả Chương 3: Giải tích ma trận
 ## 1. Sai số đạo hàm số
 <img width="800" height="500" alt="Figure_1" src="https://github.com/user-attachments/assets/2361edc7-8cec-47ca-a168-8a35032406d4" />
+
+
 - Sai phân tiến (Forward) bám sát đường tham chiếu O(δ): giảm δ 10 lần thì sai số giảm khoảng 10 lần.
 - Sai phân trung tâm (Central) chính xác hơn nhiều, sai số chỉ cỡ 1e-14 ở δ lớn. Với hàm thử này, sai số cắt cụt của sai phân trung tâm gần như bằng 0 nên phần sai số còn lại chủ yếu là sai số làm tròn.
 - Khi δ nhỏ dần, sai số của Central **tăng lên** (tới cỡ 1e-8 ở δ ≈ 1e-8). Nguyên nhân là sai số làm tròn: f(x+δ) và f(x−δ) gần bằng nhau nên phép trừ làm mất chữ số có nghĩa, rồi chia cho δ rất nhỏ khuếch đại sai số đó. Ở δ rất nhỏ, sai số của hai phương pháp gần bằng nhau.
@@ -8,6 +10,8 @@
 - Kết luận: chọn δ vừa phải (khoảng 1e-5 đến 1e-6 với gradient) để cân bằng sai số xấp xỉ và sai số làm tròn.
 ## 2. Khai triển Taylor
 <img width="800" height="500" alt="2" src="https://github.com/user-attachments/assets/33509150-6712-4474-9700-b957c1447fa4" />
+
+
 - Sai số Taylor bậc 1 song song với đường O(r²): khoảng cách tới điểm khai triển giảm 10 lần thì sai số giảm khoảng 100 lần.
 - Sai số Taylor bậc 2 song song với đường O(r³): khoảng cách giảm 10 lần thì sai số giảm khoảng 1000 lần.
 - Bậc 2 luôn chính xác hơn bậc 1 vì có thêm thông tin độ cong từ Hessian. Cả hai chỉ đáng tin khi x gần điểm khai triển x₀.
