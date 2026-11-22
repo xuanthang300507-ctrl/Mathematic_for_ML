@@ -12,7 +12,7 @@ Nội dung bao gồm các phép tính đạo hàm, Gradient, Jacobian, Hessian v
 Nội dung:
  Numerical Gradient: Tính Gradient bằng phương pháp số 
  Analytical Gradient: Tính Gradient giải tích 
- Jacobian: Tính ma trận Jacobian 
+ Jacobian: Tính ma trận Jacobian
  Hessian: Tính ma trận Hessian 
  Taylor Approximation: Khai triển Taylor bậc nhất và bậc hai 
  Linear Regression: Minh họa bài toán hồi quy tuyến tính 
