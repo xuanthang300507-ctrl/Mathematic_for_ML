@@ -109,7 +109,7 @@ def numerical_hessian(f, x, delta=1e-4):
 # =====================================================
 # 5. BANG 8 CONG THUC DAO HAM
 # =====================================================
-def grad_linear(a):
+def grad_linear(a, x=None):
     """Gradient cua f(x) = a.T @ x."""
     return np.asarray(a, dtype=float)
 def grad_quadratic(A, x):
