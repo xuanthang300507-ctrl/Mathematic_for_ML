@@ -1,0 +1,232 @@
+{
+  "time": "2026-11-21 00:22:20",
+  "convexity": {
+    "phuong_phap": "so_sanh_hai_phuong_phap",
+    "so_luong_ham": 7,
+    "so_mau_dinh_nghia": 200,
+    "so_mau_hessian": 100,
+    "seed": 42,
+    "tat_ca_khop_ly_thuyet": true,
+    "bang_so_sanh": [
+      {
+        "ten_ham": "tong_binh_phuong",
+        "cong_thuc": "x1^2 + x2^2",
+        "so_chieu": 2,
+        "loi_ly_thuyet": true,
+        "kha_vi_bac_2": true,
+        "dinh_nghia_ket_luan": "khong_phat_hien_vi_pham",
+        "dinh_nghia_vi_pham": 0,
+        "hessian_ket_luan": "loi_chat_tren_tap_mau",
+        "hessian_lambda_min": 2.0,
+        "khop_ly_thuyet": true
+      },
+      {
+        "ten_ham": "tich_hai_bien",
+        "cong_thuc": "x1 * x2",
+        "so_chieu": 2,
+        "loi_ly_thuyet": false,
+        "kha_vi_bac_2": true,
+        "dinh_nghia_ket_luan": "khong_loi",
+        "dinh_nghia_vi_pham": 103,
+        "hessian_ket_luan": "khong_loi",
+        "hessian_lambda_min": -1.0,
+        "khop_ly_thuyet": true
+      },
+      {
+        "ten_ham": "ham_mu_exp",
+        "cong_thuc": "exp(x)",
+        "so_chieu": 1,
+        "loi_ly_thuyet": true,
+        "kha_vi_bac_2": true,
+        "dinh_nghia_ket_luan": "khong_phat_hien_vi_pham",
+        "dinh_nghia_vi_pham": 0,
+        "hessian_ket_luan": "loi_chat_tren_tap_mau",
+        "hessian_lambda_min": 0.052035641512162396,
+        "khop_ly_thuyet": true
+      },
+      {
+        "ten_ham": "luy_thua_bac_bon",
+        "cong_thuc": "x^4",
+        "so_chieu": 1,
+        "loi_ly_thuyet": true,
+        "kha_vi_bac_2": true,
+        "dinh_nghia_ket_luan": "khong_phat_hien_vi_pham",
+        "dinh_nghia_vi_pham": 0,
+        "hessian_ket_luan": "loi_chat_tren_tap_mau",
+        "hessian_lambda_min": 0.0004715517671747817,
+        "khop_ly_thuyet": true
+      },
+      {
+        "ten_ham": "binh_phuong_tong_hai_bien",
+        "cong_thuc": "(x1 + x2)^2",
+        "so_chieu": 2,
+        "loi_ly_thuyet": true,
+        "kha_vi_bac_2": true,
+        "dinh_nghia_ket_luan": "khong_phat_hien_vi_pham",
+        "dinh_nghia_vi_pham": 0,
+        "hessian_ket_luan": "loi_tren_tap_mau",
+        "hessian_lambda_min": 0.0,
+        "khop_ly_thuyet": true
+      },
+      {
+        "ten_ham": "tri_tuyet_doi",
+        "cong_thuc": "|x|",
+        "so_chieu": 1,
+        "loi_ly_thuyet": true,
+        "kha_vi_bac_2": false,
+        "dinh_nghia_ket_luan": "khong_phat_hien_vi_pham",
+        "dinh_nghia_vi_pham": 0,
+        "hessian_ket_luan": "khong_ap_dung_khong_c2",
+        "hessian_lambda_min": null,
+        "khop_ly_thuyet": true
+      },
+      {
+        "ten_ham": "ham_sin",
+        "cong_thuc": "sin(x)",
+        "so_chieu": 1,
+        "loi_ly_thuyet": false,
+        "kha_vi_bac_2": true,
+        "dinh_nghia_ket_luan": "khong_loi",
+        "dinh_nghia_vi_pham": 102,
+        "hessian_ket_luan": "khong_loi",
+        "hessian_lambda_min": -0.999788500005082,
+        "khop_ly_thuyet": true
+      }
+    ]
+  },
+  "sylvester_counterexample": {
+    "phuong_phap": "sylvester",
+    "kich_thuoc": 2,
+    "ma_tran": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0
+      ]
+    ],
+    "epsilon": 1e-09,
+    "la_pd": false,
+    "la_psd": false,
+    "phan_loai": "khong_psd",
+    "dinh_thuc_dan_dau": [
+      {
+        "cap": 1,
+        "chi_so": [
+          1
+        ],
+        "det": 0.0,
+        "duong_chat": false
+      },
+      {
+        "cap": 2,
+        "chi_so": [
+          1,
+          2
+        ],
+        "det": 0.0,
+        "duong_chat": false
+      }
+    ],
+    "tat_ca_con_chinh": [
+      {
+        "tap_chi_so": [
+          1
+        ],
+        "cap": 1,
+        "det": 0.0,
+        "khong_am": true
+      },
+      {
+        "tap_chi_so": [
+          2
+        ],
+        "cap": 1,
+        "det": -1.0,
+        "khong_am": false
+      },
+      {
+        "tap_chi_so": [
+          1,
+          2
+        ],
+        "cap": 2,
+        "det": 0.0,
+        "khong_am": true
+      }
+    ],
+    "so_con_chinh": 3,
+    "phan_vi_du_psd": {
+      "tap_chi_so": [
+        2
+      ],
+      "cap": 1,
+      "det": -1.0,
+      "khong_am": false
+    },
+    "gioi_han": "Tiêu chuẩn Sylvester áp dụng cho ma trận đối xứng; kiểm tra đủ 2^n - 1 định thức con chính có độ phức tạp O(2^n), chỉ phù hợp với n nhỏ."
+  },
+  "publisher_chi_phi": 64000.0,
+  "transport_mo_chi_phi": 64000.0,
+  "transport_cb_chi_phi": 64000.0,
+  "cutting_stock": {
+    "z_lp": 9.7,
+    "z_milp": 10.0,
+    "gap_phan_tram": 3.0927835051546464
+  },
+  "descent_kappa25": [
+    {
+      "method": "gd_fixed",
+      "iters": 315,
+      "converged": true,
+      "f_final": 4.622121275206437e-13,
+      "gnorm_final": 9.614698409421313e-07,
+      "time_ms": 1.696
+    },
+    {
+      "method": "heavy_ball",
+      "iters": 95,
+      "converged": true,
+      "f_final": 1.2982137997298271e-13,
+      "gnorm_final": 7.126520067619832e-07,
+      "time_ms": 0.711
+    },
+    {
+      "method": "nesterov",
+      "iters": 80,
+      "converged": true,
+      "f_final": 3.525654138000094e-13,
+      "gnorm_final": 8.397206842764331e-07,
+      "time_ms": 0.613
+    },
+    {
+      "method": "newton_damped",
+      "iters": 1,
+      "converged": true,
+      "f_final": 0.0,
+      "gnorm_final": 0.0,
+      "time_ms": 0.117
+    }
+  ],
+  "lagrange": {
+    "sai_khac_x": 0.0,
+    "sai_khac_lambda": 0.0
+  },
+  "boat_island": {
+    "x_cap_bo": [
+      4.000000000000002,
+      2.9999999999999996
+    ],
+    "khoang_cach": 2.2360679774997885
+  },
+  "gp_box_v8": {
+    "x": [
+      2.0000000000000018,
+      2.0000000000000018,
+      2.0000000000000018
+    ],
+    "S_star": 24.000000000000057
+  }
+}
