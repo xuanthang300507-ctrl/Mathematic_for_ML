@@ -1,0 +1,195 @@
+{
+  "coverage_experiment": {
+    "seed": 2026,
+    "coverage": {
+      "mean_known/two-sided": {
+        "contained": 9501,
+        "repetitions": 10000,
+        "coverage": 0.9501,
+        "target": 0.95,
+        "error": 9.999999999998899e-05,
+        "monte_carlo_se": 0.0021773835215689505
+      },
+      "mean_student/two-sided": {
+        "contained": 9518,
+        "repetitions": 10000,
+        "coverage": 0.9518,
+        "target": 0.95,
+        "error": 0.0018000000000000238,
+        "monte_carlo_se": 0.002141886084739336
+      },
+      "variance/two-sided": {
+        "contained": 9518,
+        "repetitions": 10000,
+        "coverage": 0.9518,
+        "target": 0.95,
+        "error": 0.0018000000000000238,
+        "monte_carlo_se": 0.002141886084739336
+      },
+      "proportion_wilson/two-sided": {
+        "contained": 9464,
+        "repetitions": 10000,
+        "coverage": 0.9464,
+        "target": 0.95,
+        "error": -0.0035999999999999366,
+        "monte_carlo_se": 0.002252266414081602
+      },
+      "mean_known/lower": {
+        "contained": 9502,
+        "repetitions": 10000,
+        "coverage": 0.9502,
+        "target": 0.95,
+        "error": 0.000200000000000089,
+        "monte_carlo_se": 0.0021753151495817785
+      },
+      "mean_student/lower": {
+        "contained": 9497,
+        "repetitions": 10000,
+        "coverage": 0.9497,
+        "target": 0.95,
+        "error": -0.00029999999999996696,
+        "monte_carlo_se": 0.002185632860294702
+      },
+      "variance/lower": {
+        "contained": 9498,
+        "repetitions": 10000,
+        "coverage": 0.9498,
+        "target": 0.95,
+        "error": -0.00019999999999997797,
+        "monte_carlo_se": 0.0021835741343036656
+      },
+      "proportion_wilson/lower": {
+        "contained": 9560,
+        "repetitions": 10000,
+        "coverage": 0.956,
+        "target": 0.95,
+        "error": 0.006000000000000005,
+        "monte_carlo_se": 0.002050950998927084
+      },
+      "mean_known/upper": {
+        "contained": 9494,
+        "repetitions": 10000,
+        "coverage": 0.9494,
+        "target": 0.95,
+        "error": -0.0005999999999999339,
+        "monte_carlo_se": 0.0021917946984149764
+      },
+      "mean_student/upper": {
+        "contained": 9499,
+        "repetitions": 10000,
+        "coverage": 0.9499,
+        "target": 0.95,
+        "error": -9.999999999998899e-05,
+        "monte_carlo_se": 0.002181513007066427
+      },
+      "variance/upper": {
+        "contained": 9490,
+        "repetitions": 10000,
+        "coverage": 0.949,
+        "target": 0.95,
+        "error": -0.0010000000000000009,
+        "monte_carlo_se": 0.0021999772726098796
+      },
+      "proportion_wilson/upper": {
+        "contained": 9602,
+        "repetitions": 10000,
+        "coverage": 0.9602,
+        "target": 0.95,
+        "error": 0.010200000000000098,
+        "monte_carlo_se": 0.001954890278250929
+      }
+    },
+    "bias": {
+      "var0_mean": 3.8350895705644397,
+      "var0_expected": 3.84,
+      "var1_mean": 3.994884969337958,
+      "var1_expected": 4.0
+    }
+  },
+  "exercises": {
+    "income": {
+      "n": 365,
+      "mean": 12.773972602739725,
+      "variance": 26.710447087159416,
+      "std": 5.16821507748656,
+      "mean_ci": [
+        12.242000736925883,
+        13.305944468553568
+      ]
+    },
+    "regression": {
+      "ols": [
+        1.06,
+        1.98
+      ],
+      "map": [
+        0.9636363636363635,
+        1.8857142857142855
+      ],
+      "ols_predictions": [
+        -1.9099999999999997,
+        2.05,
+        6.01
+      ],
+      "map_predictions": [
+        -1.864935064935065,
+        1.9064935064935062,
+        5.677922077922077
+      ],
+      "ols_test_mse": 0.0035666666666666776,
+      "map_test_mse": 0.043573396300669164
+    }
+  },
+  "estimation": {
+    "mean_rmse": {
+      "n": [
+        5,
+        20,
+        80,
+        320
+      ],
+      "rmse": [
+        1.3296925724967021,
+        0.6741474743374514,
+        0.33315667916835817,
+        0.16768382251748956
+      ],
+      "theory": [
+        1.3416407864998738,
+        0.6708203932499369,
+        0.33541019662496846,
+        0.16770509831248423
+      ]
+    },
+    "prior": {
+      "n": [
+        5,
+        10,
+        50,
+        100,
+        1000
+      ],
+      "mle": 0.6,
+      "map": [
+        0.5454545454545454,
+        0.5625,
+        0.5892857142857143,
+        0.5943396226415094,
+        0.5994035785288271
+      ]
+    },
+    "ascent": {
+      "converged": true,
+      "iterations": 27,
+      "parameters": [
+        1.8495394888827563,
+        0.9287284274219862
+      ],
+      "closed_form": [
+        1.8495394888827565,
+        0.928728319789988
+      ],
+      "max_parameter_error": 1.0763199820296165e-07
+    }
+  }
+}

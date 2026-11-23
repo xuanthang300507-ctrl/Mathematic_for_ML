@@ -1,0 +1,27 @@
+........F.                                                               [100%]
+================================== FAILURES ===================================
+____________________ test_beta_modes[0-0-1-0.5-expected8] _____________________
+
+m = 0, n = 0, a = 1, b = 0.5, expected = (1.0,)
+
+    @pytest.mark.parametrize("m,n,a,b,expected", [
+        (3, 5, 2, 2, (4/7,)), (3, 5, 1, 1, (.6,)),
+        (0, 4, 1, 1, (0.,)), (4, 4, 1, 1, (1.,)),
+        (0, 0, .5, .5, (0., 1.)), (0, 0, 1, 1, (0., 1.)),
+        (0, 0, .5, 2, (0.,)), (0, 0, 2, .5, (1.,)),
+        (0, 0, 1, .5, (1.,)), (0, 0, .5, 1, (0.,)),
+    ])
+    def test_beta_modes(m, n, a, b, expected):
+>       assert beta_bernoulli_map(m, n, a, b) == pytest.approx(expected)
+E       assert (0.0,) == approx((1.0 � 1.0e-06,))
+E         
+E         comparison failed. Mismatched elements: 1 / 1:
+E         Max absolute difference: 1.0
+E         Max relative difference: inf
+E         Index | Obtained | Expected     
+E         0     | 0.0      | 1.0 � 1.0e-06
+
+chapters\ch6_estimation\tests\test_estimators.py:103: AssertionError
+=========================== short test summary info ===========================
+FAILED chapters/ch6_estimation/tests/test_estimators.py::test_beta_modes[0-0-1-0.5-expected8]
+1 failed, 9 passed, 28 deselected in 2.05s

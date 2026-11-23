@@ -1,0 +1,14 @@
+Nguồn: yêu cầu người dùng trong hội thoại ngày 2026-11-19.
+Văn bản yêu cầu (giữ nội dung, bỏ mã escape khoảng trắng từ giao diện):
+
+đọc toàn bộ project Mathematic_for_ML
+thực hiện các nhiệm vụ bài tập của chương 6
+vào folder chapters/ch6_estimation
+tuân thủ các yêu cầu của project
+sau khi hoàn thiện hãy thực hiện đúng các bước kiếm thử theo chuẩn format
+tổng hợp prompt log khi tôi yêu cầu  theo đúng định dạng
+
+Tệp đề bài người dùng cung cấp:
+c:\Users\anh01\Downloads\Bài tập lớn Lập trình Phương pháp toán cho Máy học bằng Python với Vibe Coding.md
+
+Đây là lưu chứng cứ nguồn, chưa phải bản tổng hợp PROMPT_LOG.
