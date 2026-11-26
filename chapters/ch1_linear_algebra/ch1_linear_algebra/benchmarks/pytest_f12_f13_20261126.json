@@ -1,0 +1,37 @@
+{
+  "task": "CH1-BM01",
+  "recorded_at_utc": "2026-11-26T01:10:20.198Z",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "no:cacheprovider",
+    "chapters/ch1_linear_algebra/tests/test_determinant_laplace.py",
+    "chapters/ch1_linear_algebra/tests/test_determinant_elimination.py",
+    "-q",
+    "-rP"
+  ],
+  "environment": {
+    "PYTHONPATH": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\codex-ch1-f02-7dbe8fb02acc4107a9d417920e4fe67b",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "python_version": "3.12.7",
+  "numpy_version": "2.1.3",
+  "exit_code": 0,
+  "passed": 387,
+  "failed": 0,
+  "skipped": 0,
+  "pytest_summary_warnings": 1,
+  "pytest_elapsed_s": 2.33,
+  "stdout": "........................................................................ [ 18%]\r\n........................................................................ [ 37%]\r\n........................................................................ [ 55%]\r\n........................................................................ [ 74%]\r\n........................................................................ [ 93%]\r\n...........................                                              [100%]\r\n============================== warnings summary ===============================\r\nchapters/ch1_linear_algebra/tests/test_determinant_elimination.py::test_real_arithmetic_overflow_is_not_singularity[diagonal-product-c16]\r\n  C:\\Users\\ADMIN\\Toán cho ML\\chapters\\ch1_linear_algebra\\src\\determinant_elimination.py:111: RuntimeWarning: underflow encountered in scalar divide\r\n    factor = work[row, column] / pivot\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n=================================== PASSES ====================================\r\n_____ test_overflow_invalid_warnings_and_error_policy_restoration[f2-256] _____\r\n---------------------------- Captured stdout call -----------------------------\r\nf2: observed 3 warnings: ['overflow encountered in scalar multiply', 'overflow encountered in scalar multiply', 'invalid value encountered in scalar subtract']\r\n____ test_overflow_invalid_warnings_and_error_policy_restoration[f4-1e+20] ____\r\n---------------------------- Captured stdout call -----------------------------\r\nf4: observed 3 warnings: ['overflow encountered in scalar multiply', 'overflow encountered in scalar multiply', 'invalid value encountered in scalar subtract']\r\n___ test_overflow_invalid_warnings_and_error_policy_restoration[f8-1e+308] ____\r\n---------------------------- Captured stdout call -----------------------------\r\nf8: observed 3 warnings: ['overflow encountered in scalar multiply', 'overflow encountered in scalar multiply', 'invalid value encountered in scalar subtract']\r\n____ test_overflow_invalid_warnings_and_error_policy_restoration[c8-1e+20] ____\r\n---------------------------- Captured stdout call -----------------------------\r\nc8: observed 3 warnings: ['overflow encountered in scalar multiply', 'overflow encountered in scalar multiply', 'invalid value encountered in scalar subtract']\r\n___ test_overflow_invalid_warnings_and_error_policy_restoration[c16-1e+308] ___\r\n---------------------------- Captured stdout call -----------------------------\r\nc16: observed 3 warnings: ['overflow encountered in scalar multiply', 'overflow encountered in scalar multiply', 'invalid value encountered in scalar subtract']\r\n_____________ test_zero_coefficient_does_not_skip_nonfinite_minor _____________\r\n---------------------------- Captured stdout call -----------------------------\r\nzero coefficient: observed 3 arithmetic warnings\r\n_________ test_underflow_keeps_result_without_requiring_a_warning[f2] _________\r\n---------------------------- Captured stdout call -----------------------------\r\nf2: underflow result zero; observed 1 warnings\r\n_________ test_underflow_keeps_result_without_requiring_a_warning[f4] _________\r\n---------------------------- Captured stdout call -----------------------------\r\nf4: underflow result zero; observed 1 warnings\r\n_________ test_underflow_keeps_result_without_requiring_a_warning[f8] _________\r\n---------------------------- Captured stdout call -----------------------------\r\nf8: underflow result zero; observed 1 warnings\r\n_________ test_underflow_keeps_result_without_requiring_a_warning[c8] _________\r\n---------------------------- Captured stdout call -----------------------------\r\nc8: underflow result zero; observed 1 warnings\r\n________ test_underflow_keeps_result_without_requiring_a_warning[c16] _________\r\n---------------------------- Captured stdout call -----------------------------\r\nc16: underflow result zero; observed 1 warnings\r\n___ test_underflow_can_create_numeric_zero_without_exact_singularity[pivot] ___\r\n---------------------------- Captured stdout call -----------------------------\r\npivot: numeric zero from underflow; 1 warnings\r\n_ test_underflow_can_create_numeric_zero_without_exact_singularity[determinant] _\r\n---------------------------- Captured stdout call -----------------------------\r\ndeterminant: numeric zero from underflow; 1 warnings\r\n387 passed, 1 warning in 2.33s\r\n",
+  "sha256": {
+    "chapters/ch1_linear_algebra/src/determinant_elimination.py": "4E9CB8038D16E89F1A439D7EB4A01B2D69CA16B0109C40CD246A68541B00C06D",
+    "chapters/ch1_linear_algebra/src/determinant_laplace.py": "8AD1F34B8AB2BE26273E8A46BD3EE5181C803533296BA32747CF35F8258782DF",
+    "chapters/ch1_linear_algebra/tests/test_determinant_elimination.py": "E39C56D23044B6A3FB192B8984CA6CEBC577EBE6DF6D7308F7AF350FB41B9044",
+    "chapters/ch1_linear_algebra/tests/test_determinant_laplace.py": "F67F7C76B6A7FFDAB23BCAA7E0F7F45C39A2FDF23A26C99F4899F6A4B35D9DD0"
+  }
+}
