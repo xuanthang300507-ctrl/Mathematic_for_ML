@@ -185,3 +185,51 @@ def test_grad_determinant_checking():
     numerical = numerical_matrix_gradient(f, X)
     analytical = mc.grad_determinant(X)
     assert np.allclose(numerical, analytical, atol=1e-5)
+
+# =========================================================
+# 8. KIEM CHUNG QUY TAC TICH
+# =========================================================
+def test_product_rule_dot_checking():
+    def f(x):
+        return np.array([
+            x[0] ** 2,
+            np.sin(x[1])
+        ])
+    def g(x):
+        return np.array([
+            np.exp(x[0]),
+            x[0] * x[1]
+        ])
+    def h(x):
+        return f(x) @ g(x)
+    x = np.array([0.5, 0.8])
+    result = mc.product_rule_dot(f, g, x)
+    expected = mc.numerical_gradient_central(h, x)
+    assert np.allclose(result, expected, atol=1e-5)
+    
+# =========================================================
+# 9. KIEM CHUNG QUY TAC CHUOI
+# =========================================================
+def test_chain_rule_jacobian_checking():
+    def inner(x):
+        return np.array([
+            x[0] + x[1] ** 2,
+            x[0] * x[1]
+        ])
+    def outer(z):
+        return np.array([
+            z[0] ** 2 + z[1],
+            np.sin(z[0] * z[1])
+        ])
+    def composed(x):
+        return outer(inner(x))
+    x = np.array([1.0, 0.5])
+    z = inner(x)
+    J_inner = mc.numerical_jacobian(inner, x)
+    J_outer = mc.numerical_jacobian(outer, z)
+    result = mc.chain_rule_jacobian(
+        J_outer, J_inner
+    )
+    expected = mc.numerical_jacobian(composed, x)
+    assert np.allclose(result, expected, atol=1e-5)
+
