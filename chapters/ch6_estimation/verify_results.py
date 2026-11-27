@@ -1,6 +1,7 @@
 """Independent artifact/oracle checks, intentionally separate from estimators."""
 
 import json
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +16,10 @@ def main() -> None:
     Run after experiments. Raises AssertionError on a failed contract;
     writes measured numerical errors to evidence/oracle_metrics.json.
     """
-    evidence = Path(__file__).resolve().parent / "evidence"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--evidence-dir", type=Path,
+                        default=Path(__file__).resolve().parent / "evidence")
+    evidence = parser.parse_args().evidence_dir
     results = json.loads((evidence / "results.json").read_text(encoding="utf-8"))
     rng = np.random.default_rng(16)
     a = rng.normal(size=(5, 5)) + 5*np.eye(5)
@@ -48,12 +52,33 @@ def main() -> None:
     regression = results["exercises"]["regression"]
     np.testing.assert_allclose(regression["ols_predictions"], [-1.91, 2.05, 6.01])
     assert abs(regression["ols_test_mse"]-.00356666666666667) < 1e-12
+    for name in ("mle_gd", "map_gd"):
+        gd = regression[name]
+        assert gd["converged"] and gd["method"] == "gd_backtracking"
+        assert "ch5_optimization" in gd["backend"]
+        assert gd["max_parameter_error"] < 1e-5 and gd["gradient_norm"] < 1e-8
+        assert len(gd["trajectory"]) == gd["iterations"]+1
+        assert np.all(np.diff(gd["objective_history"]) <= 1e-14)
+        metrics[f"{name}_max_abs"] = gd["max_parameter_error"]
+    # Compare the new numeric estimators to independent reference solvers.
+    train = np.column_stack([np.ones(5), [-2., -1., 0., 1., 2.]])
+    target = np.array([-2.8, -1.1, 1.2, 2.9, 5.1])
+    np.testing.assert_allclose(regression["mle_gd"]["parameters"],
+                               np.linalg.lstsq(train, target, rcond=None)[0], atol=1e-5)
+    np.testing.assert_allclose(regression["map_gd"]["parameters"],
+                               np.linalg.solve(train.T@train+.5*np.eye(2), train.T@target),
+                               atol=1e-5)
     rmse = results["estimation"]["mean_rmse"]
     np.testing.assert_allclose(rmse["rmse"], rmse["theory"], rtol=.04)
     prior = results["estimation"]["prior"]
     assert np.all(np.diff(np.abs(np.array(prior["map"])-prior["mle"])) < 0)
     ascent = results["estimation"]["ascent"]
     assert ascent["converged"] and ascent["max_parameter_error"] < 1e-5
+    assert "ch5_optimization" in ascent["backend"]
+    assert ascent["gradient_norm"] < 1e-7
+    np.testing.assert_allclose(ascent["log_likelihood_history"],
+                               -np.array(ascent["objective_history"]))
+    metrics["normal_mle_ch5_max_abs"] = ascent["max_parameter_error"]
     (evidence / "oracle_metrics.json").write_text(json.dumps(metrics, indent=2),
                                                   encoding="utf-8")
     print(json.dumps(metrics, indent=2))

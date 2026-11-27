@@ -1,0 +1,55 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- C:\Mathematic_for_ML\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Mathematic_for_ML
+collecting ... collected 179 items / 4 errors
+
+=================================== ERRORS ====================================
+____ ERROR collecting chapters/ch5_optimization/tests/test_boat_island.py _____
+chapters\ch5_optimization\tests\test_boat_island.py:12: in <module>
+    _SPEC.loader.exec_module(_MOD)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1190: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Mathematic_for_ML\\chapters\\ch5_optimization\\Áp dụng thực tế\\thuyendao.py'
+___ ERROR collecting chapters/ch5_optimization/tests/test_cutting_stock.py ____
+chapters\ch5_optimization\tests\test_cutting_stock.py:12: in <module>
+    _SPEC.loader.exec_module(_MOD)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1190: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Mathematic_for_ML\\chapters\\ch5_optimization\\Áp dụng thực tế\\vantai2-maucat.py'
+_____ ERROR collecting chapters/ch5_optimization/tests/test_publisher.py ______
+chapters\ch5_optimization\tests\test_publisher.py:12: in <module>
+    _SPEC.loader.exec_module(_MOD)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1190: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Mathematic_for_ML\\chapters\\ch5_optimization\\Áp dụng thực tế\\bai_toan_nha_xuat_ban.py'
+_____ ERROR collecting chapters/ch5_optimization/tests/test_transport.py ______
+chapters\ch5_optimization\tests\test_transport.py:12: in <module>
+    _SPEC.loader.exec_module(_MOD)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1190: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Mathematic_for_ML\\chapters\\ch5_optimization\\Áp dụng thực tế\\vantai1.py'
+- generated xml file: C:\Mathematic_for_ML\chapters\ch6_estimation\evidence\review_2026_11_23\pytest.xml -
+=========================== short test summary info ===========================
+ERROR chapters/ch5_optimization/tests/test_boat_island.py - FileNotFoundError...
+ERROR chapters/ch5_optimization/tests/test_cutting_stock.py - FileNotFoundErr...
+ERROR chapters/ch5_optimization/tests/test_publisher.py - FileNotFoundError: ...
+ERROR chapters/ch5_optimization/tests/test_transport.py - FileNotFoundError: ...
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!
+============================== 4 errors in 5.69s ==============================

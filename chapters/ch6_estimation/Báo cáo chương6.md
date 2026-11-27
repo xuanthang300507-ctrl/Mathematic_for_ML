@@ -1,5 +1,52 @@
 # Báo cáo kiểm chứng Chương 6
 
+## Rà soát Gate 2 — Lời giải mẫu dựa trên mã nguồn
+
+### 1. Phương sai mẫu và MLE chuẩn
+
+Với mẫu $[1,2,3]$, trung bình là $2$ và tổng bình phương độ lệch là $2$. Phương sai chia $n$ bằng $2/3$, còn phương sai chia $n-1$ bằng $1$. Hàm normal_mle gọi sample_summary với ddof=0 vì nghiệm cực đại hóa log-likelihood chuẩn là
+
+$$
+\widehat{\sigma}^2_{\mathrm{MLE}}=\frac{1}{n}\sum_{i=1}^n (x_i-\bar x)^2.
+$$
+
+Với mẫu iid có phương sai hữu hạn, $\mathbb E[\sum_i(X_i-\bar X)^2]=(n-1)\sigma^2$ vì trung bình được ước lượng từ chính mẫu. Chia cho $n$ cho kỳ vọng $(n-1)\sigma^2/n$, thấp hơn phương sai thật khi $\sigma^2>0$. Nếu mẫu hằng, phương sai trả về bằng 0 và likelihood chuẩn không có cực đại hữu hạn trong miền $\sigma^2>0$. [Mã MLE chuẩn](src/estimators.py#L9)
+
+### 2. OLS, nghịch đảo chương 1 và gradient chương 3
+
+Từ $\mathrm{SSE}(w)=\lVert Xw-y\rVert_2^2$, đặt gradient bằng 0 để được $X^\mathsf TXw=X^\mathsf Ty$. Hàm ols_normal tính ma trận Gram $G=X^\mathsf TX$, gọi Gauss–Jordan của chương 1 qua inverse_gj để tìm $G^{-1}$ rồi nhân với $X^\mathsf Ty$. Hàm ols_gradient gọi gradient SSE của chương 3 và chia cho $n$ vì $\mathrm{MSE}=\mathrm{SSE}/n$. Nếu hai cột của $X$ giống nhau, các cột phụ thuộc tuyến tính, $G$ suy biến và hệ số OLS không duy nhất. Đường giải bằng nghịch đảo báo ValueError. Với ma trận hạng cột đầy đủ, $\kappa_2(G)=\kappa_2(X)^2$, nên kết quả nhạy với sai số làm tròn khi $X$ kém điều kiện. [Mã OLS và gradient](src/regression.py#L49)
+
+### 3. Cực đại hóa log-likelihood bằng Gradient Descent chương 5
+
+Hàm gradient_ascent truyền $f(\theta)=-\ell(\theta)$ và $\nabla f(\theta)=-\nabla\ell(\theta)$ cho Gradient Descent. Bước giảm trên $f$ tương ứng với bước tăng trên $\ell$. Backtracking Armijo thu nhỏ bước đến khi mục tiêu $f$ giảm đủ. Backend báo hội tụ khi $\lVert\nabla f(\theta)\rVert_2<\mathrm{tol}$. Nếu hết số vòng lặp trước khi đạt ngưỡng hoặc không tìm được bước Armijo hợp lệ, trạng thái là converged=False. Chuẩn gradient nhỏ cho biết điểm gần dừng theo tiêu chí số của thuật toán. Để kết luận đó là cực đại toàn cục còn cần tính chất phù hợp của bài toán, chẳng hạn $\ell$ lõm. [Mã chuyển đổi ascent/descent](src/optimization.py#L66)
+
+**Trạng thái nghiệm thu.** Ba lời giải trên là phần giải thích mẫu do trợ lý soạn từ mã nguồn. Tiêu chí hiểu mã của sinh viên F14 và E15 giữ trạng thái **NOT TESTED** cho đến khi có bằng chứng sinh viên tự giải thích và bảo vệ lời giải. [Checklist của dự án](../../flow/checklist.md)
+
+**Bổ sung 2026-11-26 — Gradient chương 3 và chuẩn hóa SSE/MSE:**
+`.venv/Scripts/python.exe -m pytest chapters/ch3_matrix_calculus/tests chapters/ch6_estimation/tests -q`
+đạt **163 passed in 19.98s**. `tests/test_ch3_integration.py` dùng spy xác
+nhận gọi `linear_regression_gradient` của chương 3; so gradient SSE/MSE với
+sai phân trung tâm cho n=1,5,13 (`rtol=1e-6, atol=1e-8`), kiểm tra gradient
+MSE bất biến khi nhân bản mẫu, bảo toàn đầu vào chỉ đọc và từ chối dữ liệu sai.
+Kiểm tra giá trị mục tiêu và gradient Gaussian với sigma2=1,4 và có/không
+prior; nghiệm GD khớp `np.linalg.solve` (`atol=1e-5`). Các kiểm thử tích hợp
+chương 1 và chương 5 trong bộ chương 6 cũng đạt. Test chương 3 đã dùng import
+package để chạy được từ gốc repository.
+
+**Bổ sung 2026-11-26 — Tích hợp nghịch đảo chương 1:**
+`.venv/Scripts/python.exe -m pytest chapters/ch1_linear_algebra/tests chapters/ch6_estimation/tests -q`
+đạt **1180 passed in 21.27s**. `tests/test_ch1_integration.py` kiểm tra bằng
+spy rằng OLS và Gaussian MAP thực sự gọi hàm chương 1, xác minh ma trận
+Gram truyền vào và đối chiếu nghiệm với `np.linalg.solve` (atol=1e-12).
+Đã kiểm tra import/tính OLS trong subprocess mới, đầu vào list/chỉ đọc,
+bảo toàn dữ liệu, dữ liệu không hữu hạn/phức, shape sai và suy biến số.
+Các kết quả ngày 2026-11-23 và 2026-11-19 bên dưới được giữ làm lịch sử.
+
+**Đợt rà soát 2026-11-23.** Xem [kết quả kiểm thử tích hợp](evidence/review_2026_11_23/ch6_pytest.txt) và [đối chiếu tham số](evidence/review_2026_11_23/oracle_metrics.json).
+Phần dưới giữ nguyên kết quả ngày 2026-11-19 (112 test), không đại diện cho
+số test và trạng thái tích hợp hiện tại. Bằng chứng mới tách riêng trong
+`evidence/review_2026_11_23/`.
+
 Ngày kiểm thử: **2026-11-19** (Asia/Saigon). Công cụ: Codex/GPT-6;
 Python 3.12.13, NumPy 2.5.5, SciPy 1.18.1, pytest 9.2.0,
 Matplotlib 3.11.2 trên Windows. Bản ghi môi trường thật:
@@ -22,8 +69,8 @@ Chạy từ `C:\Mathematic_for_ML`:
 
 | Lần | Kết quả quan sát | Bằng chứng |
 |---|---|---|
-| Bộ test ban đầu đủ 107 ca | 1 failed, 106 passed; lỗi đáp án tay | `evidence/iteration_1_pytest.txt`, `iteration_1.xml` |
-| Sửa đáp án test E2 | 107 passed in 1.85s | `evidence/iteration_2_pytest.txt`, `iteration_2.xml` |
+| Bộ test ban đầu đủ 107 ca | 1 failed, 106 passed; lỗi đáp án tay | `evidence/iteration_1_pytest.txt` |
+| Sửa đáp án test E2 | 107 passed in 1.85s | `evidence/iteration_2_pytest.txt` |
 | Rà thêm biên Beta bằng 1 | 1 failed, 9 passed, 28 deselected | `evidence/beta_boundary_before_fix.txt` |
 | T sau sửa MAP và bổ sung mô phỏng | **112 passed in 11.55s** | `evidence/final_pytest.txt`, `final.xml` |
 | E | exit0; đủ JSON và 3 biểu đồ | `evidence/experiments_stdout.txt`, `results.json` |

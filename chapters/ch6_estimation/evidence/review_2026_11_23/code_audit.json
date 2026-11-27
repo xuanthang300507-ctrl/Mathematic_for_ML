@@ -1,0 +1,17 @@
+{
+  "public_functions": 26,
+  "missing_hints_or_docstrings": [],
+  "prohibited_estimator_calls": [],
+  "chapter6_optimizer_loop_lines": [],
+  "ch1_python_files": 0,
+  "ch3_python_files": 0,
+  "python": "3.12.13 (main, Aug  7 2026, 02:26:41) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pytest": "9.2.0",
+    "matplotlib": "3.11.2",
+    "sympy": "1.14.0"
+  }
+}

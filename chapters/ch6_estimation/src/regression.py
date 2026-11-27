@@ -1,34 +1,25 @@
-"""Manual normal equations and chapter-local integration helpers."""
+"""Regression reusing Chapter 1 inversion, Chapter 3 gradients and Chapter 5 GD."""
 
 import numpy as np
 from numpy.typing import ArrayLike
 
+from chapters.ch1_linear_algebra.src import matrix_inverse_gauss_jordan as ch1_inverse
+from chapters.ch3_matrix_calculus.src import chapter3_matrix_calculus as ch3_calculus
+from chapters.ch5_optimization.optim.result import OptResult
+
 from .statistics import Array, _array
+from .optimization import gradient_descent
 
 
 def inverse_gj(matrix: ArrayLike) -> Array:
-    """Gauss-Jordan inverse A(n,n), partial pivoting; O(n³)/O(n²).
+    """Adapt Chapter 1 Gauss-Jordan to finite real ArrayLike A(n,n).
 
     Reduce [A|I] to [I|A^-1]. Reject pivots <= eps*n*max(abs(A)),
     so numerically singular inputs raise ValueError. No input mutation.
-    This helper can be replaced by the verified Chapter 1 API later.
+    Validation retains the Chapter 6 real-data contract; elimination is
+    delegated to Chapter 1. Time O(n³), storage O(n²).
     """
-    a = _array(matrix, 2)
-    n = a.shape[0]
-    if a.shape[1] != n:
-        raise ValueError("Expected a square matrix")
-    threshold = np.finfo(float).eps * n * np.max(np.abs(a))
-    augmented = np.concatenate((a.copy(), np.eye(n)), axis=1)
-    for col in range(n):
-        pivot = col + int(np.argmax(np.abs(augmented[col:, col])))
-        if abs(augmented[pivot, col]) <= threshold:
-            raise ValueError("Singular or numerically singular matrix")
-        augmented[[col, pivot]] = augmented[[pivot, col]]
-        augmented[col] /= augmented[col, col]
-        for row in range(n):
-            if row != col:
-                augmented[row] -= augmented[row, col] * augmented[col]
-    return augmented[:, n:]
+    return ch1_inverse.matrix_inverse_gauss_jordan(_array(matrix, 2))
 
 
 def _xy(x: ArrayLike, y: ArrayLike) -> tuple[Array, Array]:
@@ -84,13 +75,14 @@ def ols_gradient(x: ArrayLike, y: ArrayLike, w: ArrayLike) -> Array:
     """MSE gradient 2*X.T@(Xw-y)/n, shape(p,), O(np) time.
 
     X(n,p), y(n,), w(p,) finite real; invalid dimensions raise ValueError.
-    Local analytical Chapter 3 helper; does not use automatic derivatives.
+    Chapter 3 returns the SSE gradient; divide by n to obtain the MSE
+    gradient. This adapter keeps Chapter 6 validation and normalization.
     """
     design, target = _xy(x, y)
     weights = _array(w)
     if weights.size != design.shape[1]:
         raise ValueError("w must have p entries")
-    return 2 * design.T @ (design @ weights - target) / target.size
+    return ch3_calculus.linear_regression_gradient(design, target, weights) / target.size
 
 
 def regression_map(
@@ -107,3 +99,40 @@ def regression_map(
         raise ValueError("Variances must be positive finite")
     gram = design.T @ design + sigma2/tau2 * np.eye(design.shape[1])
     return inverse_gj(gram) @ design.T @ target
+
+
+def regression_gradient_descent(
+    x: ArrayLike, y: ArrayLike, sigma2: float = 1,
+    tau2: float | None = None, initial: ArrayLike | None = None,
+    tolerance: float = 1e-8, max_iterations: int = 10000,
+) -> OptResult:
+    """Hồi quy MLE/MAP bằng GD Armijo Chương5; không dùng nghiệm đóng.
+
+    X(n,p), y(n,), initial(p,) mặc định zero; sigma2>0, tau2>0 nếu có prior.
+    f=[SSE/sigma2+||w||²/tau2]/(2n); gradient=X.T@(Xw-y)/(n*sigma2)
+    +w/(n*tau2). tau2=None cho OLS/MLE; prior phạt cả intercept.
+    Trả OptResult, dừng theo chuẩn L2 gradient, không sửa dữ liệu.
+    ValueError nếu shape, variance hoặc settings sai. O(k*np) thời gian,
+    O(np+k*p) bộ nhớ. Hội tụ chậm nếu X kém điều kiện; nghiệm OLS chỉ
+    duy nhất khi X có hạng cột đầy đủ, MAP hữu hạn tau2 cho nghiệm duy nhất.
+    """
+    design, target = _xy(x, y)
+    if not np.isfinite(sigma2) or sigma2 <= 0:
+        raise ValueError("sigma2 must be positive finite")
+    if tau2 is not None and (not np.isfinite(tau2) or tau2 <= 0):
+        raise ValueError("tau2 must be positive finite")
+    point = np.zeros(design.shape[1]) if initial is None else _array(initial)
+    if point.size != design.shape[1]:
+        raise ValueError("initial must have p entries")
+    penalty = 0.0 if tau2 is None else 1.0 / tau2
+    n = target.size
+
+    def objective(w: Array) -> float:
+        residual = design @ w - target
+        return float((np.sum(residual**2)/sigma2 + penalty*np.sum(w**2))/(2*n))
+
+    def gradient(w: Array) -> Array:
+        return (ols_gradient(design, target, w)/(2*sigma2) + penalty*w/n)
+
+    return gradient_descent(objective, gradient, point, tolerance=tolerance,
+                            max_iterations=max_iterations)

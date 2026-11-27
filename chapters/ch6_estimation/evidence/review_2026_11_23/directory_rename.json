@@ -1,0 +1,30 @@
+﻿{
+    "source":  "C:\\Mathematic_for_ML\\chapters\\ch5_optimization\\Ăp dá»¥ng thá»±c táº¿",
+    "destination":  "C:\\Mathematic_for_ML\\chapters\\ch5_optimization\\Áp dụng thực tế",
+    "files":  [
+                  {
+                      "name":  "bai_toan_nha_xuat_ban.py",
+                      "sha256":  "9CEB940C23D69E6FA4493F38C27A528B59241B1A5A9662D85187121472CDB68E"
+                  },
+                  {
+                      "name":  "main.py",
+                      "sha256":  "C226E03D899F69E8AC01392A20ABE2643D6E3241D5F977C1EB68BEA245F4E272"
+                  },
+                  {
+                      "name":  "thuyendao.py",
+                      "sha256":  "693B1431085D15A4864EA99F35DFA6E8081780018552C9E33467B9C1428087BE"
+                  },
+                  {
+                      "name":  "vantai1.py",
+                      "sha256":  "A3469CB03C2D7C79FFD447304A22353FCFEB4A44FF144A9BD150AD5BF3A95949"
+                  },
+                  {
+                      "name":  "vantai2-maucat.py",
+                      "sha256":  "11FABB2D2D66E0C4BC029DD28BFDF6B97494077ACF97FC049D97777029CC1DCB"
+                  },
+                  {
+                      "name":  "__init__.py",
+                      "sha256":  "43C743DE350EFB7C1698AA79839CBBF3C8F6BB41A7E79E8437B4113AE6E7FE1F"
+                  }
+              ]
+}

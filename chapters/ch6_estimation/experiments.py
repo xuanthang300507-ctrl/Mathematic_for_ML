@@ -1,6 +1,7 @@
 """Reproducible Chapter 6 exercises. Run as a module from repository root."""
 
 import json
+import argparse
 import os
 from pathlib import Path
 
@@ -15,9 +16,24 @@ from .src.estimators import beta_bernoulli_map, normal_mle
 from .src.intervals import mean_interval, proportion_interval, variance_interval
 from .src.optimization import gradient_ascent, normal_log_likelihood, normal_score
 from .src.regression import ols_normal, polynomial_design, regression_map
+from .src.regression import regression_gradient_descent
 from .src.statistics import grouped_summary, sample_summary
+from chapters.ch5_optimization.optim.logger import log_experiment
+from chapters.ch5_optimization.optim.result import OptResult
 
 EVIDENCE = Path(__file__).resolve().parent / "evidence"
+
+
+def _optimizer_record(result: OptResult, expected: np.ndarray) -> dict:
+    return dict(
+        backend="chapters.ch5_optimization.optim.descent.gradient_descent_backtracking",
+        method=result.method, converged=result.converged, iterations=result.iters,
+        parameters=result.x.tolist(), closed_form=expected.tolist(),
+        max_parameter_error=float(np.max(np.abs(result.x-expected))),
+        gradient_norm=float(result.gnorms[-1]), message=result.message,
+        trajectory=result.xs.tolist(), objective_history=result.fs.tolist(),
+        gradient_norms=result.gnorms.tolist(),
+    )
 
 
 def coverage_experiment(repetitions: int = 10000, seed: int = 2026) -> dict:
@@ -72,6 +88,8 @@ def exercises() -> dict:
     design = polynomial_design(train_x, 1)
     ols = ols_normal(design, train_y)
     ridge = regression_map(design, train_y)
+    ols_gd = regression_gradient_descent(design, train_y)
+    ridge_gd = regression_gradient_descent(design, train_y, tau2=2.)
     test_design = polynomial_design([-1.5, .5, 2.5], 1)
     test_y = np.array([-2, 2, 6.])
     fig, ax = plt.subplots(figsize=(7, 4))
@@ -90,7 +108,9 @@ def exercises() -> dict:
                     ols_predictions=(test_design@ols).tolist(),
                     map_predictions=(test_design@ridge).tolist(),
                     ols_test_mse=float(np.mean((test_design@ols-test_y)**2)),
-                    map_test_mse=float(np.mean((test_design@ridge-test_y)**2))))
+                    map_test_mse=float(np.mean((test_design@ridge-test_y)**2)),
+                    mle_gd=_optimizer_record(ols_gd, ols),
+                    map_gd=_optimizer_record(ridge_gd, ridge)))
 
 
 def estimation_experiment(seed: int = 606) -> dict:
@@ -128,18 +148,23 @@ def estimation_experiment(seed: int = 606) -> dict:
     return dict(mean_rmse=dict(n=sizes.tolist(), rmse=rmse,
                                theory=(3/np.sqrt(sizes)).tolist()),
                 prior=dict(n=map_sizes.tolist(), mle=.6, map=modes),
-                ascent=dict(converged=ascent.converged, iterations=ascent.iterations,
-                    parameters=ascent.parameters.tolist(),
-                    closed_form=[mu, float(np.log(variance))],
-                    max_parameter_error=float(np.max(np.abs(
-                        ascent.parameters-[mu, np.log(variance)])))))
+                ascent=dict(
+                    **_optimizer_record(ascent.descent_result,
+                                        np.array([mu, np.log(variance)])),
+                    log_likelihood_history=ascent.history.tolist()))
 
 
 def main() -> None:
     """Write reproducible results and figures next to the chapter; CLI entry."""
-    EVIDENCE.mkdir(exist_ok=True)
+    global EVIDENCE
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=EVIDENCE)
+    EVIDENCE = parser.parse_args().output_dir
+    EVIDENCE.mkdir(parents=True, exist_ok=True)
     results = dict(coverage_experiment=coverage_experiment(), exercises=exercises(),
                    estimation=estimation_experiment())
+    for name, record in results.items():
+        log_experiment(f"ch6_{name}", {"output_dir": str(EVIDENCE)}, record)
     (EVIDENCE / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     coverage = results["coverage_experiment"]["coverage"]
     fig, ax = plt.subplots(figsize=(10, 5))
