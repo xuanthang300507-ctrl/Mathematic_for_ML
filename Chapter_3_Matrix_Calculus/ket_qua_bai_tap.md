@@ -34,7 +34,6 @@ Hessian giải tích:
  [0. 0. 6.]]
 ```
 
-numerical_gradient_error.png
 
 **Nhận xét:**
 
