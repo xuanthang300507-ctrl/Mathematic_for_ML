@@ -1,6 +1,5 @@
 """
 Các phép tính giải tích ma trận và công cụ kiểm chứng đạo hàm.
-
 Quy ước:
 - Gradient của hàm vô hướng theo vector x được biểu diễn dạng vector shape (n,).
 - Gradient của hàm vô hướng theo ma trận X dùng tích vô hướng Frobenius:
@@ -8,7 +7,6 @@ Quy ước:
   nên grad_X có cùng shape với X.
 - Jacobian của f : R^n -> R^m có shape (m, n).
 """
-
 from __future__ import annotations
 
 from typing import Callable
