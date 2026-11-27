@@ -1,40 +1,31 @@
-# TÀI LIỆU PROMPT – CHƯƠNG 3: GIẢI TÍCH MA TRẬN
-## 1. Prompt chính
-Xây dựng chương trình Python cho Chương 3: Giải tích ma trận (Matrix Calculus) trong môn Toán học cho Máy học (Mathematics for Machine Learning).
-Chương trình cần minh họa các khái niệm, công thức và phép tính quan trọng liên quan đến giải tích ma trận bằng ngôn ngữ Python.
-## 2. Yêu cầu kỹ thuật
-- Sử dụng Python làm ngôn ngữ lập trình chính.
-- Sử dụng thư viện NumPy để thực hiện các phép tính số học và phép toán ma trận.
-- Sử dụng Matplotlib để vẽ biểu đồ và trực quan hóa kết quả.
-- Tổ chức mã nguồn thành các hàm riêng biệt để dễ quản lý.
-- Bổ sung chú thích để giải thích những phép tính quan trọng trong chương trình.
-## 3. Các nội dung cần thực hiện
-Xây dựng các chức năng sau:
-1. Tính Gradient bằng phương pháp số (Numerical Gradient).
-2. Tính Gradient giải tích (Analytical Gradient).
-3. Xây dựng ma trận Jacobian (Jacobian Matrix).
-4. Tính ma trận Hessian bằng phương pháp số (Numerical Hessian).
-5. Tính ma trận Hessian giải tích (Analytical Hessian).
-6. Khai triển Taylor bậc nhất (First-order Taylor Approximation).
-7. Khai triển Taylor bậc hai (Second-order Taylor Approximation).
-8. Trực quan hóa sai số xấp xỉ Taylor.
-9. Xây dựng các bài toán cơ bản về giải tích ma trận.
-10. Minh họa ứng dụng trong bài toán Hồi quy tuyến tính (Linear Regression).
-## 4. Kiểm thử và xác minh kết quả
-- Chạy thử chương trình Python sau khi hoàn thành.
-- Hiển thị các kết quả tính toán Loss, Gradient, Hessian và Eigenvalues.
-- So sánh kết quả tính bằng phương pháp số và phương pháp giải tích khi phù hợp.
-- Trực quan hóa sai số xấp xỉ Taylor bằng thư viện Matplotlib.
-- Kiểm tra chương trình hoạt động chính xác và không phát sinh lỗi.
-## 5. Kết quả mong đợi
-Chương trình sau khi hoàn thành cần cung cấp:
-- Kết quả các phép tính số học.
-- Giá trị Gradient và ma trận Hessian.
-- Kết quả tính toán ma trận Jacobian.
-- Kết quả khai triển Taylor.
-- Biểu đồ thể hiện sai số xấp xỉ.
-- Ví dụ minh họa giải tích ma trận trong bài toán học máy cơ bản.
-## 6. Sản phẩm cuối cùng
-Lưu toàn bộ mã nguồn chương trình trong tệp:
-"chapter3_matrix_calculus.py"
-Chương trình cần có cấu trúc rõ ràng, dễ hiểu, có khả năng chạy lại và phù hợp với mục đích học tập, nghiên cứu và trình bày học thuật.
+# PROMPTS.md – Prompt log Chương 3
+
+> Công cụ dùng trong phiên hoàn thiện gói này: ChatGPT (GPT-6). Nếu nhóm còn dùng Gemini/Copilot/Claude hoặc phiên bản khác, bổ sung đúng công cụ và phiên bản thực tế. Prompt 2 bên dưới là tình huống tái hiện từ lỗi có sẵn trong mã nguồn ban đầu, không khẳng định là bản chép nguyên văn một hội thoại cũ.
+
+## Prompt 1 – Prompt chính xây dựng và kiểm chứng Chương 3
+
+**Ngữ cảnh:** Bài tập lớn môn Phương pháp toán cho Máy học; phần được phân công là Chương 3 – Giải tích ma trận. Đầu vào ban đầu gồm mã Python sử dụng NumPy/Matplotlib và tài liệu yêu cầu Chương 3.
+
+**Prompt (chuẩn hóa từ yêu cầu người học đã cung cấp):**
+
+> Hãy rà soát và hoàn thiện chương trình Python cho Chương 3 – Giải tích ma trận. Sử dụng NumPy cho phép tính, Matplotlib cho biểu đồ và pytest cho kiểm thử. Cài đặt gradient số bằng sai phân tiến/trung tâm, Jacobian, Hessian, các công thức đạo hàm giải tích gồm a.T@x, A@x, x.T@A@x, ||A@x-b||², trace(A@X), trace(X.T@A@X), a.T@X@b, ||X||_F² và det(X). Kiểm chứng từng công thức bằng sai phân số, kiểm chứng quy tắc tích và quy tắc chuỗi trên ví dụ bài giảng, chú ý shape và thứ tự nhân Jacobian. Bổ sung Taylor bậc 1/2, hai bài tự đặt (một bài cơ bản, một bài ứng dụng hồi quy tuyến tính), kiểm tra Loss/Gradient/Hessian/Eigenvalues. Thêm kiểm thử dữ liệu biên, type hints, docstring, README, LOG và AUDIT. Không được ghi kết quả chạy hoặc lịch sử công cụ nếu chưa thực sự kiểm tra.
+
+**Kết quả:** đã bổ sung mã, test và tài liệu. Kết quả chạy thực tế ghi trong `LOG.md`.
+
+## Prompt 2 – Trường hợp chưa tốt: biểu đồ gradient không thể hiện bậc sai số
+
+**Prompt tái hiện tình huống chưa tốt:**
+
+> Hãy vẽ đồ thị sai số của sai phân tiến và sai phân trung tâm cho hàm bậc hai, thêm hai đường tham chiếu O(delta) và O(delta^2).
+
+**Kết quả chưa tốt trong mã ban đầu:** hàm thử là `f(x)=x0**2 + 3*x1**2`. Sai phân trung tâm cho đạo hàm chính xác về mặt sai số cắt cụt đối với hàm bậc hai; do đó đường Central gần như nằm ở mức sai số làm tròn, không biểu diễn rõ miền hội tụ bậc hai.
+
+**Prompt sửa:**
+
+> Thay hàm thử bằng hàm có thành phần bậc ba, chẳng hạn `f(x,y)=x^3+2y^3+xy`. Tính gradient giải tích chính xác, khảo sát nhiều delta trên thang log-log, vẽ đường tham chiếu O(delta) và O(delta^2). Phân tích cả sai số cắt cụt và sai số làm tròn; không kết luận delta càng nhỏ thì luôn càng chính xác.
+
+**Bài học:** thiết kế ví dụ/oracle phải làm lộ được đặc tính cần kiểm chứng; một test chạy qua chưa chắc đã chứng minh được bậc hội tụ.
+
+## Thông tin cần người nộp xác nhận
+- Công cụ AI và phiên bản thực tế đã dùng trong toàn bộ quá trình.
+- Nếu giảng viên yêu cầu prompt log nguyên văn: thay phần chuẩn hóa/tái hiện bằng bản sao prompt và phản hồi thật từ lịch sử hội thoại của nhóm.
