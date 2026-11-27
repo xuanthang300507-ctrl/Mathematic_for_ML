@@ -1,16 +1,12 @@
-# Prompt Log tiêu biểu – Chương 2
+﻿# Nhật ký Prompt & Kiểm chứng AI – Chương 2
 
-## [Ch2-01] Khai triển Cholesky cho ma trận đối xứng xác định dương
-- **Mục tiêu:** Sinh hàm `cholesky_decompose` tự cài vòng lặp cho kích thước tổng quát `n x n`.
-- **Prompt (lần 1 – chưa tốt):** "Viết hàm Cholesky bằng NumPy cho ma trận xác định dương."
-- **Kết quả AI lần 1:** AI trả về một wrapper gọi thẳng `np.linalg.cholesky(A)` — vi phạm ràng buộc tự cài đặt thuật toán và không kiểm tra điều kiện xác định dương bằng định thức con chính.
-- **Kiểm chứng:** Thất bại yêu cầu tự cài đặt & kiểm tra đầu vào.
-- **Prompt sửa lỗi (lần 2):** "Không dùng `np.linalg.cholesky`. Hãy viết hàm tự cài `L` tam giác dưới sao cho `A = L @ L.T` (hoặc `L @ L.H`), kèm kiểm tra ma trận vuông và xác định dương bằng tiêu chuẩn Sylvester, có type hint và docstring."
-- **Kết quả cuối:** Đạt; khớp `np.linalg.cholesky` với sai số `< 1e-8` trên nhiều kích thước `2x2`, `3x3`, `4x4`.
-- **Bài học:** Luôn liệt kê rõ hàm thư viện bị cấm và yêu cầu thuật toán lõi ngay trong prompt đầu tiên.
+## Prompt 1: Cài đặt đổi cơ sở, Gram–Schmidt, ánh xạ tuyến tính, chéo hóa trực giao & Cholesky
+- **Mục tiêu prompt:** Yêu cầu cài đặt các hàm đại số tuyến tính cho Chương 2 (độc lập tuyến tính, hạng, chuẩn, đổi cơ sở, Gram–Schmidt, ảnh/hạt nhân, chéo hóa trực giao, Sylvester & Cholesky) với kích thước tổng quát và không gọi sẵn hàm phân rã/trị riêng có sẵn của NumPy/SciPy bên trong hàm tự cài.
+- **Lỗi AI gặp phải & cách xử lý:**
+  - Khi thêm code vào file qua PowerShell, dán thẳng đoạn mã Python vào dấu nhắc lệnh khiến PowerShell báo lỗi cú pháp (`Missing '(' after 'if'`, `Missing argument in parameter list`). Đã khắc phục bằng cách dùng `@' ... '@` kết hợp `Add-Content` / `Set-Content` với `-Encoding utf8`.
+  - Khi cập nhật import trong `test_vector_spaces.py` bằng mẫu chuỗi cố định, một số hàm mới chưa được chèn đúng vị trí gây `NameError`. Đã sửa bằng cách duyệt từng dòng và chèn trực tiếp sau dòng `from chapters.ch2_vector_spaces.src.vector_spaces import (`.
 
-## [Ch2-02] Tìm cơ sở không gian nhân Ker(A) và Im(A) từ ma trận ánh xạ tuyến tính
-- **Mục tiêu:** Tìm cơ sở ảnh và cơ sở nhân của ánh xạ tuyến tính `R^n -> R^m`.
-- **Prompt:** "Cho ma trận `A` kích thước `(m, n)`, hãy viết hàm tìm cơ sở của không gian ảnh và không gian nhân bằng biến đổi hàng RREF để kiểm tra `dim(Im) + dim(Ker) = n`."
-- **Kiểm chứng:** Khớp `scipy.linalg.null_space` về số chiều không gian nhân và thỏa `A @ ker_basis ≈ 0`.
-- **Bài học:** Kiểm tra chặt chỉ số cột tự do (`free_cols`) và cột cơ sở (`pivot_cols`) để không bị lệch chỉ số khi `rank == n` hoặc `rank == 0`.
+## Prompt 2: Bổ sung tích vô hướng, vết ma trận, đa thức đặc trưng, không gian riêng & ma trận trong cặp cơ sở
+- **Mục tiêu prompt:** Đối chiếu phần cài đặt hiện có với toàn bộ nội dung bài giảng, cài đặt bắt buộc, 5 đề mẫu và 2 bài tự đặt (kèm PCA từ đầu), bổ sung các hàm còn thiếu và viết test đối chiếu oracle (`np.linalg.qr`, `np.linalg.eigh`, `np.linalg.cholesky`, `scipy.linalg.null_space`).
+- **Lỗi AI gặp phải & cách xử lý:**
+  - Trong quá trình đối chiếu đầu ra trên terminal, một số file markdown/code hiển thị lỗi ký tự tiếng Việt do mã hóa UTF-8. Đã ghi lại `analysis.md` và `prompts.md` với `-Encoding utf8` và kiểm tra toàn bộ bộ test qua `python -m pytest`.
