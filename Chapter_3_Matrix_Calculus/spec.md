@@ -26,10 +26,10 @@
 Từ chối vector rỗng, vector không phải 1 chiều, NaN/Inf, bước sai phân không hữu hạn hoặc không dương, đầu ra hàm sai shape và kích thước ma trận không tương thích.
 
 ## 5. Definition of Done
-- [x] Có mã nguồn và lệnh chạy tái lập.
-- [x] Có test cho 8 gradient vô hướng/ma trận và Jacobian ánh xạ tuyến tính.
-- [x] Có kiểm chứng quy tắc tích và quy tắc chuỗi.
-- [x] Có bài mẫu hai biến và hai bài tự đặt (cơ bản + ML).
-- [x] Có hai biểu đồ sai số.
-- [x] Có LOG và AUDIT.
-- [ ] Người học tự đọc, giải thích mã và cập nhật lịch sử commit của repository nhóm.
+-  Có mã nguồn và lệnh chạy tái lập.
+-  Có test cho 8 gradient vô hướng/ma trận và Jacobian ánh xạ tuyến tính.
+-  Có kiểm chứng quy tắc tích và quy tắc chuỗi.
+-  Có bài mẫu hai biến và hai bài tự đặt (cơ bản + ML).
+-  Có hai biểu đồ sai số.
+-  Có LOG và AUDIT.
+-  Người học tự đọc, giải thích mã và cập nhật lịch sử commit của repository nhóm.
