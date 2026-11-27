@@ -12,13 +12,13 @@
 3. **Ánh xạ tuyến tính $f: \mathbb{R}^3 \to \mathbb{R}^4$, $f(x, y, z) = (2x, x + y, x - y, x + z)$:**
    - Lập ma trận chính tắc theo cột (`linear_map_standard_matrix`):
      $$M = \begin{pmatrix} 2 & 0 & 0 \\ 1 & 1 & 0 \\ 1 & -1 & 0 \\ 1 & 0 & 1 \end{pmatrix}$$
-   - $\operatorname{rank}(M) = 3 \implies \dim \operatorname{Im} f = 3$, $\dim \operatorname{Ker} f = 0$, thỏa mãn $\dim \operatorname{Im} f + \dim \operatorname{Ker} f = 3$.
+   - $\text{rank}(M) = 3 \implies \dim \text{Im} f = 3$, $\dim \text{Ker} f = 0$, thỏa mãn $\dim \text{Im} f + \dim \text{Ker} f = 3$.
    - Hỗ trợ đổi cơ sở tự đồng cấu $A' = P^{-1} A P$ (`change_linear_map_basis`) và ma trận trong cặp cơ sở $(B_{\text{in}}, B_{\text{out}})$ (`linear_map_matrix_between_bases`).
 
 4. **Trị riêng, vector riêng và chéo hóa trực giao ma trận $B = \begin{pmatrix} 3 & -2 & 0 \\ -2 & 3 & 0 \\ 0 & 0 & 5 \end{pmatrix}$:**
-   - Đa thức đặc trưng (`characteristic_poly_coeffs`) cho trị riêng $\lambda_1 = 1$ (bội $1$) và $\lambda_2 = 5$ (bội $2$), không gian riêng $N_\lambda = \operatorname{Ker}(B - \lambda I)$ (`eigenspace_basis`).
-   - Kiểm chứng: tổng trị riêng $1 + 5 + 5 = 11 = \operatorname{tr}(B)$ (`matrix_trace`), tích trị riêng $1 \cdot 5 \cdot 5 = 25 = \det(B)$, và $B v = \lambda v$.
-   - Chéo hóa trực giao (`orthogonal_diagonalize_symmetric`) cho $P^T P = I_3$ và $P^T B P = D = \operatorname{diag}(1, 5, 5)$, hỗ trợ tính lũy thừa $B^k = P D^k P^T$ (`matrix_power_via_diag`).
+   - Đa thức đặc trưng (`characteristic_poly_coeffs`) cho trị riêng $\lambda_1 = 1$ (bội $1$) và $\lambda_2 = 5$ (bội $2$), không gian riêng $N_\lambda = \text{Ker}(B - \lambda I)$ (`eigenspace_basis`).
+   - Kiểm chứng: tổng trị riêng $1 + 5 + 5 = 11 = \text{tr}(B)$ (`matrix_trace`), tích trị riêng $1 \cdot 5 \cdot 5 = 25 = \det(B)$, và $B v = \lambda v$.
+   - Chéo hóa trực giao (`orthogonal_diagonalize_symmetric`) cho $P^T P = I_3$ và $P^T B P = D = \text{diag}(1, 5, 5)$, hỗ trợ tính lũy thừa $B^k = P D^k P^T$ (`matrix_power_via_diag`).
 
 5. **Xét tính xác định dương của các ma trận đối xứng $2\times 2$ và $3\times 3$:**
    - **Ma trận $2\times 2$:** $\begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$ có định thức con chính $\Delta_1 = 5 > 0$ và $\Delta_2 = 6 > 0 \implies$ xác định dương theo tiêu chuẩn Sylvester (`is_positive_definite_sylvester`), khai triển được Cholesky $A = L L^H$ (`cholesky_decompose`).
@@ -27,15 +27,16 @@
 ## 2. Tự đặt đề (Có dữ liệu cụ thể & Đáp án đối chiếu)
 
 ### Bài tự đặt 1 (Cơ bản – Không gian đa thức & Ánh xạ đạo hàm trên $P_2[x]$)
-- **Đề bài:** Trên không gian đa thức bậc $\le 2$ ($P_2[x]$) với cơ sở $\{1, x, x^2\}$, xét ánh xạ đạo hàm $D(p(x)) = p'(x)$. Tìm ma trận biểu diễn $A_D$, cơ sở $\operatorname{Im} D$, cơ sở $\operatorname{Ker} D$, kiểm tra định lý hạng – vô hiệu và ma trận trong cặp cơ sở mới.
-- **Dữ liệu & Đáp án:** $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$; $\dim \operatorname{Im} D = 2$, $\dim \operatorname{Ker} D = 1$, tổng bằng $3$.
+- **Đề bài:** Trên không gian đa thức bậc $\le 2$ ($P_2[x]$) với cơ sở $\{1, x, x^2\}$, xét ánh xạ đạo hàm $D(p(x)) = p'(x)$. Tìm ma trận biểu diễn $A_D$, cơ sở $\text{Im} D$, cơ sở $\text{Ker} D$, kiểm tra định lý hạng – vô hiệu và ma trận trong cặp cơ sở mới.
+- **Dữ liệu & Đáp án:** $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$; $\dim \text{Im} D = 2$, $\dim \text{Ker} D = 1$, tổng bằng $3$.
 
 ### Bài tự đặt 2 (Ứng dụng ML – PCA từ đầu trên dữ liệu 3 chiều)
 - **Đề bài:** Cho $4$ mẫu trong $\mathbb{R}^3$: $(2, 0, 1)$, $(0, 2, -1)$, $(-2, 0, -1)$, $(0, -2, 1)$. Thực hiện PCA từ đầu (`pca_from_scratch`): trừ trung bình, lập ma trận hiệp phương sai đối xứng bán xác định dương, chéo hóa trực giao và chiếu lên $k = 2$ thành phần chính.
 - **Dữ liệu & Đáp án:** trung bình mẫu $(0, 0, 0)^T$, ma trận tọa độ `(4, 2)` và ma trận thành phần chính `(3, 2)` trực chuẩn.
 
 ## 3. Tổng hợp đối chiếu & Câu hỏi phản biện
-- **Oracle kiểm chứng:** đối chiếu $Q^T Q = I$ với `np.linalg.qr`, hạt nhân với `scipy.linalg.null_space`, trị riêng/chéo hóa với `np.linalg.eigh`, Cholesky với `np.linalg.cholesky`, cùng $A v = \lambda v$, $\operatorname{tr}(A)$, $\det(A)$ và $A^k$.
+- **Oracle kiểm chứng:** đối chiếu $Q^T Q = I$ với `np.linalg.qr`, hạt nhân với `scipy.linalg.null_space`, trị riêng/chéo hóa với `np.linalg.eigh`, Cholesky với `np.linalg.cholesky`, cùng $A v = \lambda v$, $\text{tr}(A)$, $\det(A)$ và $A^k$.
 - **Gram–Schmidt mất trực giao khi nào?** Khi hệ vector gần phụ thuộc tuyến tính hoặc số chiều lớn gây triệt tiêu chữ số có nghĩa; nhận biết qua $\|Q^T Q - I\|$ lớn hơn ngưỡng hoặc phần dư quá nhỏ.
 - **Vì sao ma trận đối xứng thực luôn chéo hóa trực giao được?** Trị riêng luôn thực, vector riêng của các trị riêng khác nhau trực giao nhau, và tổng số chiều không gian riêng đủ $n$ để tạo cơ sở trực chuẩn.
 - **Tránh nhầm lẫn đổi cơ sở ra sao?** Phân biệt rõ ma trận biểu diễn cơ sở với ma trận chuyển tọa độ $[u]_B = A \cdot [u]_S$ và cặp cơ sở $(B_{\text{in}}, B_{\text{out}})$, luôn kiểm chứng bằng phép nhân tọa độ trực tiếp.
+
