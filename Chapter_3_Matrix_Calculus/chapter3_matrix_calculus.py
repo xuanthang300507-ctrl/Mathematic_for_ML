@@ -1,339 +1,549 @@
+"""
+Các phép tính giải tích ma trận và công cụ kiểm chứng đạo hàm.
+
+Quy ước:
+- Gradient của hàm vô hướng theo vector x được biểu diễn dạng vector shape (n,).
+- Gradient của hàm vô hướng theo ma trận X dùng tích vô hướng Frobenius:
+      df = sum(grad_X * dX)
+  nên grad_X có cùng shape với X.
+- Jacobian của f : R^n -> R^m có shape (m, n).
+"""
+
+from __future__ import annotations
+
+from typing import Callable
 
 import numpy as np
-import matplotlib.pyplot as plt
-# =====================================================
-# 1. KIEM TRA DU LIEU DAU VAO
-# =====================================================
-def validate_vector(x):
-    x = np.asarray(x, dtype=float)
-    if x.ndim != 1:
-        raise ValueError("x phai la vector 1 chieu")
-    return x
-# =====================================================
-# 2. NUMERICAL GRADIENT
-# =====================================================
-def numerical_gradient_forward(f, x, delta=1e-5):
-    x = validate_vector(x)
-    if delta <= 0:
-        raise ValueError("delta phai duong")
+import numpy.typing as npt
 
-    grad = np.zeros(len(x))
-    for i in range(len(x)):
-        xp = x.copy()
-        xp[i] += delta
-        grad[i] = (f(xp) - f(x)) / delta
+FloatArray = npt.NDArray[np.float64]
+
+ScalarFunction = Callable[[FloatArray], float]
+VectorFunction = Callable[[FloatArray], npt.ArrayLike]
+
+
+# ============================================================
+# VALIDATION UTILITIES
+# ============================================================
+
+def _as_finite_array(
+    value: npt.ArrayLike,
+    name: str
+) -> FloatArray:
+    """Chuyển đầu vào thành ndarray float và từ chối NaN/Inf."""
+    array = np.asarray(value, dtype=float)
+
+    if not np.all(np.isfinite(array)):
+        raise ValueError(f"{name} không được chứa NaN hoặc Inf")
+
+    return array
+
+
+def validate_vector(
+    x: npt.ArrayLike,
+    *,
+    allow_empty: bool = False
+) -> FloatArray:
+    """Kiểm tra vector một chiều hữu hạn."""
+    array = _as_finite_array(x, "x")
+
+    if array.ndim != 1:
+        raise ValueError("x phải là vector một chiều")
+
+    if not allow_empty and array.size == 0:
+        raise ValueError("x không được là vector rỗng")
+
+    return array
+
+
+def _validate_delta(delta: float) -> float:
+    """Kiểm tra bước sai phân."""
+    if (
+        not np.isscalar(delta)
+        or not np.isfinite(delta)
+        or delta <= 0
+    ):
+        raise ValueError(
+            "delta phải là số hữu hạn và lớn hơn 0"
+        )
+
+    return float(delta)
+
+
+def _scalar_value(
+    f: ScalarFunction,
+    x: FloatArray
+) -> float:
+    """Đảm bảo f trả về đúng 1 giá trị vô hướng hữu hạn."""
+    value = np.asarray(f(x), dtype=float)
+
+    if value.ndim != 0:
+        raise ValueError(
+            "f phải trả về một giá trị vô hướng"
+        )
+
+    result = float(value)
+
+    if not np.isfinite(result):
+        raise ValueError(
+            "f trả về NaN hoặc Inf"
+        )
+
+    return result
+
+
+# ============================================================
+# NUMERICAL GRADIENT
+# ============================================================
+
+def numerical_gradient_forward(
+    f: ScalarFunction,
+    x: npt.ArrayLike,
+    delta: float = 1e-5
+) -> FloatArray:
+    """
+    Sai phân tiến.
+    Sai số cắt cụt O(delta).
+    """
+    point = validate_vector(x)
+    step = _validate_delta(delta)
+
+    grad = np.empty_like(point)
+
+    f0 = _scalar_value(f, point)
+
+    for i in range(point.size):
+        xp = point.copy()
+        xp[i] += step
+
+        grad[i] = (
+            _scalar_value(f, xp) - f0
+        ) / step
 
     return grad
-def numerical_gradient_central(f, x, delta=1e-5):
-    x = validate_vector(x)
-    if delta <= 0:
-        raise ValueError("delta phai duong")
 
-    grad = np.zeros(len(x))
-    for i in range(len(x)):
-        xp = x.copy()
-        xm = x.copy()
-        xp[i] += delta
-        xm[i] -= delta
-        grad[i] = (f(xp) - f(xm)) / (2 * delta)
+
+def numerical_gradient_central(
+    f: ScalarFunction,
+    x: npt.ArrayLike,
+    delta: float = 1e-5
+) -> FloatArray:
+    """
+    Sai phân trung tâm.
+    Sai số cắt cụt O(delta²).
+    """
+    point = validate_vector(x)
+    step = _validate_delta(delta)
+
+    grad = np.empty_like(point)
+
+    for i in range(point.size):
+        xp = point.copy()
+        xm = point.copy()
+
+        xp[i] += step
+        xm[i] -= step
+
+        grad[i] = (
+            _scalar_value(f, xp)
+            - _scalar_value(f, xm)
+        ) / (2.0 * step)
 
     return grad
-# =====================================================
-# 3. NUMERICAL JACOBIAN
-# =====================================================
-def numerical_jacobian(f, x, delta=1e-5):
-    x = validate_vector(x)
-    if delta <= 0:
-        raise ValueError("delta phai duong")
-    y = np.asarray(f(x.copy()), dtype=float)
-    if y.ndim != 1:
-        raise ValueError("f phai tra ve vector")
-    J = np.zeros((len(y), len(x)))
-    for i in range(len(x)):
-        xp = x.copy()
-        xm = x.copy()
-        xp[i] += delta
-        xm[i] -= delta
-        J[:, i] = (
-            np.asarray(f(xp)) - np.asarray(f(xm))
-        ) / (2 * delta)
-    return J
-# =====================================================
-# 4. NUMERICAL HESSIAN
-# =====================================================
-def numerical_hessian(f, x, delta=1e-4):
-    x = validate_vector(x)
-    if delta <= 0:
-        raise ValueError("delta phai duong")
 
-    n = len(x)
-    H = np.zeros((n, n))
-    f0 = f(x)
 
-    for i in range(n):
-        # Dao ham bac hai theo tung bien
-        xp = x.copy()
-        xm = x.copy()
-        xp[i] += delta
-        xm[i] -= delta
+# ============================================================
+# NUMERICAL JACOBIAN
+# ============================================================
 
-        H[i, i] = (f(xp) - 2 * f0 + f(xm)) / delta**2
+def numerical_jacobian(
+    f: VectorFunction,
+    x: npt.ArrayLike,
+    delta: float = 1e-5
+) -> FloatArray:
+    """
+    Jacobian bằng sai phân trung tâm.
 
-        # Dao ham rieng phan hon hop
-        for j in range(i + 1, n):
-            xpp = x.copy()
-            xpm = x.copy()
-            xmp = x.copy()
-            xmm = x.copy()
+    J[i,j] = d f_i / d x_j
+    """
+    point = validate_vector(x)
+    step = _validate_delta(delta)
 
-            xpp[i] += delta
-            xpp[j] += delta
+    y0 = _as_finite_array(
+        f(point.copy()),
+        "f(x)"
+    )
 
-            xpm[i] += delta
-            xpm[j] -= delta
+    if y0.ndim != 1 or y0.size == 0:
+        raise ValueError(
+            "f phải trả về vector một chiều không rỗng"
+        )
 
-            xmp[i] -= delta
-            xmp[j] += delta
+    m = y0.size
+    n = point.size
 
-            xmm[i] -= delta
-            xmm[j] -= delta
+    jac = np.empty((m, n))
 
-            value = (
-                f(xpp) - f(xpm) - f(xmp) + f(xmm)
-            ) / (4 * delta**2)
+    for j in range(n):
+        xp = point.copy()
+        xm = point.copy()
 
-            H[i, j] = value
-            H[j, i] = value
+        xp[j] += step
+        xm[j] -= step
 
-    return H
-# =====================================================
-# 5. BANG 8 CONG THUC DAO HAM
-# =====================================================
-def grad_linear(a, x=None):
-    """Gradient cua f(x) = a.T @ x."""
-    return np.asarray(a, dtype=float)
-def grad_quadratic(A, x):
-    """Gradient cua f(x) = x.T @ A @ x."""
-    return (A + A.T) @ x
-def grad_least_squares(A, x, b):
-    """Gradient cua ||Ax-b||^2."""
-    return 2 * A.T @ (A @ x - b)
-def grad_frobenius(X):
-    """Gradient cua ||X||_F^2."""
-    return 2 * X
-def grad_trace_AX(A):
-    """Gradient cua trace(AX)."""
-    return A.T
-def grad_trace_XTAX(A, X):
-    """Gradient cua trace(X.T @ A @ X)."""
-    return (A + A.T) @ X
-def grad_bilinear_matrix(a, b):
-    """Gradient cua a.T @ X @ b."""
-    return np.outer(a, b)
-def grad_determinant(X):
-    """Gradient cua det(X), dung ma tran cofactor."""
-    X = np.asarray(X, dtype=float)
-    if X.ndim != 2 or X.shape[0] != X.shape[1]:
-        raise ValueError("X phai la ma tran vuong")
-    n = X.shape[0]
-    C = np.zeros_like(X)
+        fp = _as_finite_array(f(xp), "f(x+)")
+        fm = _as_finite_array(f(xm), "f(x-)")
+
+        if fp.shape != y0.shape:
+            raise ValueError(
+                "Shape của f(x+delta) không hợp lệ"
+            )
+
+        if fm.shape != y0.shape:
+            raise ValueError(
+                "Shape của f(x-delta) không hợp lệ"
+            )
+
+        jac[:, j] = (
+            fp - fm
+        ) / (2.0 * step)
+
+    return jac
+
+
+# ============================================================
+# NUMERICAL HESSIAN
+# ============================================================
+
+def numerical_hessian(
+    f: ScalarFunction,
+    x: npt.ArrayLike,
+    delta: float = 1e-5
+) -> FloatArray:
+    """
+    Hessian bằng sai phân trung tâm.
+    """
+    point = validate_vector(x)
+    step = _validate_delta(delta)
+
+    n = point.size
+
+    hess = np.empty((n, n))
+
     for i in range(n):
         for j in range(n):
-            minor = np.delete(
-                np.delete(X, i, axis=0), j, axis=1
-            )
-            C[i, j] = ((-1) ** (i + j)) * np.linalg.det(minor)
 
-    return C
-# =====================================================
-# 6. QUY TAC TICH
-# =====================================================
-def product_rule_dot(f, g, x, delta=1e-5):
-    """Gradient cua h(x) = f(x).T @ g(x)."""
-    x = validate_vector(x)
-    fx = np.asarray(f(x.copy()), dtype=float)
-    gx = np.asarray(g(x.copy()), dtype=float)
-    if fx.ndim != 1 or gx.ndim != 1 or fx.shape != gx.shape:
-        raise ValueError("f va g phai tra ve vector cung kich thuoc")
-    Jf = numerical_jacobian(f, x, delta)
-    Jg = numerical_jacobian(g, x, delta)
-    return Jf.T @ gx + Jg.T @ fx
-# =====================================================
-# 7. QUY TAC CHUOI
-# =====================================================
-def chain_rule_jacobian(J_outer, J_inner):
-    """Jacobian ham hop: J_outer @ J_inner."""
-    J_outer = np.asarray(J_outer, dtype=float)
-    J_inner = np.asarray(J_inner, dtype=float)
+            xpp = point.copy()
+            xpm = point.copy()
+            xmp = point.copy()
+            xmm = point.copy()
 
-    if J_outer.ndim != 2 or J_inner.ndim != 2:
-        raise ValueError("Jacobian phai la ma tran")
+            xpp[i] += step
+            xpp[j] += step
 
-    if J_outer.shape[1] != J_inner.shape[0]:
-        raise ValueError("Kich thuoc khong tuong thich")
+            xpm[i] += step
+            xpm[j] -= step
 
-    return J_outer @ J_inner
-# =====================================================
-# 8. TAYLOR BAC 1 VA BAC 2
-# =====================================================
-def taylor_first(f0, gradient, x, x0):
-    """Taylor bac 1."""
-    d = validate_vector(x) - validate_vector(x0)
-    gradient = validate_vector(gradient)
+            xmp[i] -= step
+            xmp[j] += step
 
-    if d.shape != gradient.shape:
-        raise ValueError("Kich thuoc khong tuong thich")
+            xmm[i] -= step
+            xmm[j] -= step
 
-    return float(f0 + gradient @ d)
+            hess[i, j] = (
+                _scalar_value(f, xpp)
+                - _scalar_value(f, xpm)
+                - _scalar_value(f, xmp)
+                + _scalar_value(f, xmm)
+            ) / (4.0 * step * step)
 
-def taylor_second(f0, gradient, hessian, x, x0):
-    """Taylor bac 2."""
-    d = validate_vector(x) - validate_vector(x0)
-    gradient = validate_vector(gradient)
-    H = np.asarray(hessian, dtype=float)
+    return hess
 
-    if H.shape != (len(d), len(d)):
-        raise ValueError("Hessian sai kich thuoc")
+
+# ============================================================
+# TAYLOR APPROXIMATION
+# ============================================================
+
+def taylor_first(
+    f0: float,
+    grad0: FloatArray,
+    x: FloatArray,
+    x0: FloatArray
+) -> float:
+    dx = x - x0
 
     return float(
-        f0 + gradient @ d + 0.5 * d @ H @ d
+        f0 + grad0 @ dx
     )
-# =====================================================
-# 9. UNG DUNG HOI QUY TUYEN TINH
-# =====================================================
-def linear_regression_loss(X, y, w):
-    """L(w) = ||Xw-y||^2."""
-    X = np.asarray(X, dtype=float)
-    y = validate_vector(y)
-    w = validate_vector(w)
 
-    if X.ndim != 2 or X.shape != (len(y), len(w)):
-        raise ValueError("Kich thuoc du lieu khong hop le")
 
-    residual = X @ w - y
+def taylor_second(
+    f0: float,
+    grad0: FloatArray,
+    hess0: FloatArray,
+    x: FloatArray,
+    x0: FloatArray
+) -> float:
+    dx = x - x0
+
+    return float(
+        f0
+        + grad0 @ dx
+        + 0.5 * dx @ hess0 @ dx
+    )
+
+
+# ============================================================
+# LINEAR REGRESSION
+# ============================================================
+
+def linear_regression_loss(
+    X: npt.ArrayLike,
+    y: npt.ArrayLike,
+    w: npt.ArrayLike
+) -> float:
+
+    design = _as_finite_array(X, "X")
+    target = validate_vector(y)
+    weights = validate_vector(w)
+
+    if design.ndim != 2:
+        raise ValueError(
+            "X phải là ma trận hai chiều"
+        )
+
+    if design.shape != (
+        target.size,
+        weights.size,
+    ):
+        raise ValueError(
+            "X phải có shape (len(y), len(w))"
+        )
+
+    residual = design @ weights - target
+
     return float(residual @ residual)
 
-def linear_regression_gradient(X, y, w):
-    """Gradient = 2X.T(Xw-y)."""
-    X = np.asarray(X, dtype=float)
-    y = validate_vector(y)
-    w = validate_vector(w)
 
-    if X.ndim != 2 or X.shape != (len(y), len(w)):
-        raise ValueError("Kich thuoc du lieu khong hop le")
-    return 2 * X.T @ (X @ w - y)
+def linear_regression_gradient(
+    X: npt.ArrayLike,
+    y: npt.ArrayLike,
+    w: npt.ArrayLike
+) -> FloatArray:
 
-def linear_regression_hessian(X):
-    """Hessian = 2X.T @ X."""
-    X = np.asarray(X, dtype=float)
+    design = _as_finite_array(X, "X")
+    target = validate_vector(y)
+    weights = validate_vector(w)
 
-    if X.ndim != 2:
-        raise ValueError("X phai la ma tran")
+    if design.ndim != 2:
+        raise ValueError(
+            "X phải là ma trận hai chiều"
+        )
 
-    return 2 * X.T @ X
-# =====================================================
-# 10. VE BIEU DO SAI SO GRADIENT
-# =====================================================
-def plot_gradient_error():
-    def f(x):
-        return x[0]**2 + 3*x[1]**2
+    if design.shape != (
+        target.size,
+        weights.size,
+    ):
+        raise ValueError(
+            "X phải có shape (len(y), len(w))"
+        )
 
-    x = np.array([2.0, 1.0])
-    exact = np.array([4.0, 6.0])
+    return 2.0 * design.T @ (
+        design @ weights - target
+    )
 
-    deltas = np.logspace(-1, -8, 30)
 
-    error_forward = []
-    error_central = []
+def linear_regression_hessian(
+    X: npt.ArrayLike
+) -> FloatArray:
+    """
+    Hessian của L(w)=||Xw-y||².
+    """
+    design = _as_finite_array(X, "X")
 
-    for d in deltas:
-        gf = numerical_gradient_forward(f, x, d)
-        gc = numerical_gradient_central(f, x, d)
+    if design.ndim != 2 or 0 in design.shape:
+        raise ValueError(
+            "X phải là ma trận hai chiều không rỗng"
+        )
 
-        error_forward.append(np.linalg.norm(gf - exact))
-        error_central.append(np.linalg.norm(gc - exact))
+    return 2.0 * design.T @ design
+
+
+# ============================================================
+# PLOTS
+# ============================================================
+
+def plot_gradient_error(
+    output_path: str = "gradient_error.png"
+) -> None:
+
+    import matplotlib.pyplot as plt
+
+    def f(z: FloatArray) -> float:
+        return float(
+            z[0] ** 3
+            + 2.0 * z[1] ** 3
+            + z[0] * z[1]
+        )
+
+    point = np.array([0.7, -0.4])
+
+    exact = np.array([
+        3.0 * point[0] ** 2 + point[1],
+        6.0 * point[1] ** 2 + point[0],
+    ])
+
+    deltas = np.logspace(-1, -7, 40)
+
+    err_forward = []
+    err_central = []
+
+    for step in deltas:
+        err_forward.append(
+            np.linalg.norm(
+                numerical_gradient_forward(
+                    f,
+                    point,
+                    step,
+                ) - exact
+            )
+        )
+
+        err_central.append(
+            np.linalg.norm(
+                numerical_gradient_central(
+                    f,
+                    point,
+                    step,
+                ) - exact
+            )
+        )
 
     plt.figure(figsize=(8, 5))
-    plt.loglog(deltas, error_forward, label="Forward")
-    plt.loglog(deltas, error_central, label="Central")
-    plt.loglog(deltas, deltas, "--", label="O(delta)")
-    plt.loglog(deltas, deltas**2, ":", label="O(delta^2)")
 
-    plt.xlabel("Delta")
-    plt.ylabel("Error")
-    plt.title("Numerical Gradient Error")
-    plt.legend()
+    plt.loglog(
+        deltas,
+        err_forward,
+        "o-",
+        ms=3,
+        label="Sai phân tiến",
+    )
+
+    plt.loglog(
+        deltas,
+        err_central,
+        "o-",
+        ms=3,
+        label="Sai phân trung tâm",
+    )
+
+    plt.loglog(
+        deltas,
+        deltas,
+        "--",
+        label="O(delta)",
+    )
+
+    plt.loglog(
+        deltas,
+        deltas ** 2,
+        ":",
+        label="O(delta²)",
+    )
+
+    plt.xlabel("Bước sai phân delta")
+    plt.ylabel("Sai số")
+
     plt.grid(True, which="both")
-    plt.gca().invert_xaxis()
-    plt.tight_layout()
-    plt.savefig("gradient_error.png", dpi=300)
-    plt.show()
-# =====================================================
-# 11. VE BIEU DO SAI SO TAYLOR
-# =====================================================
-def plot_taylor_error():
-    def f(x):
-        return x[0]**3 + x[1]**3 + x[0]*x[1]
+    plt.legend()
 
-    def grad(x):
+    plt.tight_layout()
+    plt.savefig(output_path, dpi=300)
+    plt.close()
+
+
+def plot_taylor_error(
+    output_path: str = "taylor_error.png"
+) -> None:
+
+    import matplotlib.pyplot as plt
+
+    def f(z: FloatArray) -> float:
+        return float(
+            z[0]**3 + z[1]**3 + z[0]*z[1]
+        )
+
+    def grad(z: FloatArray) -> FloatArray:
         return np.array([
-            3*x[0]**2 + x[1],
-            3*x[1]**2 + x[0]
+            3*z[0]**2 + z[1],
+            3*z[1]**2 + z[0]
         ])
 
-    def hessian(x):
+    def hess(z: FloatArray) -> FloatArray:
         return np.array([
-            [6*x[0], 1.0],
-            [1.0, 6*x[1]]
+            [6*z[0], 1.0],
+            [1.0, 6*z[1]]
         ])
 
     x0 = np.array([1.0, 1.0])
-    f0 = f(x0)
-    g0 = grad(x0)
-    H0 = hessian(x0)
 
-    distances = np.logspace(-3, -0.5, 30)
-    errors1 = []
-    errors2 = []
+    direction = np.array(
+        [1.0, 1.0]
+    ) / np.sqrt(2.0)
 
-    direction = np.array([1.0, 1.0])
-    direction /= np.linalg.norm(direction)
+    distances = np.logspace(-3, -0.5, 35)
 
-    for r in distances:
-        x = x0 + r * direction
+    err1 = []
+    err2 = []
 
-        t1 = taylor_first(f0, g0, x, x0)
-        t2 = taylor_second(f0, g0, H0, x, x0)
+    for radius in distances:
+        x = x0 + radius * direction
 
-        errors1.append(abs(f(x) - t1))
-        errors2.append(abs(f(x) - t2))
+        t1 = taylor_first(
+            f(x0),
+            grad(x0),
+            x,
+            x0
+        )
+
+        t2 = taylor_second(
+            f(x0),
+            grad(x0),
+            hess(x0),
+            x,
+            x0
+        )
+
+        err1.append(abs(f(x) - t1))
+        err2.append(abs(f(x) - t2))
 
     plt.figure(figsize=(8, 5))
-    plt.loglog(distances, errors1, label="Taylor bac 1")
-    plt.loglog(distances, errors2, label="Taylor bac 2")
-    plt.loglog(distances, distances**2, "--", label="O(r^2)")
-    plt.loglog(distances, distances**3, ":", label="O(r^3)")
 
-    plt.xlabel("Distance to expansion point")
-    plt.ylabel("Approximation error")
-    plt.title("Taylor Approximation Error")
+    plt.loglog(distances, err1, label="Taylor bậc 1")
+    plt.loglog(distances, err2, label="Taylor bậc 2")
+
     plt.legend()
-    plt.grid(True, which="both")
-    plt.gca().invert_xaxis()
-    plt.tight_layout()
-    plt.savefig("taylor_error.png", dpi=300)
-    plt.show()
-# =====================================================
-# 12. HAI BAI TAP TU DAT
-# =====================================================
+    plt.grid(True)
 
-def basic_problem():
-    """Bai tap co ban: ham ba bien."""
-    def f(x):
-        return (
-            x[0]**2 + 2*x[1]**2
-            + 3*x[2]**2 + x[0]*x[1]
+    plt.tight_layout()
+    plt.savefig(output_path, dpi=300)
+    plt.close()
+
+
+# ============================================================
+# DEMONSTRATIONS
+# ============================================================
+
+def basic_problem() -> None:
+
+    def f(x: FloatArray) -> float:
+        return float(
+            x[0]**2
+            + 2*x[1]**2
+            + 3*x[2]**2
+            + x[0]*x[1]
         )
+
     x = np.array([1.0, -2.0, 0.5])
 
     grad_exact = np.array([
@@ -342,44 +552,88 @@ def basic_problem():
         6*x[2]
     ])
 
-    H_exact = np.array([
-        [2, 1, 0],
-        [1, 4, 0],
-        [0, 0, 6]
-    ], dtype=float)
+    hess_exact = np.array([
+        [2.0, 1.0, 0.0],
+        [1.0, 4.0, 0.0],
+        [0.0, 0.0, 6.0]
+    ])
 
-    print("\nBAI TAP CO BAN")
-    print("Gradient so:", numerical_gradient_central(f, x))
-    print("Gradient giai tich:", grad_exact)
-    print("Hessian so:", numerical_hessian(f, x))
-    print("Hessian giai tich:\n", H_exact)
+    print("\n=== BAI TAP CO BAN ===")
+    print("Gradient số:", numerical_gradient_central(f, x))
+    print("Gradient giải tích:", grad_exact)
 
-def ml_problem():
-    """Bai tap ung dung: hoi quy tuyen tinh."""
-    X = np.array([
-        [1, 0],
-        [1, 1],
-        [1, 2],
-        [1, 3]
-    ], dtype=float)
+    print("Hessian số:")
+    print(numerical_hessian(f, x))
 
-    y = np.array([1, 2, 2.5, 4], dtype=float)
-    w = np.array([0.5, 1.0])
+    print("Hessian giải tích:")
+    print(hess_exact)
 
-    loss = lambda w: linear_regression_loss(X, y, w)
 
-    H = linear_regression_hessian(X)
+def ml_problem() -> None:
 
-    print("\nBAI TAP HOI QUY TUYEN TINH")
-    print("Loss:", loss(w))
-    print("Gradient:", linear_regression_gradient(X, y, w))
-    print("Hessian:\n", H)
-    print("Eigenvalues:", np.linalg.eigvalsh(H))
-# =====================================================
-# 13. CHAY CHUONG TRINH
-# =====================================================
-if __name__ == "__main__":
+    design = np.array([
+        [1.0, 0.0],
+        [1.0, 1.0],
+        [1.0, 2.0],
+        [1.0, 3.0]
+    ])
+
+    target = np.array([
+        1.0,
+        2.0,
+        2.5,
+        4.0
+    ])
+
+    weights = np.array([
+        0.5,
+        1.0
+    ])
+
+    print("\n=== BAI TAP HOI QUY ===")
+
+    print(
+        "Loss:",
+        linear_regression_loss(
+            design,
+            target,
+            weights
+        )
+    )
+
+    print(
+        "Gradient:",
+        linear_regression_gradient(
+            design,
+            target,
+            weights
+        )
+    )
+
+    hess = linear_regression_hessian(design)
+
+    print("Hessian:")
+    print(hess)
+
+    print(
+        "Eigenvalues:",
+        np.linalg.eigvalsh(hess)
+    )
+
+
+def run_demonstrations() -> None:
     basic_problem()
     ml_problem()
+
     plot_gradient_error()
     plot_taylor_error()
+
+    print(
+        "\nĐã lưu:"
+        "\n- gradient_error.png"
+        "\n- taylor_error.png"
+    )
+
+
+if __name__ == "__main__":
+    run_demonstrations()
