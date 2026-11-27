@@ -116,6 +116,9 @@ def _giai_qp_cvxopt(
     import cvxopt  # type: ignore
 
     cvxopt.solvers.options["show_progress"] = False
+    cvxopt.solvers.options["abstol"] = 1e-13
+    cvxopt.solvers.options["reltol"] = 1e-13
+    cvxopt.solvers.options["feastol"] = 1e-13
     n = q_vec.shape[0]
     p_cvx = cvxopt.matrix(p_mat, (n, n), "d")
     q_cvx = cvxopt.matrix(q_vec, (n, 1), "d")

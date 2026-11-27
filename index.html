@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán cho Máy học – Hệ thống Trực quan Toàn bộ Bài tập lớn</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    header {
+      padding: 16px 24px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, #0f172a, #172554);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    header .sub { color: var(--muted); font-size: 13px; }
+    .badge {
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--panel);
+    }
+    .badge.ok { color: var(--ok); border-color: #166534; }
+    nav {
+      display: flex; gap: 8px; padding: 12px 24px; overflow-x: auto;
+      background: var(--panel-2); border-bottom: 1px solid var(--border);
+    }
+    nav button {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+      white-space: nowrap; display: flex; align-items: center; gap: 7px; font-size: 13px;
+    }
+    nav button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
+    .dot.empty { background: var(--warn); }
+    main { max-width: 1260px; margin: 20px auto; padding: 0 20px 40px; }
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 18px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .card h3 { margin: 12px 0 6px; font-size: 14px; color: #cbd5e1; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
+    input, textarea {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    button.btn {
+      background: var(--accent); color: #0f172a; border: none; padding: 8px 14px;
+      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+    button.btn.sec { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; font-family: ui-monospace, Menlo, monospace; }
+    th { background: var(--panel-2); color: var(--accent); font-family: inherit; }
+    .step-box {
+      border-left: 3px solid var(--accent); background: var(--panel-2);
+      padding: 12px 14px; border-radius: 0 8px 8px 0; margin: 10px 0;
+      transition: all 0.2s ease;
+    }
+    .step-box.active-step { border-left-color: var(--ok); background: #0f291e; }
+    .step-box.dim-step { opacity: 0.45; }
+    .pair-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: stretch;
+      margin-top: 8px;
+    }
+    @media (max-width: 720px) {
+      .pair-grid { grid-template-columns: 1fr; }
+      .pair-divider { display: none; }
+    }
+    .pair-col {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      overflow-x: auto;
+    }
+    .pair-label { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 4px; text-align: center; }
+    .pair-divider {
+      width: 2px;
+      background: var(--accent);
+      opacity: 0.75;
+      border-radius: 2px;
+    }
+    canvas {
+      width: 100%; max-width: 720px; height: 320px; background: #070d19;
+      border: 1px solid var(--border); border-radius: 10px; display: block; margin-top: 10px;
+    }
+    .socket-box {
+      border: 2px dashed var(--warn); background: rgba(245, 158, 11, 0.08);
+      padding: 18px; border-radius: 10px; line-height: 1.6;
+    }
+    iframe.ch5-frame {
+      width: 100%; height: 820px; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--bg);
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Hệ thống Trực quan Toán cho Máy học (Chương 1 – 6 &amp; Phần C)</h1>
+    <div class="sub">Trình diễn từng bước ma trận song song (Gauss–Jordan, Gram–Schmidt, Cholesky, Giải tích) • Kiến trúc Ổ cắm</div>
+  </div>
+  <div class="row" style="margin:0">
+    <button class="btn sec" onclick="loadSockets()">Quét lại ổ cắm</button>
+    <div class="badge ok">● Đã kết nối Python Server (Live)</div>
+  </div>
+</header>
+
+<nav id="tabs"></nav>
+<main id="workspace"></main>
+
+<script>
+let sockets = [];
+let currentId = "ch1";
+let stepTimer = null;
+let currentStepIdx = 0;
+let totalSteps = 0;
+
+function fmt(v) {
+  if (typeof v === "number") return Number.isInteger(v) ? String(v) : v.toFixed(4).replace(/\.?0+$/, "");
+  return String(v);
+}
+
+function matrixTable(mat) {
+  if (!Array.isArray(mat) || !mat.length) return "";
+  const rows = Array.isArray(mat[0]) ? mat : [mat];
+  return "<table><tbody>" + rows.map(r => "<tr>" + r.map(c => `<td>${fmt(c)}</td>`).join("") + "</tr>").join("") + "</tbody></table>";
+}
+
+function renderStepsBlock(steps) {
+  if (!Array.isArray(steps) || !steps.length) return "";
+  totalSteps = steps.length;
+  currentStepIdx = steps.length - 1;
+  const controls = `
+    <div class="row" style="margin:0 0 10px">
+      <button class="btn" onclick="playSteps()">▶ Diễn hoạt từng bước</button>
+      <button class="btn sec" onclick="moveStep(-1)">◀ Lùi</button>
+      <button class="btn sec" onclick="moveStep(1)">▶ Tiến</button>
+      <button class="btn sec" onclick="showAllSteps()">Hiện tất cả</button>
+      <span id="step-counter" style="font-size:12.5px;color:var(--muted)">Đang hiện: ${steps.length}/${steps.length}</span>
+    </div>`;
+
+  const cards = steps.map((st, idx) => {
+    const p = st.pair;
+    const pairHtml = p ? `
+      <div class="pair-grid">
+        <div class="pair-col"><div class="pair-label">${p.left_label}</div>${matrixTable(p.left)}</div>
+        <div class="pair-divider"></div>
+        <div class="pair-col"><div class="pair-label">${p.right_label}</div>${matrixTable(p.right)}</div>
+      </div>` : "";
+    return `
+      <div class="step-box" id="step-card-${idx}">
+        <div style="font-weight:700;color:#f8fafc">${st.title}</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:2px">${st.desc || ""}</div>
+        ${pairHtml}
+      </div>`;
+  }).join("");
+
+  return controls + `<div id="steps-container">${cards}</div>`;
+}
+
+function updateStepHighlight(idx) {
+  currentStepIdx = Math.max(0, Math.min(totalSteps - 1, idx));
+  for (let i = 0; i < totalSteps; i++) {
+    const el = document.getElementById(`step-card-${i}`);
+    if (!el) continue;
+    el.classList.remove("active-step", "dim-step");
+    if (i === currentStepIdx) el.classList.add("active-step");
+    else if (i > currentStepIdx) el.classList.add("dim-step");
+  }
+  const c = document.getElementById("step-counter");
+  if (c) c.textContent = `Bước ${currentStepIdx + 1}/${totalSteps}`;
+}
+
+function showAllSteps() {
+  if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+  for (let i = 0; i < totalSteps; i++) {
+    const el = document.getElementById(`step-card-${i}`);
+    if (el) el.classList.remove("dim-step", "active-step");
+  }
+  const elLast = document.getElementById(`step-card-${totalSteps - 1}`);
+  if (elLast) elLast.classList.add("active-step");
+  const c = document.getElementById("step-counter");
+  if (c) c.textContent = `Đang hiện: ${totalSteps}/${totalSteps}`;
+}
+
+function moveStep(delta) {
+  if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+  updateStepHighlight(currentStepIdx + delta);
+}
+
+function playSteps() {
+  if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+  let i = 0;
+  updateStepHighlight(0);
+  stepTimer = setInterval(() => {
+    i++;
+    if (i >= totalSteps) {
+      clearInterval(stepTimer);
+      stepTimer = null;
+      return;
+    }
+    updateStepHighlight(i);
+  }, 850);
+}
+
+async function loadSockets() {
+  const res = await fetch("/api/sockets");
+  const data = await res.json();
+  sockets = data.sockets;
+  renderTabs();
+  renderWorkspace();
+}
+
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = sockets.map(s => `
+    <button class="${s.id === currentId ? "active" : ""}" onclick="selectTab('${s.id}')">
+      <span class="dot ${s.connected ? "" : "empty"}"></span>
+      <span>${s.title}</span>
+    </button>
+  `).join("");
+}
+
+function selectTab(id) {
+  if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+  currentId = id;
+  renderTabs();
+  renderWorkspace();
+}
+
+async function runApi(chapter, action, payload = {}) {
+  if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+  const out = document.getElementById("out-box");
+  if (out) out.innerHTML = "<p style='color:var(--muted)'>Đang tính toán từng bước...</p>";
+  const res = await fetch("/api/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chapter, action, payload })
+  });
+  const d = await res.json();
+  renderOutput(chapter, action, d);
+}
+
+function renderWorkspace() {
+  const s = sockets.find(x => x.id === currentId);
+  const ws = document.getElementById("workspace");
+  if (!s) return;
+
+  if (!s.connected) {
+    ws.innerHTML = `
+      <div class="card">
+        <h2>${s.title}</h2>
+        <div class="socket-box">
+          <strong>🔌 Ổ cắm đang chờ phích cắm</strong>
+          <p>Thư mục đích: <code>${s.path}</code></p>
+          <p>${s.note}</p>
+          <button class="btn" onclick="runApi('${s.id}','ping',{})">Kiểm tra ổ cắm</button>
+          <div id="out-box" style="margin-top:12px"></div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  if (s.id === "ch5") {
+    ws.innerHTML = `
+      <div class="card" style="margin-bottom:14px">
+        <div class="row" style="margin:0; justify-content:space-between">
+          <h2 style="margin:0">Chương 5: Tối ưu hoá (Giao diện trực quan đầy đủ + Bài tự đặt ML)</h2>
+          <div class="row" style="margin:0">
+            <button class="btn" onclick="runCh5Extra('lp_2d')">Bài tự đặt: LP 2 biến</button>
+            <button class="btn" onclick="runCh5Extra('logistic_l2')">Bài tự đặt ML: Logistic L2</button>
+            <a href="/ch5/main.html" target="_blank"><button class="btn sec">Mở tab riêng ↗</button></a>
+          </div>
+        </div>
+        <div id="ch5-extra-out"></div>
+      </div>
+      <iframe class="ch5-frame" src="/ch5/main.html"></iframe>`;
+    return;
+  }
+
+  let controls = "";
+  if (s.id === "ch1") {
+    controls = `
+      <h2>${s.title}</h2>
+      <label>Ma trận vuông A (JSON 2D):</label>
+      <textarea id="ch1-mat" rows="4">[[1, 2, -1], [1, 2, 1], [2, 3, 0]]</textarea>
+      <div class="row">
+        <button class="btn" onclick="runApi('ch1','matrix_analysis',{matrix: JSON.parse(document.getElementById('ch1-mat').value)})">Giải từng bước Gauss–Jordan (A | I)</button>
+        <button class="btn sec" onclick="document.getElementById('ch1-mat').value='[[1,2,3],[2,4,6],[1,1,0]]'">Mẫu suy biến</button>
+      </div>`;
+  } else if (s.id === "ch2") {
+    controls = `
+      <h2>${s.title}</h2>
+      <label>Ma trận / Hệ vector (JSON 2D):</label>
+      <textarea id="ch2-mat" rows="3">[[1, 1, 1], [1, 1, 0], [0, 1, 1]]</textarea>
+      <div class="row">
+        <button class="btn" onclick="runApi('ch2','change_basis',{B: [[1,1,0],[1,0,1],[0,1,1]], S: [[1,0,0],[0,1,0],[0,0,1]]})">Đổi cơ sở (B* | S*) → (I | A)</button>
+        <button class="btn" onclick="runApi('ch2','gram_schmidt',{vectors: JSON.parse(document.getElementById('ch2-mat').value)})">Gram–Schmidt từng bước</button>
+        <button class="btn sec" onclick="runApi('ch2','diag_cholesky',{matrix: [[5,2],[2,2]]})">Sylvester &amp; Cholesky từng bước</button>
+        <button class="btn sec" onclick="runApi('ch2','pca_demo',{k: 2})">PCA từng bước (4 mẫu R³)</button>
+        <button class="btn sec" onclick="runApi('ch2','unit_balls',{})">Vẽ Hình cầu đơn vị R²</button>
+      </div>`;
+  } else if (s.id === "ch3") {
+    controls = `
+      <h2>${s.title}</h2>
+      <label>Điểm x cho f(x₁,x₂) = x₁² - 2x₁x₂ + 2x₂²:</label>
+      <input id="ch3-x" value="[1.0, 2.0]" />
+      <div class="row">
+        <button class="btn" onclick="runApi('ch3','grad_hessian',{x: JSON.parse(document.getElementById('ch3-x').value)})">Gradient &amp; Hessian số từng bước</button>
+        <button class="btn sec" onclick="runApi('ch3','linear_reg_grad',{w: [0.0, 1.0]})">Gradient Hồi quy tuyến tính</button>
+      </div>`;
+  } else if (s.id === "ch6") {
+    controls = `
+      <h2>${s.title}</h2>
+      <label>Mẫu dữ liệu cho MLE &amp; CI 95% (JSON 1D):</label>
+      <input id="ch6-x" value="[10.2, 9.8, 10.5, 10.1, 9.9, 10.4]" />
+      <div class="row">
+        <button class="btn" onclick="runApi('ch6','mle_ci',{samples: JSON.parse(document.getElementById('ch6-x').value)})">MLE &amp; Khoảng tin cậy 95%</button>
+      </div>
+      <h3>Hồi quy OLS (y = a + bx)</h3>
+      <label>Vector x (JSON 1D):</label>
+      <input id="ch6-ols-x" value="[1, 2, 3, 4, 5]" />
+      <label>Vector y (JSON 1D):</label>
+      <input id="ch6-ols-y" value="[2.1, 3.9, 6.2, 7.8, 10.1]" />
+      <div class="row">
+        <button class="btn" onclick="runApi('ch6','ols_demo',{x: JSON.parse(document.getElementById('ch6-ols-x').value), y: JSON.parse(document.getElementById('ch6-ols-y').value)})">Vẽ &amp; Tính OLS y = a + bx</button>
+      </div>
+      <h3>Ước lượng MAP Beta–Bernoulli</h3>
+      <label>m (thành công), n (tổng thử), α, β:</label>
+      <div class="row" style="margin-top:4px">
+        <input id="ch6-m" value="7" style="width:70px" title="m" />
+        <input id="ch6-n" value="10" style="width:70px" title="n" />
+        <input id="ch6-a" value="2" style="width:70px" title="alpha" />
+        <input id="ch6-b" value="2" style="width:70px" title="beta" />
+        <button class="btn sec" style="margin-top:0" onclick="runApi('ch6','map_demo',{m:Number(document.getElementById('ch6-m').value),n:Number(document.getElementById('ch6-n').value),alpha:Number(document.getElementById('ch6-a').value),beta:Number(document.getElementById('ch6-b').value)})">Tính MAP</button>
+      </div>`;
+  }
+
+  ws.innerHTML = `
+    <div class="grid">
+      <div class="card">${controls}</div>
+      <div class="card">
+        <h2>Các bước tính toán chi tiết (Ma trận song song)</h2>
+        <div id="out-box">Chọn một phép tính bên trái để xem từng bước giải chi tiết.</div>
+      </div>
+    </div>`;
+}
+
+async function runCh5Extra(action) {
+  const box = document.getElementById("ch5-extra-out");
+  box.innerHTML = "<p style='color:var(--muted);margin-top:10px'>Đang chạy...</p>";
+  const res = await fetch("/api/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chapter: "ch5", action, payload: {} })
+  });
+  const d = await res.json();
+  if (action === "lp_2d") {
+    box.innerHTML = `<div class="step-box active-step" style="margin-top:12px">
+      <b>Bài tự đặt 1 (LP 2 biến max 3x₁ + 2x₂):</b> Nghiệm x* = <b>[${d.x_opt.map(fmt).join(", ")}]</b> | Giá trị max = <b>${fmt(d.gia_tri_max)}</b> | Khả thi: <b>${d.kha_thi}</b>
+    </div>`;
+  } else {
+    box.innerHTML = `<div class="step-box active-step" style="margin-top:12px">
+      <b>Bài tự đặt 2 (Hồi quy Logistic L2, λ = ${d.lam}):</b>
+      <table>
+        <tr><th>Thuật toán</th><th>Vòng lặp</th><th>Loss L(w*)</th><th>Sai khác vs SciPy</th></tr>
+        <tr><td>GD Backtracking</td><td>${d.gd_iters}</td><td>${fmt(d.gd_loss)}</td><td>${d.sai_khac_gd_vs_scipy.toExponential(2)}</td></tr>
+        <tr><td>Newton (Damped)</td><td>${d.newton_iters}</td><td>${fmt(d.newton_loss)}</td><td>${d.sai_khac_newton_vs_scipy.toExponential(2)}</td></tr>
+      </table>
+      <canvas id="ch5-loss-canvas" width="700" height="220"></canvas>
+    </div>`;
+    drawLossCurve("ch5-loss-canvas", d.gd_fs, d.newton_fs);
+  }
+}
+
+function drawLossCurve(id, gdFs, ntFs) {
+  const c = document.getElementById(id); if (!c) return;
+  const ctx = c.getContext("2d"), W = c.width, H = c.height, pad = 34;
+  ctx.clearRect(0, 0, W, H);
+  const all = [...gdFs, ...ntFs];
+  const minY = Math.min(...all), maxY = Math.max(...all) || 1;
+  const maxX = Math.max(gdFs.length, ntFs.length) - 1 || 1;
+  const mapX = i => pad + (i / maxX) * (W - 2 * pad);
+  const mapY = v => H - pad - ((v - minY) / (maxY - minY || 1)) * (H - 2 * pad);
+  const plotLine = (arr, color) => {
+    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+    arr.forEach((v, i) => i === 0 ? ctx.moveTo(mapX(i), mapY(v)) : ctx.lineTo(mapX(i), mapY(v)));
+    ctx.stroke();
+  };
+  plotLine(gdFs, "#38bdf8");
+  plotLine(ntFs, "#22c55e");
+  ctx.fillStyle = "#e2e8f0"; ctx.font = "12px sans-serif";
+  ctx.fillText("Xanh dương: GD Backtracking | Xanh lá: Newton", pad, 18);
+}
+
+function renderOutput(chapter, action, d) {
+  const out = document.getElementById("out-box");
+  if (!out) return;
+  if (d.status === "socket_empty") {
+    out.innerHTML = `<div class="step-box">${d.message}</div>`;
+    return;
+  }
+  if (d.status === "error") {
+    out.innerHTML = `<div class="step-box" style="border-left-color:var(--err)">${d.message}</div>`;
+    return;
+  }
+
+  let html = "";
+  if (d.steps && d.steps.length) {
+    html += renderStepsBlock(d.steps);
+  }
+
+  if (chapter === "ch1") {
+    html += `
+      <div class="step-box active-step">
+        <b>Tổng kết Chương 1:</b>
+        <table>
+          <tr><th>det(A) tự cài</th><th>det(A) NumPy</th><th>Hạng (rank)</th></tr>
+          <tr><td><b>${fmt(d.det)}</b></td><td>${d.det_numpy !== null ? fmt(d.det_numpy) : "N/A"}</td><td><b>${d.rank}</b></td></tr>
+        </table>
+        ${d.inverse_gj ? `<div style="margin-top:8px"><b>Nghịch đảo A⁻¹:</b>${matrixTable(d.inverse_gj)}</div>` : ""}
+      </div>`;
+  } else if (chapter === "ch2") {
+    if (action === "change_basis") {
+      html += `<div class="step-box active-step"><b>Ma trận chuyển cơ sở P(B → S) thu được:</b>${matrixTable(d.P_b_to_s)}</div>`;
+    } else if (action === "gram_schmidt") {
+      html += `<div class="step-box active-step"><b>Kiểm chứng tính trực chuẩn Q·Qᵀ = I:</b>${matrixTable(d.QtQ)}</div>`;
+    } else if (action === "diag_cholesky") {
+      html += `<div class="step-box active-step"><b>Tổng kết:</b> Trị riêng λ = <b>[${d.eigenvalues.map(fmt).join(", ")}]</b> | Xác định dương: <b>${d.is_positive_definite}</b>${matrixTable(d.P)}</div>`;
+    } else if (action === "pca_demo") {
+      html += `<div class="step-box active-step"><b>Biểu đồ tọa độ chiếu PCA (PC1 vs PC2):</b><canvas id="ch2-canvas" width="680" height="280"></canvas></div>`;
+      out.innerHTML = html;
+      drawScatter("ch2-canvas", d.projected);
+      return;
+    } else if (action === "unit_balls") {
+      html += `<div class="step-box active-step"><b>Hình cầu đơn vị trong R² (chuẩn 1, 2, 4, ∞):</b><canvas id="ch2-balls" width="680" height="320"></canvas></div>`;
+      out.innerHTML = html;
+      drawUnitBalls("ch2-balls", d.balls);
+      return;
+    }
+  } else if (chapter === "ch3") {
+    if (action === "grad_hessian") {
+      html += `<div class="step-box active-step"><b>So sánh Sai phân Tiến vs Trung tâm:</b>
+        <table>
+          <tr><th>Phương pháp</th><th>Gradient</th><th>Sai số ||g - g_exact||₂</th></tr>
+          <tr><td>Sai phân tiến</td><td>[${d.grad_forward.map(fmt).join(", ")}]</td><td>${d.err_forward.toExponential(2)}</td></tr>
+          <tr><td>Sai phân trung tâm</td><td>[${d.grad_central.map(fmt).join(", ")}]</td><td>${d.err_central.toExponential(2)}</td></tr>
+          <tr><td>Giải tích (Oracle)</td><td>[${d.grad_exact.map(fmt).join(", ")}]</td><td>0</td></tr>
+        </table></div>`;
+    }
+  } else if (chapter === "ch6") {
+    if (action === "mle_ci") {
+      html += `<div class="step-box active-step"><b>MLE Phân phối Chuẩn &amp; Khoảng tin cậy 95% (n = ${d.n}):</b>
+        <table><tr><th>μ̂ (MLE)</th><th>σ̂² (MLE)</th><th>Khoảng tin cậy 95%</th></tr>
+        <tr><td><b>${fmt(d.mu_mle)}</b></td><td><b>${fmt(d.sigma2_mle)}</b></td><td><b>[${fmt(d.ci_95[0])}, ${fmt(d.ci_95[1])}]</b></td></tr></table></div>`;
+    } else if (action === "ols_demo") {
+      html += `<div class="step-box active-step"><b>Hồi quy OLS y = ${fmt(d.intercept_a)} + ${fmt(d.slope_b)}·x:</b><canvas id="ch6-ols" width="680" height="280"></canvas></div>`;
+      out.innerHTML = html;
+      drawOLS("ch6-ols", d.x, d.y, d.intercept_a, d.slope_b);
+      return;
+    } else if (action === "map_demo") {
+      html += `<div class="step-box active-step"><b>Beta–Bernoulli (m=${d.m}, n=${d.n}, α=${d.alpha}, β=${d.beta}):</b>
+        <table><tr><th>θ̂ (MLE)</th><th>θ̂ (MAP)</th></tr><tr><td>${fmt(d.theta_mle)}</td><td><b>${fmt(d.theta_map)}</b></td></tr></table></div>`;
+    }
+  }
+
+  out.innerHTML = html;
+}
+
+function drawScatter(id, pts) {
+  const c = document.getElementById(id); if (!c) return;
+  const ctx = c.getContext("2d"), W = c.width, H = c.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = "#334155";
+  ctx.beginPath(); ctx.moveTo(0, H/2); ctx.lineTo(W, H/2); ctx.moveTo(W/2, 0); ctx.lineTo(W/2, H); ctx.stroke();
+  const mx = Math.max(2, ...pts.map(p => Math.abs(p[0]))) * 1.3;
+  const my = Math.max(2, ...pts.map(p => Math.abs(p[1]))) * 1.3;
+  pts.forEach((p, i) => {
+    const px = W/2 + (p[0]/mx)*(W/2 - 25), py = H/2 - (p[1]/my)*(H/2 - 25);
+    ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "12px monospace"; ctx.fillText(`x${i+1}(${fmt(p[0])},${fmt(p[1])})`, px + 8, py - 4);
+  });
+}
+
+function drawUnitBalls(id, balls) {
+  const c = document.getElementById(id); if (!c) return;
+  const ctx = c.getContext("2d"), W = c.width, H = c.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = "#334155";
+  ctx.beginPath(); ctx.moveTo(0, H/2); ctx.lineTo(W, H/2); ctx.moveTo(W/2, 0); ctx.lineTo(W/2, H); ctx.stroke();
+  const colors = {"1": "#f59e0b", "2": "#38bdf8", "4": "#a855f7", "inf": "#22c55e"};
+  const R = Math.min(W, H) * 0.38;
+  Object.entries(balls).forEach(([k, b]) => {
+    ctx.strokeStyle = colors[k] || "#fff"; ctx.lineWidth = 2; ctx.beginPath();
+    b.x.forEach((x, i) => {
+      const px = W/2 + x * R, py = H/2 - b.y[i] * R;
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+  });
+  ctx.fillStyle = "#e2e8f0"; ctx.font = "12px sans-serif";
+  ctx.fillText("Cam: L1 | Xanh dương: L2 | Tím: L4 | Xanh lá: L∞", 16, 22);
+}
+
+function drawOLS(id, xs, ys, a, b) {
+  const c = document.getElementById(id); if (!c) return;
+  const ctx = c.getContext("2d"), W = c.width, H = c.height, pad = 35;
+  ctx.clearRect(0, 0, W, H);
+  const minX = Math.min(...xs) - 0.5, maxX = Math.max(...xs) + 0.5;
+  const minY = Math.min(...ys, a + b*minX) - 0.5, maxY = Math.max(...ys, a + b*maxX) + 0.5;
+  const mx = x => pad + ((x - minX)/(maxX - minX))*(W - 2*pad);
+  const my = y => H - pad - ((y - minY)/(maxY - minY))*(H - 2*pad);
+  ctx.strokeStyle = "#22c55e"; ctx.lineWidth = 2; ctx.beginPath();
+  ctx.moveTo(mx(minX), my(a + b*minX)); ctx.lineTo(mx(maxX), my(a + b*maxX)); ctx.stroke();
+  xs.forEach((x, i) => {
+    ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(mx(x), my(ys[i]), 5, 0, Math.PI*2); ctx.fill();
+  });
+}
+
+loadSockets();
+</script>
+</body>
+</html>

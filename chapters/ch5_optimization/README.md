@@ -45,6 +45,7 @@ Trạng thái: **Hoàn thiện đầy đủ các module Chương 5, giao diện 
 - `optim/logger.py`, `optim/result.py`: logging (hỗ trợ xuất JSON Lines vào `logs/experiments.jsonl`) và cấu trúc `OptResult`.
 - `tests/test_test_functions.py`, `tests/test_convexity.py`, `tests/test_lp.py`, `tests/test_publisher.py`, `tests/test_transport.py`, `tests/test_cutting_stock.py`, `tests/test_descent.py`, `tests/test_lagrange.py`, `tests/test_qp.py`, `tests/test_boat_island.py`, `tests/test_gp.py`: kiểm thử cho các module hiện có.
 - `AI_RULES.md`: đã bổ sung quy ước tách biệt dữ liệu thuần & JSON-serializable, 2 chế độ chạy thử (cấu hình sẵn + nhập tay), log từng bước ra terminal và định dạng ma trận chữ nhật cho HTML.
+- `docs/spec.md` & `docs/analysis.md`: đặc tả kỹ thuật toàn bộ module Chương 5 và 1 trang phân tích kết quả + trả lời câu hỏi phản biện.
 
 ## Giả định
 - **Bài toán Con thuyền – Đảo (`Áp dụng thực tế/thuyendao.py`):** Đề gốc trong slide nêu dạng tổng quát $(a, D = \{x \mid Gx \le h\})$ chưa cố định toạ độ số cụ thể, nên cấu hình test nhanh mặc định giả định thuyền tại $a = (6, 4)$ và đảo là tứ giác lồi $[(1,1), (4,1), (4,3), (2,4)]$. Người dùng có thể nhập toạ độ khác ở chế độ nhập tay.

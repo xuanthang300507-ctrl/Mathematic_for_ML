@@ -62,7 +62,26 @@ def test_solve_qp_nhanh_cvxopt_du_phong_scipy():
         solver="cvxopt",
     )
     assert kq["thanh_cong"] is True
+    assert kq["solver_su_dung"] == "cvxopt"
     assert np.allclose(kq["x"], [1.0, 1.0], atol=1e-6)
+
+    # Đối chiếu CVXOPT với SciPy trên cả bài có ràng buộc đẳng thức
+    kq_eq_cvx = solve_qp(
+        P=np.eye(2),
+        q=np.zeros(2),
+        A=np.array([[1.0, 1.0], [2.0, 2.0]]),
+        b=np.array([1.0, 2.0]),
+        solver="cvxopt",
+    )
+    kq_eq_sci = solve_qp(
+        P=np.eye(2),
+        q=np.zeros(2),
+        A=np.array([[1.0, 1.0]]),
+        b=np.array([1.0]),
+        solver="scipy",
+    )
+    assert kq_eq_cvx["thanh_cong"] is True
+    assert np.allclose(kq_eq_cvx["x"], kq_eq_sci["x"], atol=1e-6)
 
 
 def test_projected_gradient_descent_khop_qp():

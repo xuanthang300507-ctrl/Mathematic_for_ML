@@ -1,4 +1,9 @@
 # CHANGELOG
+## Kiểm chứng CVXOPT thật & bổ sung docs/spec.md, docs/analysis.md – 2026-11-27
+- Cài `cvxopt` (`1.3.3`) vào `.venv`; phát hiện và sửa ngưỡng dừng mặc định của CVXOPT (`abstol=reltol=feastol=1e-10`) trong `optim/lp.py` và `optim/qp.py` để đạt sai số `< 1e-6` trên nghiệm biên.
+- Bổ sung kiểm chứng CVXOPT đối chiếu SciPy (kể cả `drop_redundant_rows` với ràng buộc đẳng thức phụ thuộc) trong `tests/test_qp.py` (59/59 test pass).
+- Tạo `docs/spec.md` và `docs/analysis.md` (phân tích kết quả + trả lời câu hỏi phản biện Chương 5); cập nhật `README.md`.
+
 ## Cập nhật hướng dẫn cài đặt & chạy nhanh nổi bật trong README.md – 2026-11-21
 - Bổ sung khối hướng dẫn cài đặt `.venv`, thư viện cốt lõi (`numpy`, `scipy`, `sympy`, `pytest`) và lệnh mở giao diện `main.html` nổi bật ngay đầu `README.md` (hỗ trợ cả macOS/Linux và Windows).
 

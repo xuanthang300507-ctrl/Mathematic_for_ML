@@ -225,6 +225,9 @@ def _giai_bang_cvxopt(
     import cvxopt  # type: ignore
 
     cvxopt.solvers.options["show_progress"] = False
+    cvxopt.solvers.options["abstol"] = 1e-10
+    cvxopt.solvers.options["reltol"] = 1e-10
+    cvxopt.solvers.options["feastol"] = 1e-10
     n = c.shape[0]
     cac_hang_g: list[np.ndarray] = []
     cac_gia_tri_h: list[np.ndarray] = []

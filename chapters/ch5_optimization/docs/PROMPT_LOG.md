@@ -388,3 +388,25 @@ Quy tắc: mỗi mục = đúng prompt thật + đúng kết quả của bước
 - **File thay đổi:** README.md, docs/CHANGELOG.md
 - **Cách kiểm chứng:** Kiểm tra trực tiếp nội dung README.md
 - **Vấn đề / chỉnh sửa tay:** không
+
+### P-036 | 2026-11-27 15:42 | Antigravity | OK
+- **Mục tiêu:** Kiểm chứng nhánh QP/LP bằng CVXOPT thật và bổ sung docs/spec.md, docs/analysis.md
+- **Prompt:**
+  ```text
+  bạn kiểm tra lại xem sau khi kiểm thử có các vấn đề này nè
+  ```
+- **Kết quả:** Cài cvxopt 1.3.3; phát hiện sai số mặc định của CVXOPT (0.99921 thay vì 1.0) và siết abstol=reltol=feastol=1e-10 trong optim/lp.py và optim/qp.py; tạo docs/spec.md và docs/analysis.md; cập nhật README.md và CHANGELOG.md.
+- **File thay đổi:** optim/lp.py, optim/qp.py, tests/test_qp.py, docs/spec.md, docs/analysis.md, README.md, docs/CHANGELOG.md
+- **Cách kiểm chứng:** .venv/bin/pytest -q: 59 passed (gồm cả nhánh cvxopt thật cho LP và QP)
+- **Vấn đề / chỉnh sửa tay:** Mất 1 vòng sửa ngưỡng dung sai CVXOPT từ mặc định 1e-7 xuống 1e-10
+
+### P-037 | 2026-11-27 16:48 | Antigravity | OK
+- **Mục tiêu:** Bổ sung 2 bài tự đặt (LP 2 biến & Hồi quy Logistic L2 bằng GD/Newton đối chiếu SciPy) và xuất hình PNG vào report/figures/
+- **Prompt:**
+  ```text
+  Bổ sung bài tự đặt ứng dụng ML (hồi quy logistic L2 bằng GD & Newton đối chiếu scipy.optimize.minimize), bài LP 2 biến, và xuất các hình vẽ đồng mức/vùng chấp nhận vào Chương 5.
+  ```
+- **Kết quả:** Tạo optim/ml_logistic.py, tests/test_ml_logistic.py (3 test), scripts/generate_figures.py; xuất 3 biểu đồ PNG vào report/figures/ (contour_trajectories.png, lp_2d_feasible.png, logistic_l2_loss.png); cập nhật docs/spec.md và docs/analysis.md.
+- **File thay đổi:** optim/ml_logistic.py, tests/test_ml_logistic.py, scripts/generate_figures.py, report/figures/*.png, docs/spec.md, docs/analysis.md, docs/PROMPT_LOG.md
+- **Cách kiểm chứng:** .venv/bin/pytest -q: 62 passed; python3 scripts/generate_figures.py xuất đủ 3 file PNG
+- **Vấn đề / chỉnh sửa tay:** Mất 1 vòng sửa khóa trả về của solve_lp ('gia_tri_toi_uu' thay vì 'f_opt')
