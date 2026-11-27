@@ -402,3 +402,118 @@ def plot_unit_balls_r2(
         fig.savefig(save_path, bbox_inches="tight")
 
     return fig
+
+def inner_product(
+    u: np.ndarray,
+    v: np.ndarray,
+    G: np.ndarray | None = None,
+    tol: float = 1e-12,
+) -> float | complex:
+    is_complex = np.iscomplexobj(u) or np.iscomplexobj(v) or (G is not None and np.iscomplexobj(G))
+    dtype = np.complex128 if is_complex else np.float64
+
+    vec_u = np.asarray(u, dtype=dtype).ravel()
+    vec_v = np.asarray(v, dtype=dtype).ravel()
+    if vec_u.size == 0 or vec_u.shape != vec_v.shape:
+        raise ValueError("Hai vector phai khac rong va cung so chieu.")
+
+    if G is None:
+        val = np.vdot(vec_v, vec_u) if is_complex else float(np.dot(vec_u, vec_v))
+        return complex(val) if is_complex else float(np.real(val))
+
+    gram = np.asarray(G, dtype=dtype)
+    if gram.ndim != 2 or gram.shape[0] != gram.shape[1] or gram.shape[0] != vec_u.size:
+        raise ValueError("Ma tran G phai vuong va cung chieu voi vector.")
+    if not is_positive_definite_sylvester(gram, tol=tol):
+        raise ValueError("Ma tran trong so G phai xac dinh duong.")
+
+    quad = vec_u.conj().T @ gram @ vec_v if is_complex else float(vec_u.T @ gram @ vec_v)
+    return complex(quad) if is_complex else float(np.real(quad))
+
+def matrix_trace(A: np.ndarray) -> float | complex:
+    """Tính vết của ma trận vuông A: tr(A) = sum_{i=1}^n a_{ii}."""
+    M = np.asarray(A)
+    if M.ndim != 2 or M.shape[0] != M.shape[1] or M.shape[0] == 0:
+        raise ValueError("Ma trận phải vuông và khác rỗng.")
+    dtype = np.complex128 if np.iscomplexobj(M) else np.float64
+    M_c = M.astype(dtype, copy=False)
+    tr = sum(M_c[i, i] for i in range(M_c.shape[0]))
+    return complex(tr) if dtype == np.complex128 else float(np.real(tr))
+
+
+def characteristic_poly_coeffs(A: np.ndarray) -> np.ndarray:
+    """
+    Trả về hệ số đa thức đặc trưng p(lambda) = det(A - lambda * I) theo bậc giảm dần
+    (tương thích thứ tự của np.poly / np.roots).
+    """
+    M = np.asarray(A, dtype=np.float64)
+    if M.ndim != 2 or M.shape[0] != M.shape[1] or M.shape[0] == 0:
+        raise ValueError("Ma trận phải vuông và khác rỗng.")
+    return np.asarray(np.poly(M), dtype=np.float64)
+
+
+def eigenspace_basis(A: np.ndarray, lam: float, tol: float = 1e-8) -> np.ndarray:
+    """
+    Tìm cơ sở của không gian riêng N_lambda = Ker(A - lambda * I) cho ma trận vuông A.
+    Trả về ma trận cột kích thước (n, k) với k là số chiều hình học của N_lambda.
+    """
+    M = np.asarray(A, dtype=np.float64)
+    if M.ndim != 2 or M.shape[0] != M.shape[1] or M.shape[0] == 0:
+        raise ValueError("Ma trận phải vuông và khác rỗng.")
+    n = M.shape[0]
+    _, ker = image_and_kernel_basis(M - float(lam) * np.eye(n, dtype=np.float64), tol=tol)
+    return ker
+
+
+def _solve_linear_system_gauss(C: np.ndarray, B: np.ndarray, tol: float = 1e-10) -> np.ndarray:
+    """Giải hệ phương trình tuyến tính C X = B bằng khử Gauss–Jordan (dùng cho đổi cơ sở ánh xạ)."""
+    M = np.array(C, dtype=np.float64, copy=True)
+    rhs = np.array(B, dtype=np.float64, copy=True)
+    if M.ndim != 2 or M.shape[0] != M.shape[1]:
+        raise ValueError("Ma trận hệ số C phải vuông.")
+    if rhs.ndim == 1:
+        rhs = rhs.reshape(-1, 1)
+    if rhs.shape[0] != M.shape[0]:
+        raise ValueError("Kích thước vế phải không khớp với ma trận hệ số.")
+
+    n = M.shape[0]
+    aug = np.hstack([M, rhs])
+    for col in range(n):
+        piv = col + int(np.argmax(np.abs(aug[col:, col])))
+        if abs(aug[piv, col]) <= tol:
+            raise ValueError("Ma trận cơ sở suy biến hoặc phụ thuộc tuyến tính.")
+        if piv != col:
+            aug[[col, piv]] = aug[[piv, col]]
+        aug[col, :] = aug[col, :] / aug[col, col]
+        for r in range(n):
+            if r != col and abs(aug[r, col]) > tol:
+                aug[r, :] = aug[r, :] - aug[r, col] * aug[col, :]
+    return aug[:, n:]
+
+
+def linear_map_matrix_between_bases(
+    A_std: np.ndarray,
+    B_in_cols: np.ndarray,
+    B_out_cols: np.ndarray,
+    tol: float = 1e-10,
+) -> np.ndarray:
+    """
+    Tìm ma trận biểu diễn của ánh xạ tuyến tính f (có ma trận chính tắc A_std kích thước m x n)
+    từ cơ sở đầu vào B_in_cols (kích thước n x n) sang cơ sở đầu ra B_out_cols (kích thước m x m).
+    Với [x]_{B_in} là tọa độ input theo B_in, tọa độ output theo B_out là:
+    [f(x)]_{B_out} = M_{B_out <- B_in} @ [x]_{B_in}, trong đó M = B_out^{-1} @ A_std @ B_in.
+    """
+    A = np.asarray(A_std, dtype=np.float64)
+    B_in = np.asarray(B_in_cols, dtype=np.float64)
+    B_out = np.asarray(B_out_cols, dtype=np.float64)
+
+    if A.ndim != 2 or B_in.ndim != 2 or B_out.ndim != 2:
+        raise ValueError("A_std, B_in_cols và B_out_cols phải là ma trận 2D.")
+    m, n = A.shape
+    if B_in.shape != (n, n) or B_out.shape != (m, m):
+        raise ValueError("Kích thước các ma trận cơ sở không tương thích với ma trận ánh xạ.")
+    if matrix_rank_rows(B_in.T, tol=tol) < n or matrix_rank_rows(B_out.T, tol=tol) < m:
+        raise ValueError("Hệ cột cơ sở đầu vào hoặc đầu ra phụ thuộc tuyến tính.")
+
+    mapped_in_std = A @ B_in
+    return _solve_linear_system_gauss(B_out, mapped_in_std, tol=tol)

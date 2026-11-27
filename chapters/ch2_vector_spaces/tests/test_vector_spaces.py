@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -6,6 +6,11 @@ import pytest
 from scipy.linalg import null_space
 
 from chapters.ch2_vector_spaces.src.vector_spaces import (
+    characteristic_poly_coeffs,
+    eigenspace_basis,
+    inner_product,
+    linear_map_matrix_between_bases,
+    matrix_trace,
     change_linear_map_basis,
     change_of_basis_matrix,
     cholesky_decompose,
@@ -185,3 +190,58 @@ def test_plot_unit_balls_r2():
         if fig is not None:
             plt.close(fig)
         image_path.unlink(missing_ok=True)
+
+
+def test_inner_product_trace_charpoly_and_eigenspace():
+    u = np.array([1.0, 2.0, -1.0])
+    v = np.array([3.0, 0.0, 4.0])
+    assert np.isclose(inner_product(u, v), -1.0)
+
+    G = np.array([[2.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 3.0]])
+    assert np.isclose(inner_product(u, v, G=G), -6.0)
+
+    B = np.array([[3.0, -2.0, 0.0], [-2.0, 3.0, 0.0], [0.0, 0.0, 5.0]])
+    assert np.isclose(matrix_trace(B), 11.0)
+
+    coeffs = characteristic_poly_coeffs(B)
+    roots = np.sort(np.real(np.roots(coeffs)))
+    assert np.allclose(roots, np.array([1.0, 5.0, 5.0]), atol=1e-7)
+
+    ker_5 = eigenspace_basis(B, lam=5.0)
+    assert ker_5.shape[1] == 2
+    assert np.allclose((B - 5.0 * np.eye(3)) @ ker_5, np.zeros((3, 2)), atol=1e-7)
+
+
+def test_linear_map_between_bases_and_p2_derivative():
+    A_D = np.array([[0.0, 1.0, 0.0], [0.0, 0.0, 2.0], [0.0, 0.0, 0.0]])
+    im_b, ker_b = image_and_kernel_basis(A_D)
+    assert im_b.shape[1] == 2
+    assert ker_b.shape[1] == 1
+    assert im_b.shape[1] + ker_b.shape[1] == 3
+
+    B_in = np.array([[1.0, 1.0, 1.0], [0.0, 1.0, 1.0], [0.0, 0.0, 1.0]])
+    B_out = np.array([[1.0, 0.0, 1.0], [1.0, 1.0, 0.0], [0.0, 1.0, 1.0]])
+    M_bases = linear_map_matrix_between_bases(A_D, B_in, B_out)
+
+    x_coord_in = np.array([2.0, -1.0, 3.0])
+    y_coord_out_fn = M_bases @ x_coord_in
+    y_coord_out_ref = np.linalg.solve(B_out, A_D @ (B_in @ x_coord_in))
+    assert np.allclose(y_coord_out_fn, y_coord_out_ref, atol=1e-8)
+
+
+def test_eigh_oracle_and_2x2_3x3_sylvester_examples():
+    S_2x2 = np.array([[5.0, 2.0], [2.0, 2.0]])
+    assert is_positive_definite_sylvester(S_2x2) is True
+    L_2x2 = cholesky_decompose(S_2x2)
+    assert np.allclose(L_2x2 @ L_2x2.T, S_2x2, atol=1e-8)
+
+    S_3x3_not_pd = np.array([[2.0, 1.0, 0.0], [1.0, 2.0, 0.0], [0.0, 0.0, -1.0]])
+    assert is_positive_definite_sylvester(S_3x3_not_pd) is False
+    with pytest.raises(ValueError):
+        cholesky_decompose(S_3x3_not_pd)
+
+    B = np.array([[3.0, -2.0, 0.0], [-2.0, 3.0, 0.0], [0.0, 0.0, 5.0]])
+    _, D = orthogonal_diagonalize_symmetric(B)
+    w_ref, _ = np.linalg.eigh(B)
+    assert np.allclose(np.sort(np.diag(D)), np.sort(w_ref), atol=1e-7)
+

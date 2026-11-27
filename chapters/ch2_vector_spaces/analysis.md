@@ -1,40 +1,41 @@
-# Phân tích & Bài tập – Chương 2: Không gian vector, Ánh xạ tuyến tính
+﻿# Phân tích & Bài tập – Chương 2: Không gian vector, Ánh xạ tuyến tính
 
-## 1. Đề mẫu bài giảng & Biến thể tổng quát
-1. **Gram–Schmidt trên hệ $\{(1,1,1), (1,1,0), (0,1,1)\}$ trong $\mathbb{R}^3$:**
-   - Chuẩn hóa lần lượt từng vector sau khi trừ hình chiếu lên các vector trực chuẩn trước đó.
-   - Biến thể: mở rộng hàm sang bộ vector $m$ chiều bất kỳ (`2x2`, `3x3`, `4x4`,...) và kiểm tra $Q^T Q = I$.
-2. **Ánh xạ tuyến tính $f: \mathbb{R}^3 \to \mathbb{R}^4$, $f(x,y,z) = (2x, x+y, x-y, x+z)$:**
-   - Ma trận trong cơ sở chính tắc (cột):
+## 1. Đề mẫu từ bài giảng & Biến thể tổng quát
+
+1. **Trực chuẩn hóa hệ $\{(1, 1, 1), (1, 1, 0), (0, 1, 1)\}$ trong $\mathbb{R}^3$ bằng Gram–Schmidt:**
+   - Trừ lần lượt thành phần hình chiếu lên các vector trực chuẩn trước đó rồi chuẩn hóa theo chuẩn $\ell_2$, thu được hệ trực chuẩn thỏa mãn $Q^T Q = I_3$ và giữ nguyên không gian sinh (đối chiếu với `np.linalg.qr`).
+   - Biến thể: mở rộng cho hệ vector độc lập tuyến tính nhiều kích thước (`2x2`, `3x3`, `4x4`,...) và tích vô hướng (`inner_product` với chuẩn Euclid hoặc ma trận trọng số xác định dương $G$).
+
+2. **Tìm ma trận chuyển giữa hai cơ sở của $\mathbb{R}^3$ (hoặc $\mathbb{R}^4$) và tọa độ vector trong cơ sở mới:**
+   - Với cơ sở mới $B$ (các cột $b_1, b_2, b_3 \in \mathbb{R}^3$) và cơ sở $S$ (ví dụ cơ sở chuẩn $I_3$), biến đổi hàng trên ma trận ghép $(B^* \mid S^*) \to (I \mid A)$ tìm ma trận chuyển thỏa mãn $[u]_B = A \cdot [u]_S$, đối chiếu trực tiếp với nghiệm hệ tuyến tính.
+
+3. **Ánh xạ tuyến tính $f: \mathbb{R}^3 \to \mathbb{R}^4$, $f(x, y, z) = (2x, x + y, x - y, x + z)$:**
+   - Lập ma trận chính tắc theo cột (`linear_map_standard_matrix`):
      $$M = \begin{pmatrix} 2 & 0 & 0 \\ 1 & 1 & 0 \\ 1 & -1 & 0 \\ 1 & 0 & 1 \end{pmatrix}$$
-   - Hạng của $M$ bằng $3$, nên $\dim \operatorname{Im} f = 3$, $\dim \operatorname{Ker} f = 3 - 3 = 0$ ($\operatorname{Ker} f = \{0\}$), thỏa mãn $\dim \operatorname{Im} f + \dim \operatorname{Ker} f = 3$.
-3. **Chéo hóa trực giao $B = \begin{pmatrix} 3 & -2 & 0 \\ -2 & 3 & 0 \\ 0 & 0 & 5 \end{pmatrix}$:**
-   - Trị riêng của $B$: $\lambda_1 = 1$, $\lambda_2 = 5$ (bội 2), tổng trị riêng $= 1 + 5 + 5 = 11 = \operatorname{tr}(B)$, tích trị riêng $= 25 = \det(B)$.
-   - Vì $B$ đối xứng thực, tồn tại ma trận trực giao $P$ ($P^T P = I$) sao cho $P^T B P = \operatorname{diag}(1, 5, 5)$.
+   - $\operatorname{rank}(M) = 3 \implies \dim \operatorname{Im} f = 3$, $\dim \operatorname{Ker} f = 0$, thỏa mãn $\dim \operatorname{Im} f + \dim \operatorname{Ker} f = 3$.
+   - Hỗ trợ đổi cơ sở tự đồng cấu $A' = P^{-1} A P$ (`change_linear_map_basis`) và ma trận trong cặp cơ sở $(B_{\text{in}}, B_{\text{out}})$ (`linear_map_matrix_between_bases`).
+
+4. **Trị riêng, vector riêng và chéo hóa trực giao ma trận $B = \begin{pmatrix} 3 & -2 & 0 \\ -2 & 3 & 0 \\ 0 & 0 & 5 \end{pmatrix}$:**
+   - Đa thức đặc trưng (`characteristic_poly_coeffs`) cho trị riêng $\lambda_1 = 1$ (bội $1$) và $\lambda_2 = 5$ (bội $2$), không gian riêng $N_\lambda = \operatorname{Ker}(B - \lambda I)$ (`eigenspace_basis`).
+   - Kiểm chứng: tổng trị riêng $1 + 5 + 5 = 11 = \operatorname{tr}(B)$ (`matrix_trace`), tích trị riêng $1 \cdot 5 \cdot 5 = 25 = \det(B)$, và $B v = \lambda v$.
+   - Chéo hóa trực giao (`orthogonal_diagonalize_symmetric`) cho $P^T P = I_3$ và $P^T B P = D = \operatorname{diag}(1, 5, 5)$, hỗ trợ tính lũy thừa $B^k = P D^k P^T$ (`matrix_power_via_diag`).
+
+5. **Xét tính xác định dương của các ma trận đối xứng $2\times 2$ và $3\times 3$:**
+   - **Ma trận $2\times 2$:** $\begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$ có định thức con chính $\Delta_1 = 5 > 0$ và $\Delta_2 = 6 > 0 \implies$ xác định dương theo tiêu chuẩn Sylvester (`is_positive_definite_sylvester`), khai triển được Cholesky $A = L L^H$ (`cholesky_decompose`).
+   - **Ma trận $3\times 3$:** $\begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & -1 \end{pmatrix}$ có $\Delta_1 = 2 > 0$, $\Delta_2 = 3 > 0$, nhưng $\Delta_3 = -3 < 0 \implies$ không xác định dương và báo lỗi khi khai triển Cholesky.
 
 ## 2. Tự đặt đề (Có dữ liệu cụ thể & Đáp án đối chiếu)
 
-### Bài tự đặt 1 (Cơ bản – Không gian đa thức / Ánh xạ đạo hàm trên $P_2[x]$)
-- **Đề bài:** Trên không gian vector $P_2[x]$ các đa thức bậc $\le 2$ với cơ sở $\{1, x, x^2\}$ (tương ứng tọa độ trong $\mathbb{R}^3$), xét ánh xạ tuyến tính $D(p(x)) = p'(x)$. Tìm ma trận biểu diễn $A_D$, cơ sở của $\operatorname{Im} D$, cơ sở của $\operatorname{Ker} D$, và kiểm tra định lý hạng – vô hiệu.
-- **Dữ liệu & Đáp án:**
-  - $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x \implies A_D = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}$.
-  - Cơ sở $\operatorname{Im} D$: $\{(1, 0, 0)^T, (0, 1, 0)^T\}$ (tương ứng $\{1, x\}$), $\dim \operatorname{Im} D = 2$.
-  - Cơ sở $\operatorname{Ker} D$: $\{(1, 0, 0)^T\}$ (tương ứng đa thức hằng $c$), $\dim \operatorname{Ker} D = 1$.
-  - Kiểm tra: $\dim \operatorname{Im} D + \dim \operatorname{Ker} D = 2 + 1 = 3 = \dim P_2[x]$.
+### Bài tự đặt 1 (Cơ bản – Không gian đa thức & Ánh xạ đạo hàm trên $P_2[x]$)
+- **Đề bài:** Trên không gian đa thức bậc $\le 2$ ($P_2[x]$) với cơ sở $\{1, x, x^2\}$, xét ánh xạ đạo hàm $D(p(x)) = p'(x)$. Tìm ma trận biểu diễn $A_D$, cơ sở $\operatorname{Im} D$, cơ sở $\operatorname{Ker} D$, kiểm tra định lý hạng – vô hiệu và ma trận trong cặp cơ sở mới.
+- **Dữ liệu & Đáp án:** $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$; $\dim \operatorname{Im} D = 2$, $\dim \operatorname{Ker} D = 1$, tổng bằng $3$.
 
 ### Bài tự đặt 2 (Ứng dụng ML – PCA từ đầu trên dữ liệu 3 chiều)
-- **Đề bài:** Cho $4$ mẫu dữ liệu trong $\mathbb{R}^3$:
-  $x_1 = (2, 0, 1),\, x_2 = (0, 2, -1),\, x_3 = (-2, 0, -1),\, x_4 = (0, -2, 1)$.
-  Thực hiện PCA từ đầu: trừ trung bình, lập ma trận hiệp phương sai $\Sigma$, chéo hóa trực giao $\Sigma = P \Lambda P^T$, và chiếu dữ liệu lên $k = 2$ thành phần chính.
-- **Dữ liệu & Đáp án:**
-  - Trung bình mẫu $\bar{x} = (0, 0, 0)^T$.
-  - Ma trận hiệp phương sai $\Sigma = \frac{1}{3} X^T X$ đối xứng bán xác định dương; tổng phương sai bằng $\operatorname{tr}(\Sigma)$ và khớp tổng các phương sai thành phần khi chiếu lên toàn không gian.
-  - Chiếu lên $k = 2$ thành phần chính thu được ma trận tọa độ kích thước `(4, 2)` và bộ vector trực chuẩn `components` kích thước `(3, 2)` thỏa $P_k^T P_k = I_2$.
+- **Đề bài:** Cho $4$ mẫu trong $\mathbb{R}^3$: $(2, 0, 1)$, $(0, 2, -1)$, $(-2, 0, -1)$, $(0, -2, 1)$. Thực hiện PCA từ đầu (`pca_from_scratch`): trừ trung bình, lập ma trận hiệp phương sai đối xứng bán xác định dương, chéo hóa trực giao và chiếu lên $k = 2$ thành phần chính.
+- **Dữ liệu & Đáp án:** trung bình mẫu $(0, 0, 0)^T$, ma trận tọa độ `(4, 2)` và ma trận thành phần chính `(3, 2)` trực chuẩn.
 
-## 3. Trả lời câu hỏi phản biện
-1. **Gram–Schmidt cổ điển mất tính trực giao khi nào và nhận biết ra sao?**
-   - Khi các vector đầu vào gần phụ thuộc tuyến tính hoặc số chiều lớn khiến phép trừ $v - \operatorname{proj}$ triệt tiêu chữ số có nghĩa (cancellation error). Nhận biết bằng cách kiểm tra $\|Q^T Q - I\|$ lớn hơn ngưỡng kỳ vọng (ví dụ $> 10^{-8}$) hoặc chuẩn phần dư quá nhỏ.
-2. **Vì sao ma trận đối xứng thực luôn chéo hóa trực giao được?**
-   - Theo định lý phổ (spectral theorem) cho ma trận đối xứng thực $A \in \mathbb{R}^{n \times n}$, mọi trị riêng đều thực và các vector riêng ứng với các trị riêng phân biệt tự động trực giao nhau; các không gian riêng có số chiều hình học bằng số chiều đại số nên luôn chọn được hệ $n$ vector riêng trực chuẩn làm các cột của ma trận trực giao $P$.
-3. **AI có nhầm giữa $P(B \to S)$ và $P(S \to B)$ không?**
-   - Có thể nhầm nếu không định nghĩa rõ chiều biến đổi tọa độ: cần phân biệt rõ ma trận cột của cơ sở mới biểu diễn trong cơ sở cũ với ma trận biến đổi tọa độ $[u]_{\text{mới}} = M [u]_{\text{cũ}}$, nên luôn viết test đối chiếu trực tiếp trên vector tọa độ cụ thể.
+## 3. Tổng hợp đối chiếu & Câu hỏi phản biện
+- **Oracle kiểm chứng:** đối chiếu $Q^T Q = I$ với `np.linalg.qr`, hạt nhân với `scipy.linalg.null_space`, trị riêng/chéo hóa với `np.linalg.eigh`, Cholesky với `np.linalg.cholesky`, cùng $A v = \lambda v$, $\operatorname{tr}(A)$, $\det(A)$ và $A^k$.
+- **Gram–Schmidt mất trực giao khi nào?** Khi hệ vector gần phụ thuộc tuyến tính hoặc số chiều lớn gây triệt tiêu chữ số có nghĩa; nhận biết qua $\|Q^T Q - I\|$ lớn hơn ngưỡng hoặc phần dư quá nhỏ.
+- **Vì sao ma trận đối xứng thực luôn chéo hóa trực giao được?** Trị riêng luôn thực, vector riêng của các trị riêng khác nhau trực giao nhau, và tổng số chiều không gian riêng đủ $n$ để tạo cơ sở trực chuẩn.
+- **Tránh nhầm lẫn đổi cơ sở ra sao?** Phân biệt rõ ma trận biểu diễn cơ sở với ma trận chuyển tọa độ $[u]_B = A \cdot [u]_S$ và cặp cơ sở $(B_{\text{in}}, B_{\text{out}})$, luôn kiểm chứng bằng phép nhân tọa độ trực tiếp.
