@@ -1,1 +1,2 @@
 -r chapters/ch6_estimation/requirements.txt
+sympy>=1.12,<2

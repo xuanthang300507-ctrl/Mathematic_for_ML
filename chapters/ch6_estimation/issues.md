@@ -61,3 +61,107 @@ kết quả vẫn sinh đủ nhưng PowerShell báo exit1 do stderr. Đã cấu 
 `MPLCONFIGDIR` mặc định trong `.mpl-cache` của chương (được gitignore), chạy
 lại thí nghiệm thành công; stdout cuối nằm trong `evidence/experiments_stdout.txt`.
 Venv uv không có pip: dùng `uv pip freeze --python ...` để ghi đúng phiên bản.
+
+## C6-ISSUE-03 — Rà soát 2026-11-23
+
+**Issue ID:** C6-ISSUE-03
+
+**Risk ID:** R09
+
+**Chapter:** 6
+
+**Affected function:** gradient_ascent
+
+**Description:** Chương5 đã có GD nhưng Chương6 vẫn giữ vòng lặp ascent riêng.
+
+**Expected result:** Tái sử dụng backend GD của Chương5 trên -log-likelihood.
+
+**Actual result:** Review source thấy vòng for/backtracking cục bộ trong Chương6.
+
+**Root cause:** Bản ban đầu viết khi Chương5 còn trống, chưa tích hợp lại.
+
+**Correction:** Adapter đổi dấu f/gradient, gọi backend; giữ OptResult và lịch sử.
+
+**Verification:** Spy trong test_ch5_integration; AST audit không còn for/while
+ở src/optimization.py; 128 test Chương6 đạt, xem evidence/review_2026_11_23/.
+
+**Status:** Resolved
+
+## C6-ISSUE-04 — Import xuyên chương
+
+**Issue ID:** C6-ISSUE-04
+
+**Risk ID:** R04, R10
+
+**Chapter:** 5/6
+
+**Affected function:** Import optim/descent.py
+
+**Description:** Import package từ gốc repository bị lỗi.
+
+**Expected result:** Chương6 import trực tiếp được backend Chương5.
+
+**Actual result:** ModuleNotFoundError: No module named 'optim', lưu import_before.txt.
+
+**Root cause:** Backend chỉ dùng import tuyệt đối optim.*, phụ thuộc sys.path cục bộ.
+
+**Correction:** Import tương đối khi chạy package, giữ nhánh chạy script trực tiếp.
+
+**Verification:** Subprocess mới không có conftest cũng import thành công;
+runner Chương5 đạt61 test và toàn repository đạt189 test.
+
+**Status:** Resolved
+
+## C6-ISSUE-05 — Line search hết ngân sách
+
+**Issue ID:** C6-ISSUE-05
+
+**Risk ID:** R08
+
+**Chapter:** 5/6
+
+**Affected function:** gradient_descent_backtracking
+
+**Description:** Rà source thấy nhánh hết max_bt vẫn trả alpha đã giảm dù
+chưa kiểm chứng điều kiện Armijo. Đây là phát hiện bằng đọc mã, không phải
+một lần chạy thất bại đã được ghi lại trước sửa.
+
+**Expected result:** Không nhận bước chưa thỏa điều kiện; trả không hội tụ.
+
+**Actual result:** Luồng cũ có thể thực hiện cập nhật không được kiểm chứng.
+
+**Root cause:** Không phân biệt tìm được bước với hết vòng lặp tìm bước.
+
+**Correction:** Trả alpha0 sentinel bằng0 khi không tìm thấy bước; vòng chính
+giữ điểm cũ và báo không hội tụ; kiểm tra max_bt nguyên dương.
+
+**Verification:** Test f=x², x0=1, alpha0=10, max_bt=1 giữ x=1, iters=0,
+converged=False. Test các bước được nhận đều thỏa Armijo.
+
+**Status:** Resolved
+
+## C6-ISSUE-06 — Đường dẫn thư mục Chương5
+
+**Issue ID:** C6-ISSUE-06
+
+**Risk ID:** R10
+
+**Chapter:** 5/6
+
+**Affected function:** Test collection và scripts/run_all.py Chương5
+
+**Description:** Tên thư mục ứng dụng bị lỗi mã hóa.
+
+**Expected result:** Đọc được Áp dụng thực tế/*.py theo đường dẫn trong mã.
+
+**Actual result:** 4 errors during collection; run_all FileNotFoundError,
+giữ trong pytest.txt và ch5_run_all.txt của đợt review.
+
+**Root cause:** Tên thư mục thực tế khác chuỗi Unicode dùng trong source.
+
+**Correction:** Đổi về tên Unicode đúng trong cùng thư mục Chương5;
+mọi hash tệp bên trong được so sánh trước/sau và giữ nguyên.
+
+**Verification:** directory_rename.json;189 test đạt; run_all exit0.
+
+**Status:** Resolved

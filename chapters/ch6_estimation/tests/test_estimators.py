@@ -51,6 +51,20 @@ def test_multivariate_mle_numerical_oracle():
     np.testing.assert_allclose(p[:2], mean, atol=1e-4)
     np.testing.assert_allclose(factor@factor.T, cov, atol=1e-4)
 
+    # Cực đại cùng likelihood bằng chính backend GD Chương 5 (score sai phân).
+    def score(p):
+        delta = 1e-5
+        return np.array([-(objective(p+delta*e)-objective(p-delta*e))/(2*delta)
+                         for e in np.eye(5)])
+
+    gd = gradient_ascent(lambda p: -objective(p), score, [0., 0., 0., 0., 0.],
+                         tolerance=1e-6)
+    assert gd.converged
+    p = gd.parameters
+    factor = np.array([[np.exp(p[2]), 0], [p[3], np.exp(p[4])]])
+    np.testing.assert_allclose(p[:2], mean, atol=1e-4)
+    np.testing.assert_allclose(factor@factor.T, cov, atol=1e-4)
+
 
 def test_categorical_mle_and_ascent():
     labels = [0, 0, 1, 1, 1, 2, 2, 2, 2, 2]

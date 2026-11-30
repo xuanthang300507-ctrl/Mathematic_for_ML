@@ -1,5 +1,11 @@
 # optim_system – Chương 5 (Các bài toán tối ưu)
 
+**Tích hợp Chương6 — 2026-11-23:** `optim/descent.py` hỗ trợ import theo
+package từ gốc repository, dùng chung GD Armijo cho MLE/MAP. Hết ngân sách
+backtracking sẽ giữ điểm cũ và báo không hội tụ. Tên thư mục `Áp dụng thực tế`
+đã sửa lỗi mã hóa (giữ nguyên SHA256 của các tệp). Kết quả kiểm thử và phạm vi
+rà soát: `../ch6_estimation/review_2026_11_23.md`.
+
 Trạng thái: **Hoàn thiện đầy đủ các module Chương 5, giao diện HTML trực quan động (`main.html`) và báo cáo tổng hợp (`report/results.md`)**.
 
 > [!IMPORTANT]

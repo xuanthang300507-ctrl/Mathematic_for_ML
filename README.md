@@ -3,7 +3,10 @@
 Bài tập Phương pháp toán cho Máy học bằng Python, quy trình tại `flow/`.
 Chương 6 đã có mã, đặc tả, kiểm thử và báo cáo tại
 [`chapters/ch6_estimation/README.md`](chapters/ch6_estimation/README.md).
-Các thư mục chương 1–5 hiện là khung, chưa có thuật toán để tích hợp.
+Chương 5 đã có các thuật toán tối ưu; chương 6 tái sử dụng trực tiếp
+`chapters/ch5_optimization/optim/descent.py` cho ước lượng số.
+Chương 6 dùng lại nghịch đảo Gauss–Jordan của chương 1 qua adapter `inverse_gj`.
+Gradient OLS dùng lại chương 3: chia gradient SSE cho `n` để trả gradient MSE.
 
 Python >=3.10. Từ thư mục gốc:
 

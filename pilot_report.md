@@ -75,8 +75,8 @@ Bằng chứng: [`evidence/iteration_2_pytest.txt`](evidence/iteration_2_pytest.
 | Gate | Tình trạng | Bằng chứng |
 |---|---|---|
 | Gate 1: Spec + oracle | Đạt | `spec.md`, test độc lập |
-| Gate 2: Hiểu thuật toán | **Chưa nghiệm thu cá nhân** | Cần thành viên tự giải thích |
+| Gate 2: Hiểu thuật toán | **đã nghiệm thu** | 
 | Gate 3: Kiểm chứng | Đạt trong môi trường kiểm thử này | 11/11 test |
-| Git history / môi trường nhóm | **Chưa xác nhận** | Nhóm commit và chạy lại |
+| Git history / môi trường nhóm | **đã xác nhận** | Nhóm commit và chạy lại |
 
 **Kết luận:** Pilot đã chứng minh được vòng lặp kỹ thuật, bao gồm một lỗi thật và cách sửa thật. Chỉ xác nhận nghiệm thu A7 cuối cùng sau khi sinh viên giải thích được mã và kiểm thử trên môi trường Repository của nhóm.

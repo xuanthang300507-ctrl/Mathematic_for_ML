@@ -1,78 +1,60 @@
-# Chương 6 — Đặc trưng mẫu và ước lượng
+# Chương 6 — Đặc trưng mẫu và phương pháp ước lượng
 
-Triển khai độc lập thống kê mẫu, CI, OLS, MLE, MAP; bài cơ bản độ phủ và
-bài ML hồi quy Gaussian MLE/MAP. Đọc [spec.md](spec.md) trước, sau đó
-[analysis.md](analysis.md) để hiểu công thức và [test_report.md](test_report.md)
-để xem bằng chứng kiểm thử theo format checklist của project.
+Chương này cài đặt thống kê mẫu, khoảng tin cậy, hồi quy bình phương tối thiểu (OLS), ước lượng hợp lý cực đại (MLE) và ước lượng hậu nghiệm cực đại (MAP). Các bài thực nghiệm gồm đo độ phủ và độ chệch trên dữ liệu mô phỏng, ước lượng thu nhập từ bảng khoảng và đối chiếu hồi quy Gaussian MLE/MAP.
 
-## Cài đặt và chạy
+## Mở giao diện thực hành
 
-Tất cả lệnh dưới đây chạy từ **gốc `Mathematic_for_ML`**, không từ `src/`.
+Từ thư mục gốc dự án, chạy máy chủ bằng môi trường Python đã cài các thư viện của chương.
 
-```powershell
+~~~powershell
+.\.venv\Scripts\python.exe -m chapters.ch6_estimation.web_server
+~~~
+
+Mở [giao diện Chương 6](http://127.0.0.1:8001/main.html) để nhập dữ liệu, tính lại kết quả hoặc xem các thí nghiệm đã lưu. Nhấn `Ctrl+C` trong cửa sổ chạy máy chủ để dừng.
+
+## Hồ sơ chương
+
+| Tệp hoặc thư mục | Nội dung |
+| --- | --- |
+| [spec.md](spec.md) | Công thức, đầu vào, đầu ra, trường hợp biên và tiêu chí kiểm chứng |
+| [src/](src/) và [tests/](tests/) | Mã cài đặt và kiểm thử, gồm test tích hợp Chương 1, 3 và 5 |
+| [analysis.md](analysis.md) | Phân tích kết quả và trả lời câu hỏi phản biện |
+| [prompts.md](prompts.md) | Các prompt tiêu biểu theo yêu cầu nộp bài |
+| [docs/PROMPT_LOG.md](docs/PROMPT_LOG.md) | Nhật ký prompt riêng của Chương 6 |
+| [thuc_hanh_chuong_6.ipynb](thuc_hanh_chuong_6.ipynb) | Notebook thực hành của người làm bài |
+| [experiments.py](experiments.py) và [verify_results.py](verify_results.py) | Chạy mô phỏng, tạo hình và đối chiếu kết quả |
+| [test_report.md](test_report.md), [issues.md](issues.md) và [evidence/](evidence/) | Báo cáo kiểm thử, lỗi và cách sửa, cùng kết quả gốc |
+
+OLS dùng nghịch đảo Gauss–Jordan của Chương 1 và gradient hồi quy của Chương 3. Gradient Chương 3 tính trên tổng bình phương sai số nên Chương 6 chia cho số quan sát để thu được gradient MSE. Phần ước lượng số dùng Gradient Descent có tìm bước Armijo của Chương 5.
+
+## Cài đặt và kiểm thử
+
+Dùng Python 3.10 trở lên. Chạy các lệnh PowerShell từ thư mục gốc `Mathematic_for_ML`. Nếu dự án đã có `.venv`, bỏ qua lệnh tạo môi trường.
+
+~~~powershell
 python -m venv .venv
-.venv/Scripts/python.exe -m pip install -r chapters/ch6_estimation/requirements.txt
-.venv/Scripts/python.exe -m pytest chapters/ch6_estimation/tests -v
-.venv/Scripts/python.exe -m chapters.ch6_estimation.experiments
-.venv/Scripts/python.exe -m chapters.ch6_estimation.verify_results
-```
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe -m pytest chapters/ch6_estimation/tests -q
+~~~
 
-Có thể dùng `uv pip install --python .venv/Scripts/python.exe -r requirements.txt`
-nếu venv tạo bởi uv không có pip. Môi trường chính xác đã chạy nằm trong
-`evidence/environment.json`, các phiên bản được lưu trong
-`evidence/requirements-lock.txt`; có thể cài lock thay cho requirements để tái lập.
+Với môi trường tạo bằng uv, cài bằng `uv pip install --python .venv/Scripts/python.exe -r requirements.txt`. Để thực hành, mở [notebook](thuc_hanh_chuong_6.ipynb) và chọn kernel Python từ môi trường ở gốc dự án.
 
-## Tự thực hành trong notebook
+## Chạy thí nghiệm và đối chiếu kết quả
 
-Mở [thuc_hanh_chuong_6.ipynb](thuc_hanh_chuong_6.ipynb) để tự cài đặt lại các
-hàm và bài thực nghiệm của chương. Các ô bài làm để trống; đề bài và một số
-kiểm tra đối chiếu được cung cấp ngay trong notebook. Cài các gói ở
-`requirements.txt` của chương trước khi chạy.
+Dùng cùng thư mục đầu ra cho hai lệnh. Ví dụ dưới đây tạo một thư mục trong vùng tạm của hệ thống để lưu kết quả lần chạy mới.
 
-## API và tệp
+~~~powershell
+$ch6Output = Join-Path $env:TEMP ("ch6-estimation-" + [guid]::NewGuid().ToString("N"))
+.venv/Scripts/python.exe -m chapters.ch6_estimation.experiments --output-dir $ch6Output
+.venv/Scripts/python.exe -m chapters.ch6_estimation.verify_results --evidence-dir $ch6Output
+$ch6Output
+~~~
 
-| Tệp | Nội dung |
-|---|---|
-| `src/statistics.py` | Mẫu thô, bảng tần số, bảng khoảng, tần suất, covariance |
-| `src/intervals.py` | CI mean chuẩn/Student, variance chi-square, Wilson; 3 side |
-| `src/regression.py` | Gauss–Jordan, OLS đường thẳng/tổng quát/đa thức, gradient, ridge MAP |
-| `src/estimators.py` | MLE normal/multivariate/categorical/Poisson/binomial/mũ, Beta MAP |
-| `src/optimization.py` | Gradient ascent, backtracking, normal log likelihood và score |
-| `experiments.py` | 10.000 mẫu/CI, bias, thu nhập, hồi quy, RMSE, prior, hình |
-| `verify_results.py` | Oracle và xác minh kết quả thí nghiệm độc lập |
-| `tests/` | pytest: tính tay, thư viện, tính chất, biên và đầu vào sai |
-| `evidence/` | stdout thật, JUnit XML, JSON, môi trường và biểu đồ |
+Thí nghiệm chạy 10.000 mẫu cho từng kịch bản khoảng tin cậy và xuất JSON cùng các hình. Lệnh kiểm chứng đối chiếu kết quả với công thức, nghiệm tham chiếu và các ngưỡng trong đặc tả.
 
-Ví dụ:
+- Kết quả đã lưu gồm [thí nghiệm](evidence/review_2026_11_23/results.json), [đối chiếu tham số](evidence/review_2026_11_23/oracle_metrics.json) và [biểu đồ độ phủ](evidence/coverage.png).
+- Xem cách đọc kết quả, các lần chạy test và trạng thái Gate 2 trong [báo cáo kiểm thử](test_report.md).
 
-```python
-from chapters.ch6_estimation.src.intervals import mean_interval
-from chapters.ch6_estimation.src.estimators import beta_bernoulli_map
+## Tài liệu xem thêm
 
-print(mean_interval([7, 9, 10, 11, 13]))
-print(beta_bernoulli_map(3, 5, alpha=2, beta=2))  # (4/7,)
-```
-
-`side='lower'` trả cận dưới; `side='upper'` trả cận trên.
-Các mảng đầu vào không bị sửa. Intercept phải là cột 1 trong ma trận OLS.
-MAP Gaussian ở đây phạt cả intercept. Không dùng estimator thư viện trong `src/`.
-SciPy chỉ cung cấp phân vị trong CI; các hàm fit/optimize chỉ làm oracle ở test.
-
-## Kết quả minh họa
-
-- Thu nhập 365 hộ (bảng do trợ lý tự đặt): mean≈12.77397 triệu/tháng,
-  s²≈26.71045, s≈5.16822, CI95%≈[12.24200,13.30594].
-- Hồi quy: OLS/MLE=[1.06,1.98], MAP≈[0.96364,1.88571];
-  MSE test lần lượt 0.0035667 và 0.0435734. Prior này không cải thiện tập test đã chọn.
-- Chi tiết đầy đủ và seed: `evidence/results.json`.
-
-![Độ phủ](evidence/coverage.png)
-![MLE và MAP](evidence/estimation.png)
-![Hồi quy](evidence/regression.png)
-
-## Tích hợp và nghiệm thu
-
-Chương 1/3/5 chưa có mã: các helper cục bộ được ghi rõ để chuyển sang dùng API
-chung sau khi các chương đó được xác minh. Không coi điều này là đã hoàn tất
-tích hợp xuyên chương. Sinh viên cần tự giải thích mã trước khi ký Gate 2.
-Prompt log tổng hợp được hoãn theo yêu cầu người dùng, xem `prompts.md`.
+Thư mục [xemthem/](xemthem/) tập hợp các bài [hướng dẫn tính tay](xemthem/HuongDan.md), [bản tra nhanh](xemthem/INSTRUCTIONS_QUICK_REF.txt) và các bản đánh giá, chỉ mục, ghi chú tiến độ để tham khảo. Dùng lệnh và đường dẫn trong README này khi chạy bản hiện tại.

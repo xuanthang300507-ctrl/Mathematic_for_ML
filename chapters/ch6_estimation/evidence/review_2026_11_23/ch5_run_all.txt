@@ -1,0 +1,44 @@
+2026-11-23 13:16:16 | INFO    | optim.run_all | === BẮT ĐẦU CHẠY TOÀN BỘ HỆ THỐNG (scripts/run_all.py) ===
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=tong_binh_phuong, n=2, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:16:16 | INFO    | optim.convexity | Không phát hiện vi phạm (tong_binh_phuong) trên 200 mẫu (độ lệch lớn nhất = -0.0496928 <= 1.0e-09).
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=tong_binh_phuong, n=2, số điểm=100, seed=42
+2026-11-23 13:16:16 | INFO    | optim.convexity | H(x) xác định dương (PD) tại cả 100 điểm (tong_binh_phuong): lambda_min = 2 > 1.0e-09.
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=tich_hai_bien, n=2, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:16:16 | INFO    | optim.convexity | BÁC BỎ tính lồi (tich_hai_bien): 103/200 mẫu vi phạm. Phản ví dụ tại bước 44: độ lệch = 11.8345
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=tich_hai_bien, n=2, số điểm=100, seed=42
+2026-11-23 13:16:16 | INFO    | optim.convexity | BÁC BỎ tính lồi theo Hessian (tich_hai_bien): 100/100 điểm có lambda_min < -1.0e-09 (lambda_min nhỏ nhất = -1, phân loại=bat_dinh).
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=ham_mu_exp, n=1, miền=[-3, 3], so_mau=200, seed=42
+2026-11-23 13:16:16 | INFO    | optim.convexity | Không phát hiện vi phạm (ham_mu_exp) trên 200 mẫu (độ lệch lớn nhất = -1.77083e-06 <= 1.0e-09).
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=ham_mu_exp, n=1, số điểm=100, seed=42
+2026-11-23 13:16:16 | INFO    | optim.convexity | H(x) xác định dương (PD) tại cả 100 điểm (ham_mu_exp): lambda_min = 0.0520356 > 1.0e-09.
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=luy_thua_bac_bon, n=1, miền=[-3, 3], so_mau=200, seed=42
+2026-11-23 13:16:16 | INFO    | optim.convexity | Không phát hiện vi phạm (luy_thua_bac_bon) trên 200 mẫu (độ lệch lớn nhất = -0.000643722 <= 1.0e-09).
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=luy_thua_bac_bon, n=1, số điểm=100, seed=42
+2026-11-23 13:16:16 | INFO    | optim.convexity | H(x) xác định dương (PD) tại cả 100 điểm (luy_thua_bac_bon): lambda_min = 0.000471552 > 1.0e-09.
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=binh_phuong_tong_hai_bien, n=2, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:16:16 | INFO    | optim.convexity | Không phát hiện vi phạm (binh_phuong_tong_hai_bien) trên 200 mẫu (độ lệch lớn nhất = -0.000457393 <= 1.0e-09).
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=binh_phuong_tong_hai_bien, n=2, số điểm=100, seed=42
+2026-11-23 13:16:16 | INFO    | optim.convexity | H(x) nửa xác định dương (PSD) tại cả 100 điểm (binh_phuong_tong_hai_bien): lambda_min = 0 >= -1.0e-09.
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=tri_tuyet_doi, n=1, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:16:16 | INFO    | optim.convexity | Không phát hiện vi phạm (tri_tuyet_doi) trên 200 mẫu (độ lệch lớn nhất = 0 <= 1.0e-09).
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bỏ qua kiểm tra Hessian cho 'tri_tuyet_doi': hàm không thuộc C^2 (không khả vi bậc 2).
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=ham_sin, n=1, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:16:16 | INFO    | optim.convexity | BÁC BỎ tính lồi (ham_sin): 102/200 mẫu vi phạm. Phản ví dụ tại bước 155: độ lệch = 1.93832
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=ham_sin, n=1, số điểm=100, seed=42
+2026-11-23 13:16:16 | INFO    | optim.convexity | BÁC BỎ tính lồi theo Hessian (ham_sin): 54/100 điểm có lambda_min < -1.0e-09 (lambda_min nhỏ nhất = -0.999789, phân loại=xac_dinh_am_hoac_nua_am).
+2026-11-23 13:16:16 | INFO    | optim.convexity | Hoàn thành bảng so sánh 2 phương pháp trên 7 hàm (khớp lý thuyết: True).
+2026-11-23 13:16:16 | INFO    | optim.convexity | Bắt đầu kiểm tra Sylvester cho ma trận 2x2.
+2026-11-23 13:16:16 | INFO    | optim.convexity | Kết quả Sylvester (2x2): phân loại=khong_psd, la_pd=False, la_psd=False, Delta=['0', '0']
+2026-11-23 13:16:16 | INFO    | optim.convexity | Phản ví dụ PSD: tập chỉ số I=[2] có det(H_I) = -1 < 0.
+Traceback (most recent call last):
+  File "C:\Mathematic_for_ML\chapters\ch5_optimization\scripts\run_all.py", line 218, in <module>
+    main()
+  File "C:\Mathematic_for_ML\chapters\ch5_optimization\scripts\run_all.py", line 61, in main
+    mod_nxb = _load_module("bai_toan_nha_xuat_ban", ROOT / "Áp dụng thực tế" / "bai_toan_nha_xuat_ban.py")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Mathematic_for_ML\chapters\ch5_optimization\scripts\run_all.py", line 47, in _load_module
+    spec.loader.exec_module(mod)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1132, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1190, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Mathematic_for_ML\\chapters\\ch5_optimization\\Áp dụng thực tế\\bai_toan_nha_xuat_ban.py'

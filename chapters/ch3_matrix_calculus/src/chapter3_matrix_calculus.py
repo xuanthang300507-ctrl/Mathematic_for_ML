@@ -109,7 +109,7 @@ def numerical_hessian(f, x, delta=1e-4):
 # =====================================================
 # 5. BANG 8 CONG THUC DAO HAM
 # =====================================================
-def grad_linear(a):
+def grad_linear(a, x=None):
     """Gradient cua f(x) = a.T @ x."""
     return np.asarray(a, dtype=float)
 def grad_quadratic(A, x):
@@ -214,7 +214,11 @@ def linear_regression_loss(X, y, w):
     return float(residual @ residual)
 
 def linear_regression_gradient(X, y, w):
-    """Gradient = 2X.T(Xw-y)."""
+    """SSE gradient 2X.T(Xw-y); no division by sample count n.
+
+    X(n,p), y(n,), w(p,); returns shape (p,) in O(np) time.
+    Incompatible dimensions raise ValueError. For MSE, divide by n.
+    """
     X = np.asarray(X, dtype=float)
     y = validate_vector(y)
     w = validate_vector(w)

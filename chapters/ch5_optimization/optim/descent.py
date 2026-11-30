@@ -29,16 +29,28 @@ from numpy.typing import ArrayLike
 if __name__ == "__main__" and __package__ is None:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from optim.logger import get_logger, log_experiment
-from optim.result import OptResult
-from optim.test_functions import (
-    DANH_SACH_HAM,
-    HAM_TONG_BINH_PHUONG,
-    HamThuNghiem,
-    _dinh_dang_so,
-    _dinh_dang_vector,
-    _phan_tich_chuoi_diem,
-)
+if __package__:
+    from .logger import get_logger, log_experiment
+    from .result import OptResult
+    from .test_functions import (
+        DANH_SACH_HAM,
+        HAM_TONG_BINH_PHUONG,
+        HamThuNghiem,
+        _dinh_dang_so,
+        _dinh_dang_vector,
+        _phan_tich_chuoi_diem,
+    )
+else:
+    from optim.logger import get_logger, log_experiment
+    from optim.result import OptResult
+    from optim.test_functions import (
+        DANH_SACH_HAM,
+        HAM_TONG_BINH_PHUONG,
+        HamThuNghiem,
+        _dinh_dang_so,
+        _dinh_dang_vector,
+        _phan_tich_chuoi_diem,
+    )
 
 _logger = get_logger("descent")
 
@@ -108,6 +120,9 @@ def _chay_gd_chung(
             break
         alpha_k, so_thu_bt = chon_buoc(k, x, f_val, g_val, ham_f)
         tong_lan_thu_bt += so_thu_bt
+        if alpha_k <= 0:
+            message = "Backtracking không tìm được bước thỏa Armijo; dừng không hội tụ."
+            break
         x_moi = x - alpha_k * g_val
 
         if not np.all(np.isfinite(x_moi)) or float(np.linalg.norm(x_moi)) > 1e150:
@@ -255,13 +270,23 @@ def gradient_descent_backtracking(
     max_bt: int = 50,
     so_buoc_luu_vet: int = 50,
 ) -> OptResult:
-    """Gradient Descent kết hợp Backtracking Line Search (điều kiện Armijo)."""
+    """GD Armijo: x_moi=x-alpha*grad, f_moi<=f-c1*alpha*||grad||².
+
+    ham:R^p->R hoặc HamThuNghiem, x0(p,), grad:R^p->R^p; alpha0>0,
+    beta,c1 thuộc (0,1), max_bt nguyên>0; sai cấu hình gây ValueError.
+    Trả OptResult gồm nghiệm, quỹ đạo và trạng thái dừng L2<tol hoặc hết
+    max_iter. Hết max_bt không có bước hợp lệ: giữ điểm cũ, converged=False.
+    Mỗi vòng O(cost(grad)+max_bt*cost(f)+p), lưu O(max_iter*p).
+    Không bảo đảm hội tụ toàn cục cho hàm không lồi hoặc gradient không đúng.
+    """
     if alpha0 <= 0:
         raise ValueError("`alpha0` phải > 0.")
     if not (0.0 < beta < 1.0):
         raise ValueError("`beta` phải nằm trong (0, 1).")
     if not (0.0 < c1 < 1.0):
         raise ValueError("`c1` phải nằm trong (0, 1).")
+    if not isinstance(max_bt, (int, np.integer)) or max_bt <= 0:
+        raise ValueError("`max_bt` phải là số nguyên > 0.")
 
     def _chon_buoc(_k, x, f_val, g_val, ham_f):
         alpha = float(alpha0)
@@ -273,9 +298,9 @@ def gradient_descent_backtracking(
             if np.all(np.isfinite(x_thu)):
                 f_thu = float(ham_f(x_thu))
                 if np.isfinite(f_thu) and f_thu <= f_val - c1 * alpha * gnorm_sq:
-                    break
+                    return float(alpha), so_lan_thu
             alpha *= beta
-        return float(alpha), so_lan_thu
+        return 0.0, so_lan_thu
 
     return _chay_gd_chung(
         method="gd_backtracking",

@@ -1,4 +1,19 @@
 # CHANGELOG
+
+## Tích hợp backend GD cho Chương6 — 2026-11-23
+
+- Sửa import package trong `optim/descent.py`, giữ chạy script trực tiếp.
+- Khi hết max_bt không có bước Armijo: giữ điểm cũ và converged=False;
+  thêm kiểm tra max_bt nguyên dương và test tương thích runner riêng.
+- Đổi tên thư mục ứng dụng bị lỗi mã hóa thành `Áp dụng thực tế`; checksum
+  mọi tệp bên trong giữ nguyên. Bốn nhóm test và run_all chạy lại thành công.
+- `run_all.py` ghi đúng giới hạn: chưa triển khai xuất PNG, không khẳng định
+  thiếu Matplotlib. Các kết quả report được tạo từ lần chạy thật.
+- 61 test Chương5 đạt; toàn repository189 test đạt. Chi tiết và chứng cứ:
+  `../../ch6_estimation/evidence/review_2026_11_23/`.
+- Theo chỉ đạo người dùng, chưa tổng hợp prompt log. Yêu cầu thật và bằng
+  chứng phiên được giữ trong thư mục trên, không viết bù lịch sử log.
+
 ## Cập nhật hướng dẫn cài đặt & chạy nhanh nổi bật trong README.md – 2026-11-21
 - Bổ sung khối hướng dẫn cài đặt `.venv`, thư viện cốt lõi (`numpy`, `scipy`, `sympy`, `pytest`) và lệnh mở giao diện `main.html` nổi bật ngay đầu `README.md` (hỗ trợ cả macOS/Linux và Windows).
 

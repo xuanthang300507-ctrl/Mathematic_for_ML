@@ -1,5 +1,5 @@
 {
-  "time": "2026-11-21 00:22:20",
+  "time": "2026-11-23 13:22:01",
   "convexity": {
     "phuong_phap": "so_sanh_hai_phuong_phap",
     "so_luong_ham": 7,
@@ -183,7 +183,7 @@
       "converged": true,
       "f_final": 4.622121275206437e-13,
       "gnorm_final": 9.614698409421313e-07,
-      "time_ms": 1.696
+      "time_ms": 5.784
     },
     {
       "method": "heavy_ball",
@@ -191,7 +191,7 @@
       "converged": true,
       "f_final": 1.2982137997298271e-13,
       "gnorm_final": 7.126520067619832e-07,
-      "time_ms": 0.711
+      "time_ms": 1.499
     },
     {
       "method": "nesterov",
@@ -199,7 +199,7 @@
       "converged": true,
       "f_final": 3.525654138000094e-13,
       "gnorm_final": 8.397206842764331e-07,
-      "time_ms": 0.613
+      "time_ms": 1.232
     },
     {
       "method": "newton_damped",
@@ -207,7 +207,7 @@
       "converged": true,
       "f_final": 0.0,
       "gnorm_final": 0.0,
-      "time_ms": 0.117
+      "time_ms": 0.22
     }
   ],
   "lagrange": {

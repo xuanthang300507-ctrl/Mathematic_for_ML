@@ -187,7 +187,7 @@ def main() -> None:
             f"- Hình hộp thể tích $V = 8$: kích thước `x* = {_dinh_dang_vector(np.array(kq_gp['x']))}`, diện tích $S^* = {_dinh_dang_so(kq_gp['gia_tri_toi_uu'])}$, khả thi = `{kq_gp['kha_thi']}`.",
             "\n## 7. Giới hạn & Phần chưa kiểm chứng",
             "- Nhánh `cvxopt` trong `optim/lp.py` và `optim/qp.py` chưa chạy trực tiếp vì môi trường `.venv` chưa cài `cvxopt` (đã chạy qua nhánh dự phòng `scipy`).",
-            "- Chưa cài `matplotlib` trong `.venv` nên chưa xuất hình vẽ PNG vào `report/figures/`.",
+            "- Script hiện chỉ xuất Markdown/JSON, chưa triển khai vẽ PNG vào `report/figures/`; không suy ra trạng thái cài Matplotlib từ điều này.",
             "- Toạ độ mẫu của bài Con thuyền – Đảo là giả định minh hoạ do đề gốc chưa cố định số liệu.",
         ]
     )

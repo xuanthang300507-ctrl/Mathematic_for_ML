@@ -270,6 +270,41 @@ Hai phương pháp đều nhận $A$ cấp $n\times n$. Trong số học chính 
 
 ##### 5.5.1. Gauss–Jordan trên ma trận ghép
 
+**API triển khai ngày 2026-11-26:**
+`src/matrix_inverse_gauss_jordan.py::matrix_inverse_gauss_jordan(A)`.
+Nhận NumPy ndarray vuông, không rỗng, dtype nguyên/thực/phức, dữ liệu hữu hạn;
+tính bằng float64 hoặc complex128 và trả mảng độc lập, không sửa đầu vào kể cả
+khi báo lỗi. Kiểu đầu vào/dtype không hỗ trợ gây TypeError; shape sai, dữ liệu
+không hữu hạn, suy biến số hoặc tràn số gây ValueError.
+
+Chọn pivot có trị tuyệt đối lớn nhất trong phần cột còn lại, hòa chọn hàng
+đầu tiên. Ngưỡng loại pivot là `eps*n*max(abs(A))`, với eps của float64.
+Ngưỡng này có thể loại ma trận khả nghịch nhưng kém điều kiện; không phải
+kiểm tra suy biến chính xác. Bản cài đặt chuẩn hóa pivot rồi khử cả phía
+trên và dưới ngay ở mỗi cột, thực hiện cùng các phép biến đổi hàng trên
+`[A | I]`. Chi phí O(n³) thời gian, O(n²) bộ nhớ; không dùng inverse/solver
+thư viện. Các lựa chọn này cụ thể hóa các mục còn mở bên dưới cho API này.
+
+```python
+import numpy as np
+from chapters.ch1_linear_algebra.src.matrix_inverse_gauss_jordan import (
+    matrix_inverse_gauss_jordan,
+)
+
+A = np.array([[4, 7], [2, 6]])
+B = matrix_inverse_gauss_jordan(A)  # [[0.6, -0.7], [-0.2, 0.4]]
+```
+
+**Kiểm chứng thực tế 2026-11-26:**
+`.venv/Scripts/python.exe -m pytest chapters/ch1_linear_algebra/tests -q`
+đạt **1041 passed in 1.80s**. Test mới ở
+`tests/test_matrix_inverse_gauss_jordan.py`: đáp án tay, NumPy inv trên cùng
+dữ liệu máy được nâng kiểu, cả hai dư `AB-I` và `BA-I`, số phức, đổi hàng,
+đổi thang đo, ma trận suy biến/gần suy biến, đầu vào sai, tràn số và bảo toàn
+đầu vào. Dung sai oracle `rtol=1e-12, atol=1e-14`; dư tuyệt đối `1e-12`
+cho các ma trận kiểm thử có điều kiện tốt. Chương 6 đã dùng API này qua
+adapter `inverse_gj`; xem `chapters/ch6_estimation/tests/test_ch1_integration.py`.
+
 - **Mục tiêu.** Khảo sát khả nghịch bằng biến đổi hàng trên $(A\mid I_n)$ và lấy nghịch đảo từ khối phải nếu quá trình thành công.
 - **Cơ sở và công thức.** Một dãy phép biến đổi hàng tương ứng với nhân trái cả hai khối bởi cùng một ma trận khả nghịch $P$. Vì vậy $(A\mid I_n)$ trở thành $(PA\mid P)$. Khi $PA=I_n$, ta có $P=A^{-1}$.
 - **Đầu vào và đầu ra.** $A$ cấp $n\times n$. Kết quả là ma trận $n\times n$ hoặc trạng thái không khả nghịch. Ma trận ghép làm việc có kích thước $n\times 2n$.

@@ -1,6 +1,6 @@
 # Báo cáo kết quả thực nghiệm – Chương 5: Các bài toán tối ưu
 
-*Tạo tự động bởi `scripts/run_all.py` lúc `2026-11-21 00:22:20`.*
+*Tạo tự động bởi `scripts/run_all.py` lúc `2026-11-23 13:22:01`.*
 
 ## 1. Kiểm tra tính lồi (7 hàm & Tiêu chuẩn Sylvester)
 | Hàm | Công thức | Lý thuyết | Định nghĩa (200 mẫu) | Hessian (100 mẫu) | Khớp |
@@ -44,5 +44,5 @@
 
 ## 7. Giới hạn & Phần chưa kiểm chứng
 - Nhánh `cvxopt` trong `optim/lp.py` và `optim/qp.py` chưa chạy trực tiếp vì môi trường `.venv` chưa cài `cvxopt` (đã chạy qua nhánh dự phòng `scipy`).
-- Chưa cài `matplotlib` trong `.venv` nên chưa xuất hình vẽ PNG vào `report/figures/`.
+- Script hiện chỉ xuất Markdown/JSON, chưa triển khai vẽ PNG vào `report/figures/`; không suy ra trạng thái cài Matplotlib từ điều này.
 - Toạ độ mẫu của bài Con thuyền – Đảo là giả định minh hoạ do đề gốc chưa cố định số liệu.

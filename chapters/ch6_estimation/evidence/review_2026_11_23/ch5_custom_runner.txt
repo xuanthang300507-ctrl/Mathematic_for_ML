@@ -1,0 +1,424 @@
+2026-11-23 13:17:53 | INFO    | optim.thuyendao | === BẮT ĐẦU GIẢI CON THUYỀN – ĐẢO: a=[5, 1] ===
+2026-11-23 13:17:53 | INFO    | optim.thuyendao | Bước 1 - Ma trận ràng buộc G (4x2):
+  [ 1,  0]
+  [-1,  0]
+  [ 0,  1]
+  [ 0, -1]
+2026-11-23 13:17:53 | INFO    | optim.thuyendao | Bước 1 - Vector h = [2, 0, 2, 0]
+2026-11-23 13:17:53 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-17/2, x=[2, 1]
+2026-11-23 13:17:53 | INFO    | optim.thuyendao | Bước 2 & 3 - Điểm cập bờ x*=[2, 1], hướng đi=[-3, 0], khoảng cách=3, trong đảo=True
+2026-11-23 13:17:53 | INFO    | optim.qp | Chuyển đa giác 4 đỉnh -> G (4x2), h (4).
+2026-11-23 13:17:53 | INFO    | optim.qp | Chuyển đa giác 4 đỉnh -> G (4x2), h (4).
+2026-11-23 13:17:53 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=2, x=[1, 0, 3, 0]
+2026-11-23 13:17:53 | INFO    | optim.qp | Chuyển đa giác 4 đỉnh -> G (4x2), h (4).
+2026-11-23 13:17:53 | INFO    | optim.thuyendao | === BẮT ĐẦU GIẢI CON THUYỀN – ĐẢO: a=[6, 4] ===
+2026-11-23 13:17:53 | INFO    | optim.thuyendao | Bước 1 - Ma trận ràng buộc G (4x2):
+  [        0,        -1]
+  [        1,         0]
+  [ 0.447214,  0.894427]
+  [-0.948683,  0.316228]
+2026-11-23 13:17:53 | INFO    | optim.thuyendao | Bước 1 - Vector h = [-1, 4, 4.47214, -0.632456]
+2026-11-23 13:17:53 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-47/2, x=[4, 3]
+2026-11-23 13:17:53 | INFO    | optim.thuyendao | Bước 2 & 3 - Điểm cập bờ x*=[4, 3], hướng đi=[-2, -1], khoảng cách=2.23607, trong đảo=True
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=tong_binh_phuong, n=2, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | Không phát hiện vi phạm (tong_binh_phuong) trên 200 mẫu (độ lệch lớn nhất = -0.0496928 <= 1.0e-09).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=tong_binh_phuong, n=2, số điểm=100, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | H(x) xác định dương (PD) tại cả 100 điểm (tong_binh_phuong): lambda_min = 2 > 1.0e-09.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=tich_hai_bien, n=2, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | BÁC BỎ tính lồi (tich_hai_bien): 103/200 mẫu vi phạm. Phản ví dụ tại bước 44: độ lệch = 11.8345
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=tich_hai_bien, n=2, số điểm=100, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | BÁC BỎ tính lồi theo Hessian (tich_hai_bien): 100/100 điểm có lambda_min < -1.0e-09 (lambda_min nhỏ nhất = -1, phân loại=bat_dinh).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=ham_mu_exp, n=1, miền=[-3, 3], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | Không phát hiện vi phạm (ham_mu_exp) trên 200 mẫu (độ lệch lớn nhất = -1.77083e-06 <= 1.0e-09).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=ham_mu_exp, n=1, số điểm=100, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | H(x) xác định dương (PD) tại cả 100 điểm (ham_mu_exp): lambda_min = 0.0520356 > 1.0e-09.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=luy_thua_bac_bon, n=1, miền=[-3, 3], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | Không phát hiện vi phạm (luy_thua_bac_bon) trên 200 mẫu (độ lệch lớn nhất = -0.000643722 <= 1.0e-09).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=luy_thua_bac_bon, n=1, số điểm=100, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | H(x) xác định dương (PD) tại cả 100 điểm (luy_thua_bac_bon): lambda_min = 0.000471552 > 1.0e-09.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=binh_phuong_tong_hai_bien, n=2, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | Không phát hiện vi phạm (binh_phuong_tong_hai_bien) trên 200 mẫu (độ lệch lớn nhất = -0.000457393 <= 1.0e-09).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=binh_phuong_tong_hai_bien, n=2, số điểm=100, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | H(x) nửa xác định dương (PSD) tại cả 100 điểm (binh_phuong_tong_hai_bien): lambda_min = 0 >= -1.0e-09.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=tri_tuyet_doi, n=1, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | Không phát hiện vi phạm (tri_tuyet_doi) trên 200 mẫu (độ lệch lớn nhất = 0 <= 1.0e-09).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bỏ qua kiểm tra Hessian cho 'tri_tuyet_doi': hàm không thuộc C^2 (không khả vi bậc 2).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=ham_sin, n=1, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | BÁC BỎ tính lồi (ham_sin): 102/200 mẫu vi phạm. Phản ví dụ tại bước 155: độ lệch = 1.93832
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=ham_sin, n=1, số điểm=100, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | BÁC BỎ tính lồi theo Hessian (ham_sin): 54/100 điểm có lambda_min < -1.0e-09 (lambda_min nhỏ nhất = -0.999789, phân loại=xac_dinh_am_hoac_nua_am).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Hoàn thành bảng so sánh 2 phương pháp trên 7 hàm (khớp lý thuyết: True).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=<lambda>, n=2, miền=[-5, 5], so_mau=100, seed=1
+2026-11-23 13:17:53 | INFO    | optim.convexity | BÁC BỎ tính lồi (<lambda>): 100/100 mẫu vi phạm. Phản ví dụ tại bước 54: độ lệch = 28.5536
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=ham_mu_exp, n=1, miền=[-3, 3], so_mau=300, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | Không phát hiện vi phạm (ham_mu_exp) trên 300 mẫu (độ lệch lớn nhất = -1.77083e-06 <= 1.0e-09).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=tong_binh_phuong, n=2, số điểm=20, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | H(x) xác định dương (PD) tại cả 20 điểm (tong_binh_phuong): lambda_min = 2 > 1.0e-09.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=tich_hai_bien, n=2, số điểm=20, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | BÁC BỎ tính lồi theo Hessian (tich_hai_bien): 20/20 điểm có lambda_min < -1.0e-09 (lambda_min nhỏ nhất = -1, phân loại=bat_dinh).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=ham_mu_exp, n=1, số điểm=20, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | H(x) xác định dương (PD) tại cả 20 điểm (ham_mu_exp): lambda_min = 0.0730146 > 1.0e-09.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=tong_binh_phuong, n=2, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | Không phát hiện vi phạm (tong_binh_phuong) trên 200 mẫu (độ lệch lớn nhất = -0.0496928 <= 1.0e-09).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=tong_binh_phuong, n=2, số điểm=50, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | H(x) xác định dương (PD) tại cả 50 điểm (tong_binh_phuong): lambda_min = 2 > 1.0e-09.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=tich_hai_bien, n=2, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | BÁC BỎ tính lồi (tich_hai_bien): 103/200 mẫu vi phạm. Phản ví dụ tại bước 44: độ lệch = 11.8345
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=tich_hai_bien, n=2, số điểm=50, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | BÁC BỎ tính lồi theo Hessian (tich_hai_bien): 50/50 điểm có lambda_min < -1.0e-09 (lambda_min nhỏ nhất = -1, phân loại=bat_dinh).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=ham_mu_exp, n=1, miền=[-3, 3], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | Không phát hiện vi phạm (ham_mu_exp) trên 200 mẫu (độ lệch lớn nhất = -1.77083e-06 <= 1.0e-09).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=ham_mu_exp, n=1, số điểm=50, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | H(x) xác định dương (PD) tại cả 50 điểm (ham_mu_exp): lambda_min = 0.0647529 > 1.0e-09.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=luy_thua_bac_bon, n=1, miền=[-3, 3], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | Không phát hiện vi phạm (luy_thua_bac_bon) trên 200 mẫu (độ lệch lớn nhất = -0.000643722 <= 1.0e-09).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=luy_thua_bac_bon, n=1, số điểm=50, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | H(x) xác định dương (PD) tại cả 50 điểm (luy_thua_bac_bon): lambda_min = 0.254988 > 1.0e-09.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=binh_phuong_tong_hai_bien, n=2, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | Không phát hiện vi phạm (binh_phuong_tong_hai_bien) trên 200 mẫu (độ lệch lớn nhất = -0.000457393 <= 1.0e-09).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=binh_phuong_tong_hai_bien, n=2, số điểm=50, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | H(x) nửa xác định dương (PSD) tại cả 50 điểm (binh_phuong_tong_hai_bien): lambda_min = 0 >= -1.0e-09.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=tri_tuyet_doi, n=1, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | Không phát hiện vi phạm (tri_tuyet_doi) trên 200 mẫu (độ lệch lớn nhất = 0 <= 1.0e-09).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bỏ qua kiểm tra Hessian cho 'tri_tuyet_doi': hàm không thuộc C^2 (không khả vi bậc 2).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=ham_sin, n=1, miền=[-5, 5], so_mau=200, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | BÁC BỎ tính lồi (ham_sin): 102/200 mẫu vi phạm. Phản ví dụ tại bước 155: độ lệch = 1.93832
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=ham_sin, n=1, số điểm=50, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | BÁC BỎ tính lồi theo Hessian (ham_sin): 22/50 điểm có lambda_min < -1.0e-09 (lambda_min nhỏ nhất = -0.991903, phân loại=xac_dinh_am_hoac_nua_am).
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Hessian bằng trị riêng: hàm=<lambda>, n=2, số điểm=1, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | H(x) nửa xác định dương (PSD) tại cả 1 điểm (<lambda>): lambda_min = 0 >= -1.0e-09.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Sylvester cho ma trận 2x2.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Kết quả Sylvester (2x2): phân loại=xac_dinh_duong, la_pd=True, la_psd=True, Delta=['2', '3']
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Sylvester cho ma trận 2x2.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Kết quả Sylvester (2x2): phân loại=nua_xac_dinh_duong, la_pd=False, la_psd=True, Delta=['1', '0']
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra Sylvester cho ma trận 2x2.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Kết quả Sylvester (2x2): phân loại=khong_psd, la_pd=False, la_psd=False, Delta=['0', '0']
+2026-11-23 13:17:53 | INFO    | optim.convexity | Phản ví dụ PSD: tập chỉ số I=[2] có det(H_I) = -1 < 0.
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=tich_hai_bien, n=2, miền=[-5, 5], so_mau=100, seed=7
+2026-11-23 13:17:53 | INFO    | optim.convexity | BÁC BỎ tính lồi (tich_hai_bien): 55/100 mẫu vi phạm. Phản ví dụ tại bước 33: độ lệch = 12.1537
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=tich_hai_bien, n=2, miền=[-5, 5], so_mau=100, seed=7
+2026-11-23 13:17:53 | INFO    | optim.convexity | BÁC BỎ tính lồi (tich_hai_bien): 55/100 mẫu vi phạm. Phản ví dụ tại bước 33: độ lệch = 12.1537
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=tich_hai_bien, n=2, miền=[-5, 5], so_mau=300, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | BÁC BỎ tính lồi (tich_hai_bien): 154/300 mẫu vi phạm. Phản ví dụ tại bước 44: độ lệch = 11.8345
+2026-11-23 13:17:53 | INFO    | optim.convexity | Bắt đầu kiểm tra theo định nghĩa Jensen: hàm=tong_binh_phuong, n=2, miền=[-5, 5], so_mau=300, seed=42
+2026-11-23 13:17:53 | INFO    | optim.convexity | Không phát hiện vi phạm (tong_binh_phuong) trên 300 mẫu (độ lệch lớn nhất = -0.0165338 <= 1.0e-09).
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | === BẮT ĐẦU GIẢI CẮT THANH (LP): Bài toán Cắt thanh mẫu (L=10, l=[4, 3, 2], d=[11, 13, 7]) | L=10, l=[4, 3, 2], d=[11, 13, 7] ===
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | Bước 1 - Liệt kê được 8 mẫu cắt (tối đại).
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | Bước 1 - Ma trận mẫu cắt A (3x8):
+  [2, 1, 1, 1, 0, 0, 0, 0]
+  [0, 2, 1, 0, 3, 2, 1, 0]
+  [1, 0, 1, 3, 0, 2, 3, 5]
+2026-11-23 13:17:53 | INFO    | optim.lp | Bắt đầu giải LP: n=8, m_ub=3, m_eq=0, solver=scipy
+2026-11-23 13:17:53 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=97/10, x=[9/4, 13/2, 0, 0, 0, 0, 0, 19/20], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | Bước 4 - Tổng thanh LP = 97/10, khả thi = True, nguyên = False, sản lượng = [11, 13, 7].
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | === BẮT ĐẦU GIẢI CẮT THANH (MILP): Bài toán Cắt thanh mẫu (L=10, l=[4, 3, 2], d=[11, 13, 7]) | P=8 mẫu ===
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | MILP xong: Tổng thanh = 10, khả thi = True, nguyên = True, sản lượng = [11, 14, 7].
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | So sánh LP vs MILP: Z_LP*=97/10 <= ceil(Z_LP*)=10 <= Z_MILP*=10 | Gap = 3.0928%
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | === BẮT ĐẦU GIẢI CẮT THANH (LP): Bài toán Cắt thanh (LP nới lỏng) | L=12, l=[5, 4], d=[10, 12] ===
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | Bước 1 - Liệt kê được 3 mẫu cắt (tối đại).
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | Bước 1 - Ma trận mẫu cắt A (2x3):
+  [2, 1, 0]
+  [0, 1, 3]
+2026-11-23 13:17:53 | INFO    | optim.lp | Bắt đầu giải LP: n=3, m_ub=2, m_eq=0, solver=scipy
+2026-11-23 13:17:53 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=9, x=[5, 0, 4], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | Bước 4 - Tổng thanh LP = 9, khả thi = True, nguyên = True, sản lượng = [10, 12].
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | === BẮT ĐẦU GIẢI CẮT THANH (LP): Bài toán Cắt thanh mẫu (L=10, l=[4, 3, 2], d=[11, 13, 7]) | L=10, l=[4, 3, 2], d=[11, 13, 7] ===
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | Bước 1 - Liệt kê được 8 mẫu cắt (tối đại).
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | Bước 1 - Ma trận mẫu cắt A (3x8):
+  [2, 1, 1, 1, 0, 0, 0, 0]
+  [0, 2, 1, 0, 3, 2, 1, 0]
+  [1, 0, 1, 3, 0, 2, 3, 5]
+2026-11-23 13:17:53 | INFO    | optim.lp | Bắt đầu giải LP: n=8, m_ub=3, m_eq=0, solver=scipy
+2026-11-23 13:17:53 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=97/10, x=[9/4, 13/2, 0, 0, 0, 0, 0, 19/20], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:53 | INFO    | optim.cat_thanh | Bước 4 - Tổng thanh LP = 97/10, khả thi = True, nguyên = False, sản lượng = [11, 13, 7].
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=<lambda>, x0=[1], tol=1.0e-06, max_iter=1000
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc gd_backtracking (<lambda>): converged=False, iters=0, f*=1, ||grad||=2.000e+00
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu newton_pure: hàm=f, x0=[2], tol=1.0e-06, max_iter=20
+2026-11-23 13:17:53 | WARNING | optim.descent | Phân kỳ số học (x tràn hoặc NaN/Inf) tại vòng 6.
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc newton_pure (f): converged=False, iters=5, f*=14134776518227074636666380005943348126619871175004951664972849610340958208, ||grad||=1.000e+00
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu newton_damped: hàm=f, x0=[2], tol=1.0e-06, max_iter=30
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc newton_damped (f): converged=True, iters=4, f*=1, ||grad||=7.451e-09
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu gd_fixed: hàm=tong_binh_phuong, x0=[3, -4], tol=1.0e-06, max_iter=1000
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc gd_fixed (tong_binh_phuong): converged=True, iters=73, f*=0, ||grad||=8.425e-07
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu gd_diminishing: hàm=tong_binh_phuong, x0=[3, -4], tol=1.0e-06, max_iter=2000
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc gd_diminishing (tong_binh_phuong): converged=True, iters=1, f*=0, ||grad||=0.000e+00
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=<lambda>, x0=[3, 2], tol=1.0e-06, max_iter=500
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc gd_backtracking (<lambda>): converged=True, iters=63, f*=0, ||grad||=9.453e-07
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu gd_fixed: hàm=tong_binh_phuong, x0=[0, 0], tol=1.0e-06, max_iter=1000
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc gd_fixed (tong_binh_phuong): converged=True, iters=0, f*=0, ||grad||=0.000e+00
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu gd_fixed: hàm=f, x0=[0, 0], tol=1.0e-06, max_iter=200
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc gd_fixed (f): converged=True, iters=23, f*=0, ||grad||=8.596e-07
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu gd_fixed: hàm=tong_binh_phuong, x0=[1, 1], tol=1.0e-06, max_iter=50
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc gd_fixed (tong_binh_phuong): converged=False, iters=50, f*=1030755041464022648389192537737236881704918974464, ||grad||=2.031e+24
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu gd_fixed: hàm=f, x0=[10, 2], tol=1.0e-06, max_iter=1000
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc gd_fixed (f): converged=True, iters=315, f*=0, ||grad||=9.615e-07
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu heavy_ball: hàm=f, x0=[10, 2], alpha=1/20, beta=7/10, tol=1.0e-06
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc heavy_ball (f): converged=True, iters=95, f*=0, ||grad||=7.127e-07
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu nesterov: hàm=f, x0=[10, 2], alpha=1/20, beta=7/10, tol=1.0e-06
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc nesterov (f): converged=True, iters=80, f*=0, ||grad||=8.397e-07
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu newton_damped: hàm=tong_binh_phuong, x0=[3, -4], tol=1.0e-06, max_iter=100
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc newton_damped (tong_binh_phuong): converged=True, iters=1, f*=0, ||grad||=0.000e+00
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu newton_damped: hàm=<lambda>, x0=[10, 2], tol=1.0e-06, max_iter=100
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc newton_damped (<lambda>): converged=True, iters=1, f*=0, ||grad||=0.000e+00
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu gd_fixed: hàm=tong_binh_phuong, x0=[3, -4], tol=1.0e-06, max_iter=2000
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc gd_fixed (tong_binh_phuong): converged=True, iters=73, f*=0, ||grad||=8.425e-07
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu gd_diminishing: hàm=tong_binh_phuong, x0=[3, -4], tol=1.0e-06, max_iter=2000
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc gd_diminishing (tong_binh_phuong): converged=True, iters=1, f*=0, ||grad||=0.000e+00
+2026-11-23 13:17:53 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=tong_binh_phuong, x0=[3, -4], tol=1.0e-06, max_iter=2000
+2026-11-23 13:17:53 | INFO    | optim.descent | Kết thúc gd_backtracking (tong_binh_phuong): converged=True, iters=1, f*=0, ||grad||=0.000e+00
+2026-11-23 13:17:53 | INFO    | optim.descent | So sánh 3 kiểu bước GD: [{'method': 'gd_fixed', 'iters': 73, 'converged': True, 'f_final': 1.7745086042373237e-13, 'gnorm_final': 8.42498333348458e-07, 'time_ms': 0.96}, {'method': 'gd_diminishing', 'iters': 1, 'converged': True, 'f_final': 0.0, 'gnorm_final': 0.0, 'time_ms': 0.097}, {'method': 'gd_backtracking', 'iters': 1, 'converged': True, 'f_final': 0.0, 'gnorm_final': 0.0, 'time_ms': 0.096}]
+2026-11-23 13:17:53 | INFO    | optim.gp | Bắt đầu giải GP (đổi biến log): n=2, m_ub=0, m_eq=1
+2026-11-23 13:17:53 | INFO    | optim.gp | Kết thúc GP: thanh_cong=True, f*=4, x*=[2, 2]
+2026-11-23 13:17:53 | INFO    | optim.gp | Bắt đầu giải GP (đổi biến log): n=3, m_ub=1, m_eq=0
+2026-11-23 13:17:53 | INFO    | optim.gp | Kết thúc GP: thanh_cong=True, f*=24, x*=[2, 2, 2]
+2026-11-23 13:17:53 | INFO    | optim.gp | Bắt đầu giải GP (đổi biến log): n=3, m_ub=1, m_eq=0
+2026-11-23 13:17:53 | INFO    | optim.gp | Kết thúc GP: thanh_cong=True, f*=27/2, x*=[3/2, 3/2, 3/2]
+2026-11-23 13:17:54 | INFO    | optim.lagrange | === BẮT ĐẦU GIẢI LAGRANGE GIẢI TÍCH (SYMPY) ===
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 1 - Hàm Lagrangian: L = lam*x + lam*y - lam + x**2 + y**2
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(x) = lam + 2*x = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(y) = lam + 2*y = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(lam) = x + y - 1 = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 3 - Nghiệm giải tích: x*={'x': '1/2', 'y': '1/2'}, lambda*={'lam': '-1'}, f*=1/2
+2026-11-23 13:17:54 | INFO    | optim.lagrange | === BẮT ĐẦU GIẢI LAGRANGE GIẢI TÍCH (SYMPY) ===
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 1 - Hàm Lagrangian: L = lam_1*x + lam_1*y + lam_1*z - 3*lam_1 + lam_2*x - lam_2*y + x**2 + y**2 + z**2
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(x) = lam_1 + lam_2 + 2*x = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(y) = lam_1 - lam_2 + 2*y = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(z) = lam_1 + 2*z = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(lam_1) = x + y + z - 3 = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(lam_2) = x - y = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 3 - Nghiệm giải tích: x*={'x': '1', 'y': '1', 'z': '1'}, lambda*={'lam_1': '-2', 'lam_2': '0'}, f*=3
+2026-11-23 13:17:54 | INFO    | optim.lagrange | === BẮT ĐẦU GIẢI LAGRANGE GIẢI TÍCH (SYMPY) ===
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 1 - Hàm Lagrangian: L = lam*x**2 + lam*y**2 - 2*lam + x + y
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(x) = 2*lam*x + 1 = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(y) = 2*lam*y + 1 = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(lam) = x**2 + y**2 - 2 = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 3 - Nghiệm giải tích: x*={'x': '1', 'y': '1'}, lambda*={'lam': '-1/2'}, f*=2
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bắt đầu Newton-KKT: n=2, m=1, x0=[-3/2, -1/2], lam0=[1], ||F0||=2.062e+00
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Kết thúc Newton-KKT: converged=True, iters=5, x=[-1, -1], lam=[1/2], ||F||=3.376e-13
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Đối chiếu Giải tích vs Số: ||dx||=2.696e-13, ||dlam||=6.428e-14, đạt < 1e-8: True
+2026-11-23 13:17:54 | INFO    | optim.lagrange | === BẮT ĐẦU GIẢI LAGRANGE GIẢI TÍCH (SYMPY) ===
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 1 - Hàm Lagrangian: L = lam*x + lam*y - lam + x**2 + y**2
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(x) = lam + 2*x = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(y) = lam + 2*y = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 2 - dL/d(lam) = x + y - 1 = 0
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bước 3 - Nghiệm giải tích: x*={'x': '1/2', 'y': '1/2'}, lambda*={'lam': '-1'}, f*=1/2
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Bắt đầu Newton-KKT: n=2, m=1, x0=[2, -1], lam0=[0], ||F0||=4.472e+00
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Kết thúc Newton-KKT: converged=True, iters=1, x=[1/2, 1/2], lam=[-1], ||F||=0.000e+00
+2026-11-23 13:17:54 | INFO    | optim.lagrange | Đối chiếu Giải tích vs Số: ||dx||=0.000e+00, ||dlam||=0.000e+00, đạt < 1e-8: True
+2026-11-23 13:17:54 | INFO    | optim.lp | Chuyển về dạng chuẩn Az=b, z>=0: 4 biến gốc -> 6 biến chuẩn (biến tự do tách=0, biến bù=2), 4 ràng buộc.
+2026-11-23 13:17:54 | INFO    | optim.lp | Ma trận dạng chuẩn A_std (4x6):
+  [1, 0, 1, 0, 0, 0]
+  [0, 1, 0, 1, 0, 0]
+  [1, 1, 0, 0, 1, 0]
+  [0, 0, 1, 1, 0, 1]
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=6, m_ub=0, m_eq=4, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=64000, x=[800, 0, 0, 600, 200, 200], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=2, m_ub=3, m_eq=0, solver=cvxopt
+2026-11-23 13:17:54 | WARNING | optim.lp | Môi trường chưa cài cvxopt, tự động chuyển sang scipy (HiGHS).
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy_du_phong): thanh_cong=True, f*=-36, x=[2, 6], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=2, m_ub=0, m_eq=1, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=2, x=[1, 0], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=2, m_ub=3, m_eq=0, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=-36, x=[2, 6], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.lp | Chuyển về dạng chuẩn Az=b, z>=0: 2 biến gốc -> 5 biến chuẩn (biến tự do tách=1, biến bù=2), 2 ràng buộc.
+2026-11-23 13:17:54 | INFO    | optim.lp | Ma trận dạng chuẩn A_std (2x5):
+  [ 1,  1, -1,  1,  0]
+  [ 0, -1,  1,  0,  1]
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=5, m_ub=0, m_eq=2, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=-4, x=[0, 0, 2, 6, 0], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | === BẮT ĐẦU GIẢI: Bài toán Nhà xuất bản (2x2, 4 biến) ===
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 1 - Hàm mục tiêu c = [50, 80, 100, 40]
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 2 - Ma trận A_eq (2x4):
+  [1, 0, 1, 0]
+  [0, 1, 0, 1]
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 2 - Vector b_eq = [800, 600]
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 2 - Ma trận A_ub (2x4):
+  [1, 1, 0, 0]
+  [0, 0, 1, 1]
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 2 - Vector b_ub = [1000, 800]
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=4, m_ub=2, m_eq=2, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=64000, x=[800, 0, 0, 600], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 4 & 5 - Nghiệm x* = [800, 0, 0, 600], chi phí = 64000 ngàn đồng, nguyên = True, khớp nghiệm tay = True
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | === BẮT ĐẦU GIẢI: Bài toán Nhà xuất bản (mở rộng) (2x3, 6 biến) ===
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 1 - Hàm mục tiêu c = [10, 30, 50, 40, 20, 10]
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 2 - Ma trận A_eq (3x6):
+  [1, 0, 0, 1, 0, 0]
+  [0, 1, 0, 0, 1, 0]
+  [0, 0, 1, 0, 0, 1]
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 2 - Vector b_eq = [300, 400, 200]
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 2 - Ma trận A_ub (2x6):
+  [1, 1, 1, 0, 0, 0]
+  [0, 0, 0, 1, 1, 1]
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 2 - Vector b_ub = [500, 600]
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=6, m_ub=2, m_eq=3, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=13000, x=[300, 0, 0, 0, 400, 200], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 4 & 5 - Nghiệm x* = [300, 0, 0, 0, 400, 200], chi phí = 13000 ngàn đồng, nguyên = True, khớp nghiệm tay = None
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | === BẮT ĐẦU GIẢI: Bài toán Nhà xuất bản (tuỳ chỉnh 2x2) (2x2, 4 biến) ===
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 1 - Hàm mục tiêu c = [10, 20, 30, 5]
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 2 - Ma trận A_eq (2x4):
+  [1, 0, 1, 0]
+  [0, 1, 0, 1]
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 2 - Vector b_eq = [100, 100]
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 2 - Ma trận A_ub (2x4):
+  [1, 1, 0, 0]
+  [0, 0, 1, 1]
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 2 - Vector b_ub = [150, 150]
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=4, m_ub=2, m_eq=2, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=1500, x=[100, 0, 0, 100], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.nha_xuat_ban | Bước 4 & 5 - Nghiệm x* = [100, 0, 0, 100], chi phí = 1500 ngàn đồng, nguyên = True, khớp nghiệm tay = None
+2026-11-23 13:17:54 | INFO    | optim.qp | Chuyển đa giác 4 đỉnh -> G (4x2), h (4).
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-3, x=[1, 1]
+2026-11-23 13:17:54 | INFO    | optim.qp | Chuyển đa giác 4 đỉnh -> G (4x2), h (4).
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-5/16, x=[1/4, 3/4]
+2026-11-23 13:17:54 | INFO    | optim.qp | Chuyển đa giác 3 đỉnh -> G (3x2), h (3).
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-3, x=[1, 1]
+2026-11-23 13:17:54 | INFO    | optim.qp | Chuyển đa giác 3 đỉnh -> G (3x2), h (3).
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-17/4, x=[3/2, 1/2]
+2026-11-23 13:17:54 | INFO    | optim.qp | Bắt đầu Frank–Wolfe: x0=[0, 0], buoc_nhay=line_search, tol=1.0e-06, max_iter=300
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=2, m_ub=3, m_eq=0, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=-6, x=[2, 0], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=2, m_ub=3, m_eq=0, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=-4, x=[0, 2], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=2, m_ub=3, m_eq=0, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=-3, x=[2, 0], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.qp | Kết thúc Frank–Wolfe: converged=True, iters=2, f*=-17/4, x*=[3/2, 1/2], FW_gap=0.000e+00
+2026-11-23 13:17:54 | INFO    | optim.qp | Chuyển đa giác 4 đỉnh -> G (4x2), h (4).
+2026-11-23 13:17:54 | INFO    | optim.qp | Chuyển đa giác 4 đỉnh -> G (4x2), h (4).
+2026-11-23 13:17:54 | INFO    | optim.qp | Chuyển đa giác 3 đỉnh -> G (3x2), h (3).
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-17/4, x=[3/2, 1/2]
+2026-11-23 13:17:54 | INFO    | optim.qp | Bắt đầu Projected GD: x0=[0, 0], alpha=1/2, tol=1.0e-06, max_iter=200
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-25/16, x=[5/4, 3/4]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-169/64, x=[11/8, 5/8]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-689/256, x=[23/16, 9/16]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2785/1024, x=[47/32, 17/32]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-11201/4096, x=[95/64, 33/64]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.74225, x=[191/128, 65/128]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.74611, x=[383/256, 129/256]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.74805, x=[767/512, 257/512]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.74902, x=[1535/1024, 513/1024]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.74951, x=[3071/2048, 1025/2048]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.74976, x=[6143/4096, 2049/4096]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.74988, x=[12287/8192, 4097/8192]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.74994, x=[1.49994, 0.500061]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.74997, x=[1.49997, 0.500031]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.74998, x=[1.49998, 0.500015]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.74999, x=[1.49999, 0.500008]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.75, x=[1.5, 0.500004]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.75, x=[1.5, 0.500002]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.75, x=[1.5, 0.500001]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.75, x=[1.5, 0.5]
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy): thanh_cong=True, f*=-2.75, x=[1.5, 0.5]
+2026-11-23 13:17:54 | INFO    | optim.qp | Kết thúc Projected GD: converged=True, iters=21, f*=-17/4, x*=[1.5, 0.5], trong_C=True
+2026-11-23 13:17:54 | WARNING | optim.qp | Môi trường chưa cài cvxopt, tự chuyển sang scipy (SLSQP).
+2026-11-23 13:17:54 | INFO    | optim.qp | Giải QP (scipy_du_phong): thanh_cong=True, f*=-3, x=[1, 1]
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | === BẮT ĐẦU GIẢI VẬN TẢI: Bài toán Vận tải mở (dư cung 1800 > 1400) | loại=mo_du_cung | cung=1800, cầu=1400 ===
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 1 - Thêm diem_thu_gia với lượng = 400 và đơn giá = 0.
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 2 - Ma trận A_eq (5x6):
+  [1, 1, 1, 0, 0, 0]
+  [0, 0, 0, 1, 1, 1]
+  [1, 0, 0, 1, 0, 0]
+  [0, 1, 0, 0, 1, 0]
+  [0, 0, 1, 0, 0, 1]
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 2 - Vector b_eq = [1000, 800, 800, 600, 400]
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=6, m_ub=0, m_eq=5, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=64000, x=[800, 0, 200, 0, 600, 200], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 4 - Chi phí tối ưu = 64000, khả thi = True, nguyên = True.
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | === BẮT ĐẦU GIẢI VẬN TẢI: Bài toán Vận tải cân bằng (tổng cung = tổng cầu = 1800) | loại=can_bang | cung=1800, cầu=1800 ===
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 2 - Ma trận A_eq (5x6):
+  [1, 1, 1, 0, 0, 0]
+  [0, 0, 0, 1, 1, 1]
+  [1, 0, 0, 1, 0, 0]
+  [0, 1, 0, 0, 1, 0]
+  [0, 0, 1, 0, 0, 1]
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 2 - Vector b_eq = [1000, 800, 800, 600, 400]
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=6, m_ub=0, m_eq=5, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=64000, x=[800, 0, 200, 0, 600, 200], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 4 - Chi phí tối ưu = 64000, khả thi = True, nguyên = True.
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | === BẮT ĐẦU GIẢI VẬN TẢI: Bài toán Vận tải | loại=mo_thieu_cung | cung=500, cầu=650 ===
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 1 - Thêm kho_phat_gia với lượng = 150 và đơn giá = 0.
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 2 - Ma trận A_eq (6x9):
+  [1, 1, 1, 0, 0, 0, 0, 0, 0]
+  [0, 0, 0, 1, 1, 1, 0, 0, 0]
+  [0, 0, 0, 0, 0, 0, 1, 1, 1]
+  [1, 0, 0, 1, 0, 0, 1, 0, 0]
+  [0, 1, 0, 0, 1, 0, 0, 1, 0]
+  [0, 0, 1, 0, 0, 1, 0, 0, 1]
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 2 - Vector b_eq = [300, 200, 150, 250, 250, 150]
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=9, m_ub=0, m_eq=6, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=5500, x=[250, 50, 0, 0, 200, 0, 0, 0, 150], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 4 - Chi phí tối ưu = 5500, khả thi = True, nguyên = True.
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | === BẮT ĐẦU GIẢI VẬN TẢI: Bài toán Vận tải | loại=can_bang | cung=650, cầu=650 ===
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 2 - Ma trận A_eq (6x9):
+  [1, 1, 1, 0, 0, 0, 0, 0, 0]
+  [0, 0, 0, 1, 1, 1, 0, 0, 0]
+  [0, 0, 0, 0, 0, 0, 1, 1, 1]
+  [1, 0, 0, 1, 0, 0, 1, 0, 0]
+  [0, 1, 0, 0, 1, 0, 0, 1, 0]
+  [0, 0, 1, 0, 0, 1, 0, 0, 1]
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 2 - Vector b_eq = [300, 200, 150, 250, 250, 150]
+2026-11-23 13:17:54 | INFO    | optim.lp | Bắt đầu giải LP: n=9, m_ub=0, m_eq=6, solver=scipy
+2026-11-23 13:17:54 | INFO    | optim.lp | Giải LP xong (scipy): thanh_cong=True, f*=5500, x=[250, 50, 0, 0, 200, 0, 0, 0, 150], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-23 13:17:54 | INFO    | optim.vantai1 | Bước 4 - Chi phí tối ưu = 5500, khả thi = True, nguyên = True.
+PASS test_boat_island::test_thuyen_dao_dang_gh_truc_tiep
+PASS test_boat_island::test_thuyen_dao_hai_mien_loi
+PASS test_boat_island::test_thuyen_dao_mac_dinh
+PASS test_convexity::test_bang_so_sanh_hai_phuong_phap_khop_ly_thuyet
+PASS test_convexity::test_ham_callable_tuy_chinh
+PASS test_convexity::test_ham_mu_exp_khong_bi_bac_bo
+PASS test_convexity::test_hessian_chi_tiet_tung_ham
+PASS test_convexity::test_hessian_khop_dinh_nghia_tren_ba_ham
+PASS test_convexity::test_hessian_psd_co_tri_rieng_bang_khong
+PASS test_convexity::test_sylvester_pd_va_psd
+PASS test_convexity::test_sylvester_phan_vi_du_bat_buoc
+PASS test_convexity::test_tai_lap_va_tuan_tu_hoa_json
+PASS test_convexity::test_tich_hai_bien_bi_bac_bo
+PASS test_convexity::test_tong_binh_phuong_khong_bi_bac_bo
+PASS test_cutting_stock::test_cat_thanh_milp_va_so_sanh_lp
+PASS test_cutting_stock::test_cat_thanh_tuy_chinh
+PASS test_cutting_stock::test_giai_cat_thanh_lp_thoa_rang_buoc
+PASS test_cutting_stock::test_liet_ke_mau_cat_toi_dai
+PASS test_descent::test_backtracking_exhaustion_does_not_accept_an_unchecked_step
+PASS test_descent::test_backtracking_rejects_invalid_budget
+PASS test_descent::test_damped_newton_hoi_tu_khi_newton_thuan_phan_ky
+PASS test_descent::test_gd_buoc_co_dinh_hoi_tu_ham_toan_phuong
+PASS test_descent::test_gd_buoc_giam_dan_va_backtracking
+PASS test_descent::test_gd_dung_ngay_tai_diem_dung
+PASS test_descent::test_gd_ham_callable_tuy_chinh
+PASS test_descent::test_gd_phan_ky_khi_buoc_qua_lon
+PASS test_descent::test_momentum_it_vong_lap_hon_gd_tren_ham_xau_dieu_kien
+PASS test_descent::test_newton_mot_buoc_tren_ham_toan_phuong
+PASS test_descent::test_so_sanh_ba_kieu_buoc_gd
+PASS test_gp::test_gp_co_rang_buoc_dang_thuc_monomial
+PASS test_gp::test_gp_hinh_hop_the_tich_8
+PASS test_gp::test_gp_hinh_hop_the_tich_phan_so
+PASS test_lagrange::test_lagrange_giai_tich_bai_mau
+PASS test_lagrange::test_lagrange_giai_tich_nhieu_rang_buoc
+PASS test_lagrange::test_lagrange_so_phi_tuyen
+PASS test_lagrange::test_lagrange_so_va_doi_chieu_bai_mau
+PASS test_lp::test_check_feasible_bat_duoc_nghiem_vi_pham
+PASS test_lp::test_drop_redundant_rows
+PASS test_lp::test_giai_lai_nha_xuat_ban_o_dang_chuan
+PASS test_lp::test_nhanh_cvxopt_du_phong_scipy
+PASS test_lp::test_solve_lp_co_rang_buoc_dang_thuc
+PASS test_lp::test_solve_lp_nho_va_kha_thi
+PASS test_lp::test_to_standard_form_bien_bu_va_bien_tu_do
+PASS test_publisher::test_nha_xuat_ban_khop_nghiem_tay
+PASS test_publisher::test_nha_xuat_ban_mo_rong_2x3
+PASS test_publisher::test_nha_xuat_ban_tham_so_tuy_chinh
+PASS test_qp::test_chieu_diem_khop_vi_du_tay
+PASS test_qp::test_frank_wolfe_tien_ve_nghiem_qp
+PASS test_qp::test_polygon_to_halfspaces_va_in_polytope
+PASS test_qp::test_projected_gradient_descent_khop_qp
+PASS test_qp::test_solve_qp_nhanh_cvxopt_du_phong_scipy
+PASS test_test_functions::test_bon_ham_moi_tai_diem
+PASS test_test_functions::test_dinh_dang_phan_so_khi_xuat
+PASS test_test_functions::test_doi_chieu_sai_phan_huu_han
+PASS test_test_functions::test_ham_mu_exp_tai_mot_diem
+PASS test_test_functions::test_loi_sai_so_chieu_va_ten
+PASS test_test_functions::test_phan_tich_chuoi_nhap_terminal
+PASS test_test_functions::test_tich_hai_bien_tai_mot_diem
+PASS test_test_functions::test_tong_binh_phuong_tai_mot_diem
+PASS test_transport::test_van_tai_mo_du_cung_bang_can_bang
+PASS test_transport::test_van_tai_mo_thieu_cung_them_kho_phat_gia
+
+61 passed, 0 failed

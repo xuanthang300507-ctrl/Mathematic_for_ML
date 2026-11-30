@@ -1,6 +1,8 @@
 # Phân tích toán học và phản tư — Chương 6
 
-## Công thức và cách mã hóa
+## Bản phân tích ban đầu — 2026-11-19
+
+### Công thức và cách mã hóa
 
 Với mẫu iid kích thước n, trung bình là tổng/n. Tính tổng bình phương độ lệch
 quanh trung bình thay vì E[X²]−E[X]² giảm triệt tiêu khi dữ liệu có offset lớn.
@@ -41,7 +43,7 @@ likelihood theo điều kiện Armijo. Thí nghiệm hội tụ sau 27 bước, 
 so công thức đóng khoảng 1.08e−7. Tỷ lệ RMSE mean theo 1/sqrt(n) được kiểm
 tra qua 10.000 mẫu mỗi cỡ, không khẳng định từng mẫu riêng lẻ luôn tốt lên.
 
-## MAP, tiên nghiệm liên hợp và bài ML
+### MAP, tiên nghiệm liên hợp và bài ML
 
 Posterior tỉ lệ likelihood×prior. Prior Beta(alpha,beta) và likelihood
 Bernoulli theta^m(1−theta)^(n−m) tạo posterior Beta(alpha+m,beta+n−m).
@@ -58,6 +60,58 @@ fit chỉ trên train; test không tham gia chọn prior. OLS=[1.06,1.98],
 MAP≈[.96364,1.88571]; MSE test MAP lớn hơn OLS trên ví dụ này. Prior tạo
 shrinkage, không tự động làm mọi tập test tốt hơn.
 
+## Bổ sung 2026-11-23 — Tái sử dụng GD Chương 5
+
+`gradient_ascent` nay chỉ là adapter: đưa f=-ell và grad(f)=-score vào
+`gradient_descent_backtracking` của Chương5. Công thức cập nhật trở thành
+theta_new=theta+alpha*score, đúng gradient ascent nhưng dùng chung vòng lặp
+và Armijo của project. Lịch sử likelihood=-fs; giữ OptResult để truy vết
+xs, gnorms, số vòng lặp, lý do dừng. Chuẩn dừng thống nhất là L2, thay cho
+L-infinity của bản ban đầu. Không còn vòng lặp tối ưu riêng ở Chương6.
+
+Bài ML bổ sung `regression_gradient_descent`: f=[SSE/sigma²+||w||²/tau²]/(2n).
+Chia cả likelihood và prior cho n giữ nguyên nghiệm MAP; gradient là
+Xᵀ(Xw-y)/(n*sigma²)+w/(n*tau²). Bỏ prior cho OLS/MLE. Không khởi tạo bằng
+nghiệm đóng. Với x0=0: MLE hội tụ2 bước, sai số tham số2.22e−16; MAP hội tụ
+13 bước, sai số3.60e−9. Đây là số đo thật của E2, không bảo đảm tốc độ cho
+mọi dữ liệu. Nghiệm MLE chuẩn hội tụ27 bước, sai số1.08e−7.
+
+Review tìm thấy import tuyệt đối `optim.*` không dùng được từ package gốc;
+đã sửa import tương đối, giữ chế độ chạy script trực tiếp. Backtracking cũ
+trả một alpha chưa được kiểm chứng khi hết max_bt; nay dừng không hội tụ,
+không cập nhật điểm. Test có spy xác nhận gọi backend thật, kiểm tra từng
+bước Armijo, gradient sai phân, quỹ đạo, iteration limit, overflow ở bước thử
+và không sửa input. MLE normal/multivariate/categorical/Poisson/binomial/mũ
+đều có đối chiếu số bằng backend dùng chung (multivariate score sai phân trong
+test oracle).
+
+## Bổ sung 2026-11-26 — Nghịch đảo dùng chung chương 1
+
+`inverse_gj` chỉ kiểm tra dữ liệu bằng `_array(matrix, 2)` rồi gọi
+`matrix_inverse_gauss_jordan` của chương 1. Vì vậy `ols_normal` vẫn tính
+`(X.T @ X)^-1 @ X.T @ y`, còn `regression_map` nghịch đảo
+`X.T @ X + sigma2/tau2 * I` bằng cùng backend. Không còn vòng khử riêng
+ở chương 6. Giữ API ArrayLike số thực và lỗi ValueError; chương 1 có thể
+hỗ trợ phức nhưng adapter chương 6 vẫn tuân thủ miền dữ liệu thực.
+Pivot từng phần và ngưỡng `eps*n*max(abs(A))` được thực hiện tại chương 1.
+Phương trình chuẩn vẫn bình phương số điều kiện, nên dùng thiết kế có điều
+kiện tốt.
+
+## Bổ sung 2026-11-26 — Gradient dùng chung chương 3
+
+Chương 3 định nghĩa `linear_regression_gradient` cho SSE=||Xw-y||², trả
+2Xᵀ(Xw-y). Adapter `ols_gradient` kiểm tra dữ liệu rồi chia kết quả đó
+cho n, trả đúng gradient MSE. Không còn công thức gradient OLS riêng ở
+chương 6. Việc nhân bản toàn bộ mẫu không đổi gradient MSE; đây là một
+kiểm tra giúp phát hiện thiếu hoặc thừa hệ số n.
+
+`regression_gradient_descent` giữ mục tiêu
+f=[SSE/sigma²+||w||²/tau²]/(2n), do đó dùng
+`ols_gradient/(2*sigma2) + w/(n*tau2)`. Cả likelihood và prior cùng chia
+cho n nên nghiệm MAP vẫn là (XᵀX+sigma²/tau² I)^−1 Xᵀy. Sai phân trung tâm
+kiểm tra gradient tại điểm chưa tối ưu để phát hiện sai hệ số, vì chỉ kiểm
+tra nghiệm cuối không phân biệt được việc nhân toàn bộ mục tiêu với hằng số.
+
 ## Phản tư và phần sinh viên cần tự trình bày
 
 Hai lỗi thật đã được giữ bằng chứng: đáp án test tính nhầm Σxy và nhánh MAP
@@ -66,10 +120,18 @@ phép tính độc lập giúp phân biệt. Lỗi thứ hai cho thấy chỉ te
 <1 hoặc >1 chưa đủ: cần trường hợp đúng bằng 1. Không bịa prompt sửa lỗi
 hay coi các bước tự rà soát của trợ lý là prompt người dùng đã gửi.
 
-Các hàm chương 1/3/5 chưa tồn tại nên dùng helper cục bộ; cần tích hợp lại khi
-API các chương đó sẵn sàng. Sinh viên tự giải thích: vì sao mất một bậc tự do;
-vì sao đổi thứ tự phân vị trong CI phương sai; vì sao gradient theo log-variance
-có hạng −1/2; vì sao prior uniform trùng MLE nhưng posterior mean có thể khác;
-vì sao normal equations nhạy với điều kiện. Phần hiểu mã cá nhân chưa được
-trợ lý xác nhận thay sinh viên. Công cụ hỗ trợ: Codex (GPT-6); kiểm chứng thực
-tế bằng Python/NumPy/SciPy/pytest, phiên bản nằm trong environment.json.
+Phiên bản ban đầu dùng các hàm phụ cục bộ. Chương 6 lần lượt tích hợp
+gradient descent với tìm bước Armijo của chương 5 cho hồi quy Gaussian và
+ước lượng số bằng gradient ascent, nghịch đảo Gauss–Jordan của chương 1
+qua `inverse_gj`, rồi gradient SSE của chương 3. Hàm `ols_gradient` chia
+gradient SSE cho số mẫu `n` để thu được gradient MSE. Kết quả kiểm thử
+tích hợp được ghi trong [báo cáo kiểm chứng](test_report.md).
+
+Sinh viên tự giải thích vì sao mất một bậc tự do khi ước lượng phương sai,
+vì sao đổi thứ tự phân vị trong CI phương sai, vì sao gradient theo
+log-variance có hạng −1/2, vì sao với prior đều thì MAP trùng MLE trong
+ví dụ Beta–Bernoulli nhưng trung bình hậu nghiệm có thể khác, và vì sao
+phương trình chuẩn nhạy với số điều kiện của ma trận thiết kế. Việc xác nhận
+mức độ hiểu mã thuộc về sinh viên. Codex (GPT-6) hỗ trợ thực hiện. Phiên bản
+Python, NumPy, SciPy và pytest dùng cho lần kiểm chứng ban đầu được ghi trong
+[environment.json](evidence/environment.json).

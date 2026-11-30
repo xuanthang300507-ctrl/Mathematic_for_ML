@@ -16,6 +16,27 @@ from optim.result import OptResult
 from optim.test_functions import HAM_TONG_BINH_PHUONG
 
 
+def test_backtracking_exhaustion_does_not_accept_an_unchecked_step():
+    """Nếu hết ngân sách Armijo, giữ điểm cũ và báo không hội tụ."""
+    result = gradient_descent_backtracking(
+        lambda x: float(x[0]**2), [1.],
+        grad=lambda x: 2*x, alpha0=10., max_bt=1,
+    )
+    assert not result.converged
+    assert result.iters == 0
+    np.testing.assert_array_equal(result.x, [1.])
+    np.testing.assert_array_equal(result.fs, [1.])
+    assert "Armijo" in result.message
+
+
+def test_backtracking_rejects_invalid_budget():
+    # Giữ tương thích với scripts/run_tests.py (gọi các test không tham số).
+    for max_bt in (0, -1, 1.5):
+        with np.testing.assert_raises(ValueError):
+            gradient_descent_backtracking(lambda x: float(x[0]**2), [1.],
+                                          grad=lambda x: 2*x, max_bt=max_bt)
+
+
 def test_gd_buoc_co_dinh_hoi_tu_ham_toan_phuong():
     """GD bước cố định hội tụ về (0, 0) trên hàm x1^2 + x2^2."""
     kq = gradient_descent_fixed(
