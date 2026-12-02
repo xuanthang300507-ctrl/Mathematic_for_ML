@@ -14,10 +14,12 @@ from fractions import Fraction
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
+FORMULA_ASSETS = {"math-view.js", "lesson-formulas.js", "lesson-formulas.css"}
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -61,7 +63,8 @@ def _parse_num(val: Any) -> float:
     return float(Fraction(str(val).strip()))
 
 
-def _handle_api(path: str, data: dict[str, Any]) -> dict[str, Any]:
+def handle_calculation(path: str, data: dict[str, Any]) -> dict[str, Any]:
+    """Run the calculation used by both Chapter 5 web entry points."""
     if path == "/api/convexity/compare":
         seed = int(data.get("seed", 42))
         return so_sanh_hai_phuong_phap(so_mau_dinh_nghia=200, so_mau_hessian=100, seed=seed)
@@ -157,10 +160,24 @@ def _handle_api(path: str, data: dict[str, Any]) -> dict[str, Any]:
             a = [_parse_num(v) for v in data["vi_tri_thuyen"]]
             dinh = [[_parse_num(v) for v in row] for row in data["dinh_dao"]]
 
-        kq_td = _MOD_TD.giai_thuyen_den_dao_tu_dinh(a, dinh)
+        a_vec = np.asarray(a, dtype=float)
+        vertices = np.asarray(dinh, dtype=float)
+        if a_vec.shape != (2,) or not np.all(np.isfinite(a_vec)):
+            raise ValueError("Vị trí thuyền cần đúng hai tọa độ hữu hạn.")
+        if not np.all(np.isfinite(vertices)):
+            raise ValueError("Mỗi tọa độ của đa giác cần là số hữu hạn.")
+
         hs = polygon_to_halfspaces(dinh)
         g_mat, h_vec = np.array(hs["G"]), np.array(hs["h"])
-        a_vec = np.array(a, dtype=float)
+        if len(np.unique(vertices, axis=0)) != len(vertices) or np.any(
+            g_mat @ vertices.T > h_vec[:, None] + 1e-8
+        ):
+            raise ValueError("Nhập các đỉnh phân biệt của một đa giác lồi theo thứ tự dọc đường biên.")
+        kq_td = _MOD_TD.giai_thuyen_den_dao_tu_gh(
+            a_vec, g_mat, h_vec, dinh_dao=hs["dinh_ccw"], solver="cvxopt",
+        )
+        if not kq_td["thanh_cong"]:
+            raise ValueError("Bộ giải chưa tìm được một điểm khả thi trên miền đảo.")
         x_tam = np.mean(np.array(hs["dinh_ccw"]), axis=0)
 
         kq_pgd = projected_gradient_descent(
@@ -187,13 +204,18 @@ def _handle_api(path: str, data: dict[str, Any]) -> dict[str, Any]:
         kq_td["pgd_iters"] = kq_pgd.iters
         kq_td["fw_xs"] = kq_fw.xs.tolist()
         kq_td["fw_iters"] = kq_fw.iters
+        kq_td["doi_chieu_loi"] = {
+            "hessian": [[1, 0], [0, 1]],
+            "so_dinh": hs["so_dinh"],
+            "da_dao_chieu": hs["da_dao_chieu"],
+        }
         return kq_td
 
     if path == "/api/gp":
         v_val = _parse_num(data.get("V", 8))
         return giai_bai_toan_hinh_hop(v_val)
 
-    raise KeyError(f"API không tồn tại: {path}")
+    raise NotImplementedError(f"API không tồn tại: {path}")
 
 
 class OptimHandler(SimpleHTTPRequestHandler):
@@ -205,12 +227,19 @@ class OptimHandler(SimpleHTTPRequestHandler):
             self.path = "/main.html"
         return super().do_GET()
 
+    def translate_path(self, path: str) -> str:
+        """Serve the shared formula assets from the standalone chapter server."""
+        relative = urlsplit(path).path.removeprefix("/assets/")
+        if path.startswith("/assets/") and relative in FORMULA_ASSETS:
+            return str(ROOT.parents[1] / "assets" / relative)
+        return super().translate_path(path)
+
     def do_POST(self):
         length = int(self.headers.get("Content-Length", "0"))
         raw = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
         try:
             payload = json.loads(raw) if raw.strip() else {}
-            result = _handle_api(self.path, payload)
+            result = handle_calculation(self.path, payload)
             body = json.dumps(result, ensure_ascii=False).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")

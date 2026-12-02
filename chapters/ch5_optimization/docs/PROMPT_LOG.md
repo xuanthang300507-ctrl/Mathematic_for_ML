@@ -388,3 +388,63 @@ Quy tắc: mỗi mục = đúng prompt thật + đúng kết quả của bước
 - **File thay đổi:** README.md, docs/CHANGELOG.md
 - **Cách kiểm chứng:** Kiểm tra trực tiếp nội dung README.md
 - **Vấn đề / chỉnh sửa tay:** không
+
+### P-036 | 2026-11-30 | Codex | OK
+
+- **Mục tiêu:** Bổ sung minh chứng hai mô hình LP ở dạng chuẩn và chạy QP trực tiếp bằng CVXOPT.
+- **Prompt:**
+  ```text
+  sửa lỗi Chương 2 và bổ sung kiểm chứng Chương 3, 5
+  ```
+- **Kết quả:** Giải lại Nhà xuất bản và Cắt thanh ở dạng chuẩn với mục tiêu 64.000 và 97/10. Nghiệm khôi phục khả thi. CVXOPT 1.3.3 cho điểm cập bờ khớp $(4,3)$ trong dung sai `1e-6`. Báo cáo xuất cả hình đường đồng mức và quỹ đạo.
+- **File thay đổi:** `scripts/run_all.py`, `Áp dụng thực tế/thuyendao.py`, `tests/test_cutting_stock.py`, `tests/test_qp.py`, `report/`, `README.md`, `docs/CHANGELOG.md`.
+- **Cách kiểm chứng:** `python scripts/run_tests.py` đạt 62 test. `python -m pytest -q` từ gốc kho đạt 2.379 test. `python scripts/run_all.py` tái tạo báo cáo và hình. Nhánh dự phòng SciPy cũng qua ca kiểm thử QP khi mô phỏng thiếu CVXOPT.
+- **Vấn đề / chỉnh sửa tay:** Khi chạy bằng CVXOPT 1.3.3, test QP cũ thất bại tại biến thứ hai dù nghiệm khả thi và sai số mục tiêu nhỏ hơn `1e-6`. Tại nghiệm tay, đạo hàm theo biến này bằng 0 nên sai số mục tiêu phụ thuộc bình phương sai số tọa độ. Kiểm tra theo sai số mục tiêu tuyệt đối và tính khả thi, đồng thời xác nhận tên bộ giải thực tế.
+
+### P-037 | 2026-12-02 | Codex | OK
+
+- **Mục tiêu:** Dùng câu hỏi về tính lồi của bài Con thuyền – Đảo làm mẫu cho cách giải thích điều kiện trong giao diện chung.
+- **Trích prompt:**
+  ```text
+  ở chương 5 : có câu hỏi đâu có phải hàm lồi không của bài toán con thuyền và hòn đâor
+
+  hãy dựa vào để thiết kế lại phần nội dung view lên với những câu hỏi điều kiện của phép toán giúp người dung dễ hiểu hơn
+  ```
+- **Kết quả:** Bài thực hành nêu điều kiện của hàm mục tiêu và miền khả thi, kiểm tra các đỉnh đã nhập rồi hiển thị kết quả QP và tên bộ giải.
+- **File thay đổi:** `main.html`, `scripts/web_server.py`, `README.md`, `docs/CHANGELOG.md`. Máy chủ chung và test tích hợp nằm ở gốc kho.
+- **Cách kiểm chứng:** Dữ liệu mẫu cho điểm $(4,3)$. Đa giác lõm trả HTTP 400 kèm hướng dẫn sửa. Toàn kho đạt 2.388 test.
+- **Vấn đề / chỉnh sửa tay:** Công cụ trình duyệt bị lỗi kết nối trong lúc kiểm tra trực quan.
+
+### P-038 | 2026-12-02 | Codex | OK
+
+- **Mục tiêu:** Hiển thị lỗi ngay dưới ô nhập trong bài Con thuyền – Đảo.
+- **Prompt:**
+
+  ```text
+  ở bài toán
+  tôi tháy tôi nhập số liệu vào đôi khi không đúng thì tôi cần làm như sau
+  lúc nhập số liệu nếu không đúng định dạng báo lỗi ngay chỗ đó
+  còn phần phân số ở chương 3 kết quả tích ma trận hình như ra 2/3 điều này không đúng định dạng toán học
+  ```
+
+- **Kết quả:** Kiểm tra số tọa độ, giá trị hữu hạn, mẫu số, đỉnh trùng, đa giác suy biến và thứ tự các đỉnh ngay khi nhập. Các lỗi ở danh sách đỉnh kèm dòng liên quan. Phần hiển thị phân số được sửa trong giao diện Chương 1, 2 và 3.
+- **File thay đổi:** `main.html`, `README.md`, `docs/CHANGELOG.md`.
+- **Cách kiểm chứng:** Mô phỏng sự kiện nhập và gửi trong JavaScript. Thử bộ đỉnh trong ảnh, dòng sai kiểu, phân số mẫu bằng 0, đỉnh trùng, thứ tự ngược của đa giác lồi và nút nạp mẫu. Toàn kho đạt 2.388 test.
+- **Vấn đề / chỉnh sửa tay:** Kiểm tra tương tác bằng JavaScript với DOM mô phỏng.
+
+### P-039 | 2026-12-02 | Codex | OK
+
+- **Mục tiêu:** Chuẩn hóa cách hiển thị số mũ và thêm công thức có chú giải cho từng bài thực hành.
+- **Trích prompt:**
+
+  ```text
+  điều chỉnh khi suất số mũ
+  yêu cầu bắt buộc đúng định dạng toán học
+  ở từng phân của chương tôi cảm thấy vẫn còn khá trống hãy bổ sung thêm công thức toán học và cho từng phần các chương
+  và chú thích công thức nhỏ gọn dễ hiểu
+  ```
+
+- **Kết quả:** Chương 5 hiển thị công thức theo từng bài. MathML trình bày số mũ, số dạng khoa học và phân số. Cả máy chủ riêng và giao diện chung phục vụ cùng bộ công thức.
+- **File thay đổi:** `main.html`, `scripts/web_server.py`, `README.md`, `docs/CHANGELOG.md` và tài nguyên chung trong `assets/`.
+- **Cách kiểm chứng:** Toàn kho đạt 2.388 test. Kiểm tra tài nguyên công thức trả HTTP 200 ở máy chủ chung và máy chủ riêng. Kiểm tra cấu trúc số mũ và 43 thẻ công thức bằng JavaScript.
+- **Vấn đề / chỉnh sửa tay:** Kiểm tra hiển thị dựa trên cấu trúc MathML và DOM mô phỏng.

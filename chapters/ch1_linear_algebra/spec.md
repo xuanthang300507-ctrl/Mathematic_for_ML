@@ -305,6 +305,10 @@ dữ liệu máy được nâng kiểu, cả hai dư `AB-I` và `BA-I`, số ph�
 cho các ma trận kiểm thử có điều kiện tốt. Chương 6 đã dùng API này qua
 adapter `inverse_gj`; xem `chapters/ch6_estimation/tests/test_ch1_integration.py`.
 
+Hàm F15 [inverse_gauss_jordan](src/inverse_gauss_jordan.py) là API riêng. Hàm
+này dùng số hữu tỉ chính xác cho đầu vào nguyên và báo lỗi suy biến bằng
+`numpy.linalg.LinAlgError`. Chương 6 tiếp tục dùng API mô tả ở trên.
+
 - **Mục tiêu.** Khảo sát khả nghịch bằng biến đổi hàng trên $(A\mid I_n)$ và lấy nghịch đảo từ khối phải nếu quá trình thành công.
 - **Cơ sở và công thức.** Một dãy phép biến đổi hàng tương ứng với nhân trái cả hai khối bởi cùng một ma trận khả nghịch $P$. Vì vậy $(A\mid I_n)$ trở thành $(PA\mid P)$. Khi $PA=I_n$, ta có $P=A^{-1}$.
 - **Đầu vào và đầu ra.** $A$ cấp $n\times n$. Kết quả là ma trận $n\times n$ hoặc trạng thái không khả nghịch. Ma trận ghép làm việc có kích thước $n\times 2n$.
@@ -372,6 +376,38 @@ adapter `inverse_gj`; xem `chapters/ch6_estimation/tests/test_ch1_integration.py
 **Quyết định miền số đã chốt**
 
 Nhóm hỗ trợ cả ma trận thực và ma trận phức, với $\mathbb F\in\{\mathbb R,\mathbb C\}$, cho cả năm nhóm chức năng trong miền toán học phù hợp của từng phép. $A^T$ chỉ đổi hàng và cột, còn $A^H$ đồng thời liên hợp từng phần tử. Đối xứng dùng điều kiện $A^T=A$, Hermitian dùng $A^H=A$. Phép nhân trên số phức dùng tổng tích thông thường. Định thức và nghịch đảo tính trên trường số đang xét, hạng luôn là số nguyên. Kiểu dữ liệu, quy tắc nâng kiểu và các quyết định kỹ thuật khác tiếp tục theo các mục còn mở trong bảng trên.
+
+#### 8.1. Hợp đồng riêng CH1-F02 — CONFIRMED ngày 24/11/2026
+
+**Nguồn phê duyệt:** người dùng xác nhận “CONFIRMED — APPROVED GÓI A
+RIÊNG CHO CH1-F02” trong cuộc trò chuyện triển khai. Quyết định này chỉ áp
+dụng cho `matrix_conjugate_transpose(A)`, độc lập với nghiệm thu F01. Các
+quyết định còn mở ở bảng §8 tiếp tục áp dụng cho các hàm chưa được duyệt.
+
+- Nhận NumPy ndarray hai chiều với số hàng và số cột dương; dtype signed
+  integer, unsigned integer, floating-point hoặc complex (`i/u/f/c`).
+  Không chuyển đổi ngầm list, tuple, mảng một chiều hoặc dtype khác.
+- Trả ndarray mới có shape đảo chiều, giữ dtype và không chia sẻ bộ nhớ
+  với đầu vào. Bảo toàn đầu vào theo §6.
+- Chấp nhận NaN/Infinity. Chuyển vị và liên hợp từng phần tử: giữ phần
+  thực, đổi dấu phần ảo; không dùng phép toán toàn ma trận thay thuật toán.
+  Đây là quy tắc giao diện cho giá trị máy, không coi NaN/Infinity là phần
+  tử của trường số trong định nghĩa toán học.
+- `TypeError` cho loại đối tượng hoặc dtype không hỗ trợ; `ValueError`
+  cho sai số chiều hoặc chiều bằng 0. Không cố định thông báo lỗi hoặc
+  thứ tự kiểm tra khi có nhiều vi phạm đồng thời.
+- Kiểm tra chính xác shape, dtype và giá trị; với số phức kiểm tra riêng
+  từng thành phần, vị trí NaN và dấu Infinity. Không dùng dung sai.
+- Chưa mở rộng cam kết ngữ nghĩa mask/metadata của các subclass đặc biệt.
+  Kiểm thử có thể dùng ndarray thông thường, view không liên tục và input
+  chỉ đọc mà không thay đổi giao diện đã duyệt.
+
+**Gate 1:** đủ hợp đồng để triển khai riêng F02 sau khi đối chiếu OP-04,
+nhánh liên hợp OP-05 và phần F02 của PRES-01. Không có quyết định BLOCKING
+còn lại cho phạm vi này. Các lựa chọn cũ trong gói A đã được chuyển từ
+PROPOSED sang CONFIRMED; không có đề xuất bổ sung chặn triển khai.
+Phê duyệt giao diện không xác nhận mã, kết quả test hoặc Understanding Gate.
+Nhật ký tương tác và thực thi được ghi riêng trong `../../PROMPT_LOG.md`.
 
 ### 9. Tiêu chí hoàn thành Bước 1
 

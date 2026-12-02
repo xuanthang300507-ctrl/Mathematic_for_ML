@@ -1,5 +1,5 @@
 {
-  "time": "2026-11-23 13:22:01",
+  "time": "2026-11-30 08:06:56",
   "convexity": {
     "phuong_phap": "so_sanh_hai_phuong_phap",
     "so_luong_ham": 7,
@@ -169,6 +169,204 @@
     "gioi_han": "Tiêu chuẩn Sylvester áp dụng cho ma trận đối xứng; kiểm tra đủ 2^n - 1 định thức con chính có độ phức tạp O(2^n), chỉ phù hợp với n nhỏ."
   },
   "publisher_chi_phi": 64000.0,
+  "standard_lp": {
+    "publisher": {
+      "A_std": [
+        [
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "b_std": [
+        800.0,
+        600.0,
+        1000.0,
+        800.0
+      ],
+      "c_std": [
+        50.0,
+        80.0,
+        100.0,
+        40.0,
+        0.0,
+        0.0
+      ],
+      "hang_so_muc_tieu": 0.0,
+      "z": [
+        800.0,
+        0.0,
+        0.0,
+        600.0,
+        200.0,
+        200.0
+      ],
+      "x_khoi_phuc": [
+        800.0,
+        0.0,
+        0.0,
+        600.0
+      ],
+      "gia_tri_toi_uu": 64000.0,
+      "gia_tri_tham_chieu": 64000.0,
+      "kiem_tra_dang_chuan": {
+        "kha_thi": true,
+        "tol": 1e-07,
+        "vi_pham_ub_max": 0.0,
+        "vi_pham_eq_max": 0.0,
+        "vi_pham_can_duoi": 0.0,
+        "vi_pham_can_tren": 0.0,
+        "vi_pham_lon_nhat": 0.0,
+        "chi_tiet_vi_pham": []
+      },
+      "kiem_tra_dang_goc": {
+        "kha_thi": true,
+        "tol": 1e-07,
+        "vi_pham_ub_max": -200.0,
+        "vi_pham_eq_max": 0.0,
+        "vi_pham_can_duoi": 0.0,
+        "vi_pham_can_tren": 0.0,
+        "vi_pham_lon_nhat": 0.0,
+        "chi_tiet_vi_pham": []
+      },
+      "solver_su_dung": "scipy"
+    },
+    "cutting_stock": {
+      "A_std": [
+        [
+          -2.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          -2.0,
+          -1.0,
+          -0.0,
+          -3.0,
+          -2.0,
+          -1.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          -0.0,
+          -1.0,
+          -3.0,
+          -0.0,
+          -2.0,
+          -3.0,
+          -5.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "b_std": [
+        -11.0,
+        -13.0,
+        -7.0
+      ],
+      "c_std": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hang_so_muc_tieu": 0.0,
+      "z": [
+        1.3,
+        6.5,
+        0.0,
+        1.9,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_khoi_phuc": [
+        1.3,
+        6.5,
+        0.0,
+        1.9,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gia_tri_toi_uu": 9.7,
+      "gia_tri_tham_chieu": 9.7,
+      "kiem_tra_dang_chuan": {
+        "kha_thi": true,
+        "tol": 1e-07,
+        "vi_pham_ub_max": 0.0,
+        "vi_pham_eq_max": 8.881784197001252e-16,
+        "vi_pham_can_duoi": 0.0,
+        "vi_pham_can_tren": 0.0,
+        "vi_pham_lon_nhat": 8.881784197001252e-16,
+        "chi_tiet_vi_pham": []
+      },
+      "kiem_tra_dang_goc": {
+        "kha_thi": true,
+        "tol": 1e-07,
+        "vi_pham_ub_max": 8.881784197001252e-16,
+        "vi_pham_eq_max": 0.0,
+        "vi_pham_can_duoi": 0.0,
+        "vi_pham_can_tren": 0.0,
+        "vi_pham_lon_nhat": 8.881784197001252e-16,
+        "chi_tiet_vi_pham": []
+      },
+      "solver_su_dung": "scipy"
+    }
+  },
   "transport_mo_chi_phi": 64000.0,
   "transport_cb_chi_phi": 64000.0,
   "cutting_stock": {
@@ -183,7 +381,7 @@
       "converged": true,
       "f_final": 4.622121275206437e-13,
       "gnorm_final": 9.614698409421313e-07,
-      "time_ms": 5.784
+      "time_ms": 28.315
     },
     {
       "method": "heavy_ball",
@@ -191,7 +389,7 @@
       "converged": true,
       "f_final": 1.2982137997298271e-13,
       "gnorm_final": 7.126520067619832e-07,
-      "time_ms": 1.499
+      "time_ms": 11.779
     },
     {
       "method": "nesterov",
@@ -199,7 +397,7 @@
       "converged": true,
       "f_final": 3.525654138000094e-13,
       "gnorm_final": 8.397206842764331e-07,
-      "time_ms": 1.232
+      "time_ms": 9.344
     },
     {
       "method": "newton_damped",
@@ -207,7 +405,7 @@
       "converged": true,
       "f_final": 0.0,
       "gnorm_final": 0.0,
-      "time_ms": 0.22
+      "time_ms": 2.515
     }
   ],
   "lagrange": {
@@ -216,10 +414,21 @@
   },
   "boat_island": {
     "x_cap_bo": [
-      4.000000000000002,
-      2.9999999999999996
+      3.999999990706241,
+      2.999999927076354
     ],
-    "khoang_cach": 2.2360679774997885
+    "khoang_cach": 2.2360680184248274,
+    "solver_su_dung": "cvxopt",
+    "kiem_tra_kha_thi": {
+      "kha_thi": true,
+      "tol": 1e-06,
+      "vi_pham_ub_max": -9.293759095641008e-09,
+      "vi_pham_eq_max": 0.0,
+      "vi_pham_can_duoi": 0.0,
+      "vi_pham_can_tren": 0.0,
+      "vi_pham_lon_nhat": 0.0,
+      "chi_tiet_vi_pham": []
+    }
   },
   "gp_box_v8": {
     "x": [

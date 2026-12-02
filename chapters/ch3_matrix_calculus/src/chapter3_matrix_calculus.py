@@ -238,12 +238,13 @@ def linear_regression_hessian(X):
 # =====================================================
 # 10. VE BIEU DO SAI SO GRADIENT
 # =====================================================
-def plot_gradient_error():
-    def f(x):
-        return x[0]**2 + 3*x[1]**2
+def plot_gradient_error() -> None:
+    """Vẽ sai số sai phân tiến và trung tâm của hàm thử bậc ba."""
+    def f(x: np.ndarray) -> float:
+        return float(x[0] ** 3 + 3 * x[1] ** 2)
 
     x = np.array([2.0, 1.0])
-    exact = np.array([4.0, 6.0])
+    exact = np.array([12.0, 6.0])
 
     deltas = np.logspace(-1, -8, 30)
 

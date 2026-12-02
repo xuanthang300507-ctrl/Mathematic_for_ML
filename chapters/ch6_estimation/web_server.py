@@ -17,6 +17,9 @@ FILES = {
     "/main.html": ("main.html", "text/html"),
     "/lab.js": ("lab.js", "text/javascript"),
     "/results.json": ("evidence/review_2026_11_23/results.json", "application/json"),
+    "/assets/math-view.js": ("../../assets/math-view.js", "text/javascript"),
+    "/assets/lesson-formulas.js": ("../../assets/lesson-formulas.js", "text/javascript"),
+    "/assets/lesson-formulas.css": ("../../assets/lesson-formulas.css", "text/css"),
 }
 
 

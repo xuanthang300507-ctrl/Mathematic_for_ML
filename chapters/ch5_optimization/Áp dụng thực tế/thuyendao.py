@@ -129,6 +129,7 @@ def giai_thuyen_den_dao_tu_gh(
         "ma_bai_toan": "thuyen_dao",
         "ten_bai_toan": "Bài toán Con thuyền – Đảo",
         "thanh_cong": kq_chieu["thanh_cong"],
+        "solver_su_dung": kq_chieu["ket_qua_qp"]["solver_su_dung"],
         "vi_tri_thuyen": [float(v) for v in a],
         "dinh_dao": dinh_dao,
         "x_cap_bo": kq_chieu["x_chieu"],

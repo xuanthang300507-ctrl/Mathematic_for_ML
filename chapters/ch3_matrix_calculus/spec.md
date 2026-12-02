@@ -37,6 +37,8 @@ chúng bằng `pytest`:
 - Gradient số (trung tâm, sai số ≤ 1e-5; tiến, sai số ≤ 1e-3) khớp giá trị giải tích.
 - Jacobian số và Hessian số khớp ma trận giải tích (sai số ≤ 1e-5 và ≤ 1e-4).
 - Hessian số đối xứng: `H == Hᵀ`.
-- Các hàm gradient giải tích khớp công thức đã chứng minh.
+- Cả tám công thức gradient giải tích khớp sai phân trung tâm với bước $\delta=10^{-5}$ và sai số tương đối nhỏ hơn $10^{-6}$ trên dữ liệu kiểm thử đã chọn. Kiểm tra gradient định thức trên cả ma trận khả nghịch và suy biến.
+- Đối chiếu quy tắc tích và quy tắc chuỗi với sai phân trực tiếp trên hàm hợp và kết quả tính tay.
+- Với hàm thử bậc ba, khi giảm $\delta$ một nửa trong vùng sai số cắt cụt, sai số sai phân tiến giảm xấp xỉ $2$ lần và sai phân trung tâm giảm xấp xỉ $4$ lần.
 - Taylor bậc 1, bậc 2 cho đúng giá trị tính tay (13 và 22 trong test).
-- Chạy: `py -m pytest test_chapter3.py -v`, kết quả mong đợi: tất cả test PASSED.
+- Chạy từ gốc kho bằng `python -m pytest -q chapters/ch3_matrix_calculus/tests`.

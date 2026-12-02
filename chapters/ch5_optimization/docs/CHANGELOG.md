@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## Hiển thị công thức và số mũ — 2026-12-02
+
+- Bổ sung công thức có chú giải cho tính lồi, Sylvester, thuật toán lặp, LP, Lagrange, Con thuyền – Đảo và quy hoạch hình học.
+- Hiển thị số mũ và phân số bằng MathML. Giao diện chung và máy chủ riêng đều phục vụ tài nguyên công thức.
+
+## Báo lỗi trực tiếp khi nhập tọa độ — 2026-12-02
+
+- Kiểm tra từng cặp tọa độ và điều kiện đa giác lồi ngay dưới ô tương ứng. Với dữ liệu sai, nút tính đưa tiêu điểm về ô cần sửa.
+
+## Câu hỏi điều kiện trong giao diện — 2026-12-02
+
+- Trình bày tính lồi của hàm mục tiêu và miền khả thi trong bài Con thuyền – Đảo.
+- Kiểm tra các đỉnh đầu vào theo thứ tự đường biên của đa giác lồi và hiển thị bộ giải QP thực tế.
+- Phục vụ bài thực hành từ giao diện chung hoặc máy chủ riêng của chương.
+
+## Kiểm chứng LP dạng chuẩn và QP — 2026-11-30
+
+- Báo cáo lưu ma trận, nghiệm dạng chuẩn, nghiệm khôi phục và sai số khả thi của hai bài LP Nhà xuất bản và Cắt thanh.
+- Cắt thanh được đối chiếu với cận dưới theo tổng chiều dài cần cắt. Con thuyền – Đảo được giải bằng CVXOPT và đối chiếu với điểm chiếu giải tích.
+- Kiểm thử QP suy biến trên biên đối chiếu mục tiêu tối ưu, tính khả thi và bộ giải thực tế.
+- Báo cáo xuất hình đường đồng mức và quỹ đạo GD, Momentum, Newton từ dữ liệu của lần chạy.
+
 ## Tích hợp backend GD cho Chương6 — 2026-11-23
 
 - Sửa import package trong `optim/descent.py`, giữ chạy script trực tiếp.

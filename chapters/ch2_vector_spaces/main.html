@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chương 2 · Không gian vector</title>
+  <link rel="stylesheet" href="/assets/learning.css">
+  <link rel="stylesheet" href="/assets/lesson-formulas.css">
+  <script src="/assets/math-view.js" defer></script>
+  <script src="/assets/lesson-formulas.js" defer></script>
+  <script src="../ch1_linear_algebra/view.js" defer></script>
+</head>
+<body class="learning-page" data-lesson-chapter="2">
+  <main class="lesson">
+    <header class="lesson-header">
+      <h1>Không gian vector</h1>
+      <p>Khảo sát hệ vector, ánh xạ tuyến tính và lý do một phân rã áp dụng được.</p>
+    </header>
+
+    <div class="lesson-workspace">
+      <section class="lesson-panel lesson-input" aria-labelledby="input-heading">
+        <h2 id="input-heading">Dữ liệu</h2>
+        <form id="matrix-form" novalidate>
+          <label class="field" for="operation">
+            Phép tính
+            <select id="operation">
+              <option value="basis">Kiểm tra cơ sở</option>
+              <option value="orthonormalize">Trực chuẩn hóa Gram–Schmidt</option>
+              <option value="subspaces">Tìm ảnh và hạt nhân</option>
+              <option value="change-basis">Đổi tọa độ giữa hai cơ sở</option>
+              <option value="diagonalize">Chéo hóa trực giao</option>
+              <option value="cholesky">Khai triển Cholesky</option>
+            </select>
+          </label>
+          <p id="matrix-help" class="guide">Mỗi hàng viết trên một dòng, các số cách nhau bằng dấu cách. Có thể nhập 0.5 hoặc 1/2. Tối đa 12 hàng và 12 cột.</p>
+          <div class="lesson-fields">
+            <label class="field" for="matrix-a">
+              <span id="matrix-a-label">Hệ vector</span>
+              <textarea id="matrix-a" rows="4" spellcheck="false" aria-describedby="matrix-help matrix-a-error" required></textarea>
+              <span id="matrix-a-error" class="field-error" aria-live="polite"></span>
+            </label>
+            <label class="field" for="matrix-b" id="matrix-b-field" hidden>
+              <span id="matrix-b-label">Hệ cơ sở S</span>
+              <textarea id="matrix-b" rows="4" spellcheck="false" aria-describedby="matrix-help matrix-b-error" disabled></textarea>
+              <span id="matrix-b-error" class="field-error" aria-live="polite"></span>
+            </label>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <div class="lesson-actions">
+            <button class="primary" type="submit">Kiểm tra và tính</button>
+            <button class="secondary" type="button" id="load-example">Nạp mẫu</button>
+            <button class="secondary" type="button" id="load-edge">Thử mẫu khác</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="lesson-panel lesson-result" aria-labelledby="result-heading">
+        <h2 id="result-heading">Điều kiện và kết quả</h2>
+        <div class="lesson-condition">
+          <h3 id="exercise-question"></h3>
+          <div id="exercise-formula"></div>
+          <ul id="exercise-conditions"></ul>
+        </div>
+        <div id="matrix-result" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="application/json" id="exercise-data">
+    {
+      "basis": {
+        "question": "Các vector này có tạo thành cơ sở không?",
+        "labelA": "Hệ vector (mỗi hàng là một vector)",
+        "conditions": [
+          "Các vector cần có cùng số tọa độ.",
+          "Hạng bằng số vector cho biết hệ độc lập. Hạng bằng số tọa độ cho biết hệ sinh toàn bộ không gian."
+        ],
+        "a": [[1, 1], [1, -1]],
+        "edge": {"a": [[1, 1], [2, 2]]},
+        "edgeLabel": "Thử hệ phụ thuộc"
+      },
+      "orthonormalize": {
+        "question": "Gram–Schmidt có chuẩn hóa được toàn bộ hệ?",
+        "labelA": "Hệ vector (mỗi hàng là một vector)",
+        "conditions": [
+          "Để giữ số vector, hệ ban đầu phải độc lập tuyến tính.",
+          "Sau mỗi bước trừ hình chiếu, vector dư cần có chuẩn khác 0. Có thể kiểm tra hệ kết quả bằng QQᵀ."
+        ],
+        "a": [[1, 1, 0], [1, 0, 1]],
+        "edge": {"a": [[1, 1], [2, 2]]},
+        "edgeLabel": "Thử vector dư bằng 0"
+      },
+      "subspaces": {
+        "question": "Những vector nào được A đưa về 0?",
+        "conditions": [
+          "Với A có n cột, hạt nhân gồm các nghiệm x trong ℝⁿ của Ax = 0.",
+          "Ảnh do các cột của A sinh. Số chiều của ảnh và hạt nhân cộng lại bằng số cột của A."
+        ],
+        "a": [[1, 2, 3], [2, 4, 6]],
+        "edge": {"a": [[1, 0], [0, 1]]},
+        "edgeLabel": "Thử hạt nhân tầm thường"
+      },
+      "change-basis": {
+        "question": "Khi nào đổi được tọa độ từ S sang B?",
+        "labelA": "Ma trận B* (vector cơ sở theo cột)",
+        "labelB": "Ma trận S* (vector cơ sở theo cột)",
+        "conditions": [
+          "Hai ma trận cơ sở phải vuông cùng kích thước và mỗi hệ cột phải độc lập.",
+          "Theo quy ước của chương, C thỏa B*C = S*. Do đó [u]ᵦ = C[u]ₛ."
+        ],
+        "a": [[1, 1], [1, -1]],
+        "b": [[1, 0], [0, 1]],
+        "edge": {"a": [[1, 1], [1, -1]], "b": [[1, 2], [1, 2]]},
+        "edgeLabel": "Thử hệ S phụ thuộc"
+      },
+      "diagonalize": {
+        "question": "A có chéo hóa trực giao trên số thực được không?",
+        "conditions": [
+          "A cần vuông và đối xứng. Phép quay Jacobi cho các vector riêng trực giao ngay cả khi có trị riêng trùng.",
+          "Đọc các trị riêng trên đường chéo D và dùng PDPᵀ để kiểm tra lại A."
+        ],
+        "a": [[2, 1], [1, 2]],
+        "edge": {"a": [[2, 1], [0, 2]]},
+        "edgeLabel": "Thử ma trận lệch đối xứng"
+      },
+      "cholesky": {
+        "question": "A có khai triển Cholesky được không?",
+        "conditions": [
+          "A cần vuông, đối xứng và xác định dương.",
+          "Với ma trận đối xứng, tiêu chuẩn Sylvester kiểm tra các định thức con chính dẫn đầu. Khi đạt, ta tìm L tam giác dưới sao cho A = LLᵀ."
+        ],
+        "a": [[4, 2], [2, 3]],
+        "edge": {"a": [[1, 2], [2, 1]]},
+        "edgeLabel": "Thử không xác định dương"
+      }
+    }
+  </script>
+</body>
+</html>

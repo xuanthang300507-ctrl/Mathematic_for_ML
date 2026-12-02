@@ -462,3 +462,31 @@ Các ID dưới đây theo bảng trong ảnh, tách biệt với số thứ t�
   - Phần 5 (MAP Beta): 4 bài ✓
   - Mỗi bài: dữ liệu ✓ bảng ✓ công thức ✓ code ✓
 
+## Nâng cấp giao diện học tập
+
+### P-018 | 2026-12-02 | Codex | PARTIAL
+
+- **Mục tiêu:** Thiết kế giao diện Chương 6 theo các câu hỏi về điều kiện áp dụng, lấy bài Con thuyền – Đảo ở Chương 5 làm mẫu, rồi đưa các chương vào một giao diện chung.
+- **Prompt:**
+
+  ```text
+  phần view của chương 6 tôi cần làm dễ dùng hơn cho người dung
+  ở đây tôi lấy 1 vd
+  ở chương 5 : có câu hỏi đâu có phải hàm lồi không của bài toán con thuyền và hòn đâor
+
+  hãy dựa vào để thiết kế lại phần nội dung view lên với những câu hỏi điều kiện của phép toán giúp người dung dễ hiểu hơn
+
+  sau khi hoàn  thiện view  lên giúp tôi
+
+  tiếp tục vibe view len 1 2 3
+  sau đó tổng hợp lại tất cả
+  1 2 3 5 6 lên 1 giao diện để thể hiện
+  viết file read me toàn bộ dự án
+  đầu tiền viết 1 file md thứ tự việc làm sau đó chia agent làm việc và cập nhật tiến độ lên cho tôi thayaas
+  ```
+
+- **Kết quả:** Viết kế hoạch trước khi chia việc cho ba agent. Chương 6 có 20 câu hỏi theo phương pháp, điều kiện kiểm tra trực tiếp từ dữ liệu, giả định về mô hình hoặc cách lấy mẫu, ví dụ có thể chỉnh và hướng dẫn đọc kết quả. Chương 1, 2, 3, 5 và 6 dùng chung một máy chủ cục bộ.
+- **File thay đổi:** [`main.html`](../main.html), [`lab.js`](../lab.js), [`README.md` của Chương 6](../README.md). Phần tích hợp có [kế hoạch và tiến độ](../../../KE_HOACH_GIAO_DIEN.md), [máy chủ chung](../../../web_app.py) và [README toàn dự án](../../../README.md).
+- **Cách kiểm chứng:** Chương 6 đạt 153 test Python, 25 kiểm tra JavaScript và 11 kiểm tra HTTP trên máy chủ riêng. Toàn kho đạt 2.388 test, gồm 9 test HTTP tích hợp. Điều hướng qua năm chương đã được kiểm tra bằng JavaScript.
+- **Vấn đề / chỉnh sửa tay:** Công cụ trình duyệt mất kết nối, nên phần kiểm tra hiển thị trực quan trên máy tính và màn hình hẹp còn dang dở. Trạng thái `PARTIAL` phản ánh phần kiểm tra này.
+

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chương 3 · Giải tích ma trận</title>
+  <link rel="stylesheet" href="/assets/learning.css">
+  <link rel="stylesheet" href="/assets/lesson-formulas.css">
+  <script src="/assets/math-view.js" defer></script>
+  <script src="/assets/lesson-formulas.js" defer></script>
+  <script src="view.js" defer></script>
+</head>
+<body class="learning-page">
+  <main class="lesson">
+    <header class="lesson-header">
+      <h1>Giải tích ma trận</h1>
+      <p>Thay dữ liệu để quan sát đạo hàm, độ cong và sai số xấp xỉ.</p>
+    </header>
+
+    <div class="lesson-workspace">
+      <section class="lesson-panel lesson-input" aria-labelledby="input-heading">
+        <h2 id="input-heading">Bài thực hành</h2>
+        <form id="calculus-form" novalidate>
+          <label class="field" for="operation">
+            Bạn muốn kiểm tra điều gì?
+            <select id="operation" name="operation">
+              <option value="gradient">Gradient · So sánh hai cách sai phân</option>
+              <option value="hessian">Hessian · Đọc dấu độ cong</option>
+              <option value="taylor">Taylor · So sánh bậc một và bậc hai</option>
+              <option value="regression">Hồi quy · Tìm hướng giảm sai số</option>
+            </select>
+          </label>
+
+          <div class="lesson-condition">
+            <h3 id="lesson-question"></h3>
+            <div id="lesson-formula"></div>
+            <ul id="lesson-conditions"></ul>
+          </div>
+
+          <div class="lesson-fields" id="operation-fields"></div>
+          <div class="lesson-actions">
+            <button class="primary" id="calculate-button" type="submit">Tính kết quả</button>
+            <button class="secondary" id="example-button" type="button">Nạp ví dụ</button>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="lesson-panel lesson-result" aria-labelledby="result-heading">
+        <h2 id="result-heading">Kết quả</h2>
+        <p class="guide" id="calculation-status" role="status">Dùng dữ liệu mẫu hoặc chỉnh các ô rồi chọn Tính kết quả.</p>
+        <div id="calculation-details" hidden>
+          <h3 id="result-question"></h3>
+          <p id="result-answer"></p>
+          <h3>Điều kiện và dữ liệu đã kiểm tra</h3>
+          <dl class="result-list" id="result-checks"></dl>
+          <h3>Giá trị đối chiếu</h3>
+          <dl class="result-list" id="result-values"></dl>
+          <ul class="guide" id="result-notes"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

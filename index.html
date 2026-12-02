@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Phương pháp toán cho Máy học</title>
+  <link rel="stylesheet" href="/assets/portal.css">
+  <script src="/assets/portal.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Đến nội dung</a>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="wordmark" href="#trang-chu">
+        <span class="wordmark-icon" aria-hidden="true">∑</span>
+        <span>Phương pháp toán<span class="wordmark-detail"> cho Máy học</span></span>
+      </a>
+      <nav aria-label="Chọn chương">
+        <a href="#trang-chu" aria-current="page">Tổng quan</a>
+        <a href="#chuong-1">Chương 1</a>
+        <a href="#chuong-2">Chương 2</a>
+        <a href="#chuong-3">Chương 3</a>
+        <a href="#chuong-5">Chương 5</a>
+        <a href="#chuong-6">Chương 6</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="noi-dung" tabindex="-1">
+    <section id="overview" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 id="hero-title">Phương pháp toán<br>cho Máy học</h1>
+          <p>Chọn một bài, kiểm tra điều kiện áp dụng, rồi thay dữ liệu để xem kết quả thay đổi thế nào.</p>
+          <a class="hero-action" href="#chuong-6">Thử bài ước lượng <span aria-hidden="true">↗</span></a>
+        </div>
+        <canvas id="diagram" width="600" height="400" aria-hidden="true"></canvas>
+      </div>
+      <section class="chapter-library" aria-labelledby="library-title">
+        <h2 id="library-title">Chọn chương thực hành</h2>
+        <ul class="chapter-grid">
+          <li>
+            <a class="chapter-card" href="#chuong-1">
+              <span class="chapter-number">Chương 1</span>
+              <h3>Ma trận và định thức</h3>
+              <p>Kích thước nào cho phép nhân ma trận? Khi nào tồn tại nghịch đảo?</p>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="chapter-card" href="#chuong-2">
+              <span class="chapter-number">Chương 2</span>
+              <h3>Không gian vector</h3>
+              <p>Hệ vector có tạo cơ sở? Ma trận có thể chéo hóa trực giao?</p>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="chapter-card" href="#chuong-3">
+              <span class="chapter-number">Chương 3</span>
+              <h3>Giải tích ma trận</h3>
+              <p>Gradient số gần với gradient giải tích đến mức nào?</p>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="chapter-card" href="#chuong-5">
+              <span class="chapter-number">Chương 5</span>
+              <h3>Các bài toán tối ưu</h3>
+              <p>Điều gì làm bài Con thuyền – Đảo trở thành bài toán lồi?</p>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="chapter-card" href="#chuong-6">
+              <span class="chapter-number">Chương 6</span>
+              <h3>Đặc trưng mẫu và ước lượng</h3>
+              <p>Dữ liệu đáp ứng điều kiện của khoảng tin cậy hay mô hình bạn chọn không?</p>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="project-credits" aria-labelledby="credit-title">
+        <h2 id="credit-title">Tác giả dự án</h2>
+        <p class="credit-author">Thang (Victor) Nguyen</p>
+        <h3>Đồng tác giả</h3>
+        <p>Trần Thị Thu Hằng, Nguyễn Võ Hưng Phát, Tăng Quốc Anh và Lưu Minh Hoà.</p>
+      </section>
+    </section>
+
+    <section id="workspace" aria-label="Bài thực hành đã chọn" hidden>
+      <div class="workspace-bar">
+        <a href="#trang-chu"><span aria-hidden="true">←</span> Tất cả chương</a>
+        <a id="direct-link" target="_blank" rel="noopener">Mở trong thẻ riêng <span aria-hidden="true">↗</span></a>
+      </div>
+      <iframe id="chapter-view" title="Bài thực hành"></iframe>
+    </section>
+    <noscript>Cần bật JavaScript để mở các bài thực hành.</noscript>
+  </main>
+</body>
+</html>

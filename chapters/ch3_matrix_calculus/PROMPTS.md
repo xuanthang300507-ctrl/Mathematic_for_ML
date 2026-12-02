@@ -38,3 +38,11 @@ Chương trình sau khi hoàn thành cần cung cấp:
 Lưu toàn bộ mã nguồn chương trình trong tệp:
 "chapter3_matrix_calculus.py"
 Chương trình cần có cấu trúc rõ ràng, dễ hiểu, có khả năng chạy lại và phù hợp với mục đích học tập, nghiên cứu và trình bày học thuật.
+
+## Prompt kiểm chứng ngày 2026-11-30
+
+> sửa lỗi Chương 2 và bổ sung kiểm chứng Chương 3, 5
+
+- Đối chiếu tám công thức gradient với sai phân trung tâm và hai quy tắc đạo hàm với kết quả tính tay. Kiểm thử định thức gồm cả ma trận suy biến.
+- Hàm bậc hai dùng trước đây có sai số cắt cụt của sai phân trung tâm bằng không. Đổi sang hàm bậc ba để kiểm tra sai số giảm gần bốn lần khi giảm một nửa bước.
+- Lần chạy Chương 2 và 3 đạt 45 test. Hai hình gradient và Taylor được tạo từ mã nguồn và gắn vào [báo cáo Chương 3](ket_qua_bai_tap.md).

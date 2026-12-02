@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+from optim.lp import check_feasible, recover_from_standard, solve_lp, to_standard_form
+
 ROOT = Path(__file__).resolve().parent.parent
 _PATH = ROOT / "Áp dụng thực tế" / "vantai2-maucat.py"
 _SPEC = importlib.util.spec_from_file_location("vantai2_maucat", _PATH)
@@ -37,6 +39,31 @@ def test_giai_cat_thanh_lp_thoa_rang_buoc():
     assert np.all(san_luong >= nhu_cau - 1e-7)
     assert np.all(np.array(kq["x"], dtype=float) >= -1e-7)
     assert '"ma_bai_toan": "cat_thanh"' in json.dumps(kq, ensure_ascii=False)
+
+
+def test_cat_thanh_lp_dang_chuan() -> None:
+    """So với cận theo tổng chiều dài và kiểm tra cả hai dạng ràng buộc."""
+    lp = giai_cat_thanh_lp()
+    a = np.asarray(lp["ma_tran_a"])
+    cau_hinh = lp["cau_hinh"]
+    demand = np.asarray(cau_hinh["nhu_cau"])
+    c = np.ones(a.shape[1])
+    std = to_standard_form(c, A_ub=-a, b_ub=-demand)
+    result = solve_lp(std["c_std"], A_eq=std["A_std"], b_eq=std["b_std"])
+
+    assert result["thanh_cong"] is True
+    z = np.asarray(result["x"])
+    np.testing.assert_allclose(np.asarray(std["A_std"]) @ z, std["b_std"], atol=1e-7, rtol=0)
+    assert z.min() >= -1e-7
+    x = recover_from_standard(z, std)
+    assert check_feasible(x, A_ub=-a, b_ub=-demand)["kha_thi"] is True
+
+    total_length = np.dot(cau_hinh["chieu_dai_con"], demand)
+    lower_bound = total_length / cau_hinh["chieu_dai_thanh_goc"]
+    np.testing.assert_allclose(
+        [np.sum(x), result["gia_tri_toi_uu"], lp["tong_so_thanh_lp"]],
+        lower_bound, atol=1e-7, rtol=0,
+    )
 
 
 def test_cat_thanh_tuy_chinh():

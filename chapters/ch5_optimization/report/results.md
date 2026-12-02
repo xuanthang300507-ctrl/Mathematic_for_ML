@@ -1,6 +1,6 @@
 # Báo cáo kết quả thực nghiệm – Chương 5: Các bài toán tối ưu
 
-*Tạo tự động bởi `scripts/run_all.py` lúc `2026-11-23 13:22:01`.*
+*Tạo tự động bởi `scripts/run_all.py` lúc `2026-11-30 08:06:56`.*
 
 ## 1. Kiểm tra tính lồi (7 hàm & Tiêu chuẩn Sylvester)
 | Hàm | Công thức | Lý thuyết | Định nghĩa (200 mẫu) | Hessian (100 mẫu) | Khớp |
@@ -16,10 +16,13 @@
 - Phản ví dụ Sylvester `[[0, 0], [0, -1]]`: `la_pd=False`, `la_psd=False`, phản ví dụ `I=[2]` (`det=-1`).
 
 ## 2. Quy hoạch tuyến tính & Bài toán thực tế
+
 - **Nhà xuất bản (dạng tổng quát):** `x* = [800, 0, 0, 600]`, chi phí = **64000**, khả thi = `True`, khớp nghiệm tay = `True`.
-- **Nhà xuất bản (dạng chuẩn $Az=b, z\ge 0$):** `x* = [800, 0, 0, 600]`, chi phí = **64000**.
+- **Nhà xuất bản ở dạng chuẩn** $Az=b, z\ge 0$ với ma trận $A$ cỡ `4×6` và mục tiêu tối ưu **64000**. Phần dư $\|Az-b\|_\infty$ là `0.00e+00`, vi phạm cận dưới lớn nhất là `0.00e+00`, khả thi sau khôi phục là `True`.
 - **Vận tải mở vs Cân bằng:** Mở = **64000** (thêm `diem_thu_gia` = 400), Cân bằng = **64000**.
 - **Cắt thanh (`L=10, l=[4,3,2], d=[11,13,7]`):** $Z_{LP}^* = 97/10$, $Z_{MILP}^* = 10$, Integrality Gap = `3.0928%`, quan hệ cận = `True`.
+- **Cắt thanh (LP nới lỏng) ở dạng chuẩn** $Az=b, z\ge 0$ với ma trận $A$ cỡ `3×11` và mục tiêu tối ưu **97/10**. Phần dư $\|Az-b\|_\infty$ là `8.88e-16`, vi phạm cận dưới lớn nhất là `0.00e+00`, khả thi sau khôi phục là `True`.
+- Hai mô hình, nghiệm chuẩn và nghiệm khôi phục được lưu trong [results.json](results.json) ở mục `standard_lp`.
 
 ## 3. Thuật toán lặp không ràng buộc (GD, Momentum, Newton trên $\kappa = 25$)
 | Phương pháp | Số vòng lặp | Hội tụ | $f^*$ cuối | $\|\nabla f\|_2$ cuối |
@@ -29,11 +32,15 @@
 | `nesterov` | 80 | True | `3.526e-13` | `8.397e-07` |
 | `newton_damped` | 1 | True | `0.000e+00` | `0.000e+00` |
 
+![Đường đồng mức và quỹ đạo GD, Momentum, Newton](figures/descent_contours.png)
+
 ## 4. Nhân tử Lagrange (SymPy vs Newton-KKT)
 - Bài mẫu $\min x^2 + y^2$ s.t. $x+y=1$: Giải tích `{'x': '1/2', 'y': '1/2'}` (`lam={'lam': '-1'}`), Newton-KKT (1 bước): `x=[1/2, 1/2]`, sai khác $\|x_{num} - x_{sym}\|_2 = 0.00e+00$, $\|\lambda_{num} - \lambda_{sym}\|_2 = 0.00e+00$.
 
 ## 5. Quy hoạch toàn phương, Con thuyền – Đảo, PGD & Frank–Wolfe
+
 - **Con thuyền – Đảo** ($a=[6,4]$, đảo tứ giác giả định): cập bờ `x* = [4, 3]`, khoảng cách = `2.23607`, `in_polytope = True`.
+- Bộ giải QP thực tế là `cvxopt`. Nghiệm khớp điểm chiếu giải tích $(4,3)$ và khoảng cách $\sqrt{5}$ trong dung sai `1e-6`.
 - **Tam giác $(0,0)-(2,0)-(0,2)$ ($\min \frac{1}{2}\|x\|^2 - [3,2]^T x$):**
   - `solve_qp`: `x* = [3/2, 1/2]`, khả thi = `True`.
   - `projected_gradient_descent` (21 bước): `x* = [1.5, 0.5]`, `in_polytope = True`.
@@ -43,6 +50,4 @@
 - Hình hộp thể tích $V = 8$: kích thước `x* = [2, 2, 2]`, diện tích $S^* = 24$, khả thi = `True`.
 
 ## 7. Giới hạn & Phần chưa kiểm chứng
-- Nhánh `cvxopt` trong `optim/lp.py` và `optim/qp.py` chưa chạy trực tiếp vì môi trường `.venv` chưa cài `cvxopt` (đã chạy qua nhánh dự phòng `scipy`).
-- Script hiện chỉ xuất Markdown/JSON, chưa triển khai vẽ PNG vào `report/figures/`; không suy ra trạng thái cài Matplotlib từ điều này.
 - Toạ độ mẫu của bài Con thuyền – Đảo là giả định minh hoạ do đề gốc chưa cố định số liệu.

@@ -8,6 +8,12 @@ rà soát: `../ch6_estimation/review_2026_11_23.md`.
 
 Trạng thái: **Hoàn thiện đầy đủ các module Chương 5, giao diện HTML trực quan động (`main.html`) và báo cáo tổng hợp (`report/results.md`)**.
 
+Giao diện chung mở Chương 5 tại bài Con thuyền – Đảo. Bài này giải thích điều kiện lồi, kiểm tra thứ tự và tính lồi của các đỉnh rồi hiển thị điểm gần nhất cùng bộ giải thực tế. [Cách chạy giao diện chung](../../README.md#chạy-giao-diện-chung)
+
+Khi sửa vị trí thuyền hoặc các đỉnh đảo, đọc thông báo ngay dưới ô nhập. Mỗi đỉnh cần đúng hai tọa độ. Có thể viết phân số như `1/2` và dùng dấu chấm cho số thập phân. Với lỗi ở danh sách đỉnh, thông báo chỉ ra dòng liên quan khi xác định được.
+
+Các bài thực hành hiển thị công thức và chú giải cạnh ô nhập. Kết quả số rất nhỏ dùng ký hiệu khoa học với số mũ, ví dụ $2.5\times10^{-8}$.
+
 > [!IMPORTANT]
 > ## 🚀 Hướng dẫn cài đặt & chạy nhanh trên máy mới (dành cho người tải về lần đầu)
 > **Yêu cầu:** Python $\ge 3.10$.
@@ -32,6 +38,13 @@ Trạng thái: **Hoàn thiện đầy đủ các module Chương 5, giao diện 
 > Sau đó mở trình duyệt tại: **http://127.0.0.1:8000/main.html**
 >
 > *(Nếu chưa có sẵn `report/results.json`, chạy `.venv/bin/python scripts/run_all.py` một lần để tạo báo cáo.)*
+
+## Kiểm chứng bài toán thực tế
+
+- **Nhà xuất bản.** Biến $x_{ij}\ge 0$ là lượng hàng đi từ kho $i$ đến điểm nhận $j$. Mô hình tối thiểu hóa tổng chi phí $\sum_{i,j}c_{ij}x_{ij}$, đáp ứng đúng nhu cầu từng điểm nhận và giới hạn theo tồn kho. Thêm một biến bù cho mỗi giới hạn tồn kho để được dạng chuẩn.
+- **Cắt thanh.** Biến $x_j\ge 0$ là số lần dùng mẫu cắt $j$ trong bài LP nới lỏng. Mô hình tối thiểu hóa $\sum_j x_j$ với sản lượng $Ax\ge d$. Dạng chuẩn là $-Ax+s=-d$, với $z=(x,s)\ge 0$. Cận dưới độc lập là tổng chiều dài cần cắt chia cho chiều dài một thanh gốc.
+- Báo cáo ghi nghiệm và phần dư của hai bài LP, cùng điểm chiếu của Con thuyền – Đảo và bộ giải QP thực tế. Cài `cvxopt` để tái lập phép kiểm chứng QP bằng đúng bộ giải của đề. [Báo cáo Markdown](report/results.md) · [Ma trận và nghiệm JSON](report/results.json)
+- Khi có Matplotlib, `scripts/run_all.py` xuất hình đường đồng mức và quỹ đạo GD, Momentum, Newton. [Hình quỹ đạo](report/figures/descent_contours.png)
 
 ## Cấu trúc hiện tại
 - `optim/test_functions.py`: 7 hàm thử nghiệm (`tong_binh_phuong`, `tich_hai_bien`, `ham_mu_exp`, `luy_thua_bac_bon`, `binh_phuong_tong_hai_bien`, `tri_tuyet_doi`, `ham_sin`) với `f`, `grad`, `hess` (hoặc `None` nếu không $C^2$), kèm menu nhập giá trị (hỗ trợ phân số và xuất phân số) từ terminal (`chay_menu_terminal`, thoát gọn bằng `0` hoặc `Ctrl+C`).

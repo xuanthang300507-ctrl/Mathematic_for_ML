@@ -4,18 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chương 5 – Hệ thống Trực quan Tối ưu hoá</title>
+  <link rel="stylesheet" href="/assets/lesson-formulas.css">
+  <script src="/assets/math-view.js"></script>
+  <script src="/assets/lesson-formulas.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #0b1220;
-      --border: #334155;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --err: #ef4444;
+      --bg: #f4f7f5;
+      --panel: #fff;
+      --panel-2: #f5f8f6;
+      --border: #d8e3dc;
+      --text: #172b28;
+      --muted: #455d56;
+      --accent: #076657;
+      --ok: #166534;
+      --warn: #854d0e;
+      --err: #b42318;
     }
     * { box-sizing: border-box; }
     body {
@@ -24,10 +27,10 @@
     }
     header {
       padding: 18px 24px; border-bottom: 1px solid var(--border);
-      background: linear-gradient(90deg, #0f172a, #172554);
+      background: #edf5f0;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
     }
-    header h1 { margin: 0; font-size: 20px; }
+    header h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.1rem); letter-spacing: -.035em; }
     header .sub { color: var(--muted); font-size: 13px; }
     .badge {
       padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
@@ -43,18 +46,19 @@
       background: var(--panel); color: var(--text); border: 1px solid var(--border);
       padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; white-space: nowrap;
     }
-    nav button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    nav button.active { background: var(--accent); color: white; border-color: var(--accent); }
     main { max-width: 1220px; margin: 20px auto; padding: 0 20px 40px; }
     .tab { display: none; }
     .tab.active { display: block; }
-    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 18px; }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 18px; }
+    @media (max-width: 850px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 520px) { header, nav { padding-inline: 12px; } main { padding-inline: 12px; } }
     .card {
       background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px;
+      border-radius: 12px; padding: 16px; min-width: 0; overflow-x: auto;
     }
     .card h2 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
-    .card h3 { margin: 14px 0 8px; font-size: 14px; color: #cbd5e1; }
+    .card h3 { margin: 14px 0 8px; font-size: 14px; color: var(--text); }
     label { display: block; font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
     input, select, textarea {
       width: 100%; padding: 8px 10px; border-radius: 8px;
@@ -64,7 +68,7 @@
     textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
     button.btn {
-      background: var(--accent); color: #0f172a; border: none; padding: 8px 14px;
+      background: var(--accent); color: white; border: 1px solid var(--accent); padding: 8px 14px;
       border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px;
     }
     button.btn.sec { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
@@ -77,37 +81,54 @@
       padding: 10px; overflow-x: auto; font-size: 12.5px; margin: 6px 0;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+    .matrix-values {
+      display: inline-grid;
+      grid-template-columns: repeat(var(--columns), max-content);
+      gap: 3px 12px;
+      border-inline: 1px solid var(--muted);
+      padding: 3px 8px;
+      text-align: right;
+    }
     .step-box {
       border-left: 3px solid var(--accent); background: var(--panel-2);
       padding: 10px 12px; border-radius: 0 8px 8px 0; margin: 8px 0;
       transition: all 0.2s ease;
     }
-    .step-box.active-step { border-left-color: var(--ok); background: #0f291e; }
+    .step-box.active-step { border-left-color: var(--ok); background: #ebf6ed; }
     canvas {
-      width: 100%; max-width: 720px; height: 420px; background: #070d19;
+      width: 100%; max-width: 720px; height: auto; aspect-ratio: 12 / 7; background: #070d19;
       border: 1px solid var(--border); border-radius: 10px; display: block;
     }
     .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; margin: 8px 0; }
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
     .err-msg { color: var(--err); font-size: 13px; margin-top: 8px; }
+    .field-error { color: var(--err); font-size: 13px; margin: 4px 0 0; }
+    .field-error:empty { display: none; }
+    [aria-invalid="true"] { border-color: var(--err); }
+    :focus-visible { outline: 3px solid #0a806a; outline-offset: 3px; }
+    .qp-guide { margin-bottom: 16px; padding: 12px; border-radius: 8px; background: #edf5f0; }
+    .qp-guide p { margin: 0; }
+    .qp-guide summary { cursor: pointer; font-weight: 650; }
+    .qp-guide details { margin-top: 10px; }
+    .qp-guide ul { padding-left: 19px; margin-bottom: 0; }
   </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>Hệ thống Trực quan Tối ưu hoá – Chương 5</h1>
-    <div class="sub">Chạy trực tiếp các module Python (<code>optim/</code> &amp; <code>Áp dụng thực tế/</code>) – hoạt ảnh từng bước tính toán</div>
+    <h1>Các bài toán tối ưu</h1>
+    <div class="sub">Kiểm tra tính lồi, giải bài toán và quan sát đường đi đến nghiệm.</div>
   </div>
-  <div id="serverStatus" class="badge warn">Đang kiểm tra kết nối server...</div>
+  <div id="serverStatus" class="badge warn" role="status">Đang kiểm tra kết nối…</div>
 </header>
 
-<nav>
-  <button class="active" onclick="openTab('tab-convex', this)">1. Tính lồi &amp; Sylvester</button>
-  <button onclick="openTab('tab-descent', this)">2. GD / Momentum / Newton (Động)</button>
-  <button onclick="openTab('tab-lp', this)">3. LP: NXB / Vận tải / Cắt thanh</button>
-  <button onclick="openTab('tab-lagrange', this)">4. Nhân tử Lagrange</button>
-  <button onclick="openTab('tab-qp', this)">5. QP: Con thuyền – Đảo &amp; PGD / FW</button>
-  <button onclick="openTab('tab-gp', this)">6. Quy hoạch hình học (GP)</button>
+<nav aria-label="Bài thực hành Chương 5">
+  <button class="active" aria-pressed="true" onclick="openTab('tab-convex', this)">Tính lồi &amp; Sylvester</button>
+  <button aria-pressed="false" onclick="openTab('tab-descent', this)">GD / Momentum / Newton</button>
+  <button aria-pressed="false" onclick="openTab('tab-lp', this)">Quy hoạch tuyến tính</button>
+  <button aria-pressed="false" onclick="openTab('tab-lagrange', this)">Nhân tử Lagrange</button>
+  <button id="qpTabButton" aria-pressed="false" onclick="openTab('tab-qp', this)">Con thuyền – Đảo</button>
+  <button aria-pressed="false" onclick="openTab('tab-gp', this)">Quy hoạch hình học</button>
 </nav>
 
 <main>
@@ -116,8 +137,10 @@
     <div class="grid">
       <div class="card">
         <h2>Cấu hình Tính lồi &amp; Sylvester</h2>
+        <div data-formula="5/convex"></div>
         <button class="btn" onclick="runConvexCompare()">Chạy bảng so sánh 7 hàm (Jensen vs Hessian)</button>
         <h3>Tiêu chuẩn Sylvester (Ma trận đối xứng n×n)</h3>
+        <div data-formula="5/sylvester"></div>
         <label>Nhập ma trận từng dòng (hỗ trợ phân số, vd <code>1/2</code>):</label>
         <textarea id="sylMatrix" rows="4">0 0
 0 -1</textarea>
@@ -140,6 +163,7 @@
     <div class="grid">
       <div class="card">
         <h2>Cấu hình Thuật toán lặp</h2>
+        <div data-formula="5/descent"></div>
         <label>Chọn hàm mục tiêu:</label>
         <select id="descHam" onchange="presetDescent()">
           <option value="kappa25">f(x) = 0.5(x₁² + 25x₂²) (κ = 25)</option>
@@ -184,12 +208,14 @@
     <div class="grid">
       <div class="card">
         <h2>Chọn bài toán LP / MILP thực tế</h2>
+        <div data-formula="5/lp"></div>
         <div class="row">
           <button class="btn" onclick="runPublisher(true)">1. Nhà xuất bản (2×2 = 64 000)</button>
           <button class="btn" onclick="runTransport(true)">2. Vận tải (Mở vs Cân bằng)</button>
           <button class="btn" onclick="runCutting(true)">3. Cắt thanh (LP vs MILP)</button>
         </div>
         <h3>Tùy chỉnh Nhà xuất bản (m × n)</h3>
+        <div data-formula="5/transport"></div>
         <label>Tồn kho các NXB (cách nhau dấu cách):</label>
         <input id="pubSupply" value="500 600" />
         <label>Nhu cầu các đích đến:</label>
@@ -200,6 +226,7 @@
         <button class="btn sec" style="margin-top:8px" onclick="runPublisher(false)">Giải NXB tuỳ chỉnh</button>
 
         <h3>Tùy chỉnh Cắt thanh</h3>
+        <div data-formula="5/cutting"></div>
         <label>Thanh gốc L / Chiều dài con l / Nhu cầu d:</label>
         <input id="cutL" value="10" placeholder="L" />
         <input id="cutl" value="4 3 2" style="margin-top:4px" placeholder="l_i" />
@@ -222,6 +249,7 @@
     <div class="grid">
       <div class="card">
         <h2>Nhân tử Lagrange (SymPy vs Newton-KKT)</h2>
+        <div data-formula="5/lagrange"></div>
         <label>Biến (cách nhau bởi dấu phẩy):</label>
         <input id="lagVars" value="x, y" />
         <label>Hàm mục tiêu f(x):</label>
@@ -246,22 +274,36 @@
   <section id="tab-qp" class="tab">
     <div class="grid">
       <div class="card">
-        <h2>Con thuyền – Đảo &amp; PGD vs Frank–Wolfe</h2>
-        <label>Vị trí con thuyền a (x y):</label>
-        <input id="boatA" value="6 4" />
-        <label>Các đỉnh đa giác đảo (mỗi dòng 1 đỉnh x y):</label>
-        <textarea id="boatPoly" rows="5">1 1
+        <h2>Bài toán Con thuyền – Đảo có lồi không?</h2>
+        <div data-formula="5/qp"></div>
+        <div class="qp-guide">
+          <p>Ta tìm điểm trong miền đảo gần vị trí thuyền <var>a</var> nhất.</p>
+          <details open>
+            <summary>Điều kiện để giải bằng QP lồi</summary>
+            <ul>
+              <li><strong>Hàm mục tiêu.</strong> ½‖x − a‖² có Hessian I nên lồi chặt.</li>
+              <li><strong>Miền khả thi.</strong> Một đa giác lồi là giao các nửa mặt phẳng Gx ≤ h.</li>
+              <li><strong>Dữ liệu.</strong> Nhập ít nhất ba đỉnh phân biệt theo thứ tự dọc đường biên và tạo thành đa giác có diện tích dương.</li>
+            </ul>
+          </details>
+        </div>
+        <label for="boatA">Vị trí thuyền a, hai tọa độ x y</label>
+        <input id="boatA" value="6 4" aria-describedby="boatAError" />
+        <p id="boatAError" class="field-error" aria-live="polite"></p>
+        <label for="boatPoly">Các đỉnh đảo, mỗi dòng một cặp x y</label>
+        <textarea id="boatPoly" rows="5" aria-describedby="boatPolyError">1 1
 4 1
 4 3
 2 4</textarea>
+        <p id="boatPolyError" class="field-error" aria-live="polite"></p>
         <div class="row">
-          <button class="btn" onclick="runBoatIsland(false)">Giải QP &amp; Vẽ hoạt ảnh PGD/FW</button>
-          <button class="btn sec" onclick="runBoatIsland(true)">Mẫu mặc định</button>
+          <button class="btn" id="solveBoat" onclick="runBoatIsland()">Kiểm tra và tìm điểm gần nhất</button>
+          <button class="btn sec" onclick="loadBoatExample()">Nạp ví dụ</button>
         </div>
         <div class="row">
           <button class="btn sec" onclick="toggleQpPlay()" id="btnQpPlay">▶ Chạy PGD / FW</button>
         </div>
-        <div id="qpErr" class="err-msg"></div>
+        <div id="qpErr" class="err-msg" role="alert"></div>
       </div>
       <div class="card">
         <h2>Hình học đảo, đoạn nối ngắn nhất &amp; quỹ đạo PGD/FW</h2>
@@ -272,8 +314,8 @@
           <span><i class="dot" style="background:#f59e0b"></i>Quỹ đạo PGD</span>
           <span><i class="dot" style="background:#a855f7"></i>Quỹ đạo Frank–Wolfe</span>
         </div>
-        <canvas id="qpCanvas" width="720" height="420"></canvas>
-        <div id="qpOut"></div>
+        <canvas id="qpCanvas" width="720" height="420" role="img" aria-label="Sơ đồ đảo, thuyền và đường đi của hai thuật toán"></canvas>
+        <div id="qpOut" aria-live="polite">Chạy phép tính để xem các điều kiện thỏa và điểm gần nhất.</div>
       </div>
     </div>
   </section>
@@ -283,6 +325,7 @@
     <div class="grid">
       <div class="card">
         <h2>Quy hoạch hình học (Đổi biến log)</h2>
+        <div data-formula="5/gp"></div>
         <label>Thể tích hình hộp V &gt; 0 (hỗ trợ phân số, vd <code>8</code> hoặc <code>27/8</code>):</label>
         <input id="gpV" value="8" />
         <div class="row">
@@ -300,34 +343,46 @@
 </main>
 
 <script>
+document.querySelectorAll('[data-formula]').forEach((target) => {
+  lessonFormulas.show(target, target.dataset.formula);
+});
+
 function openTab(id, btn) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', String(b === btn));
+  });
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
 }
 
+const resultNumber = new Intl.NumberFormat('vi-VN', { maximumSignificantDigits: 7 });
+
+function markup(node) {
+  const host = document.createElement('span');
+  host.append(node);
+  return host.innerHTML;
+}
+
 function fmtNum(v) {
-  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  if (v === null || v === undefined || !Number.isFinite(Number(v))) return '—';
   const n = Number(v);
-  if (Math.abs(n) < 1e-10) return '0';
-  if (Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
-  // Xấp xỉ phân số gọn mẫu <= 1000
-  for (let d = 2; d <= 1000; d++) {
-    const num = Math.round(n * d);
-    if (Math.abs(num / d - n) < 1e-9) return `${num}/${d}`;
-  }
-  return Number(n.toPrecision(6)).toString();
+  return markup(mathView.numberNode(n, (value) => {
+    const magnitude = Math.abs(value);
+    return magnitude && (magnitude < 1e-5 || magnitude >= 1e8)
+      ? value.toExponential(4) : resultNumber.format(value);
+  }));
 }
 
 function fmtMatrix(mat) {
-  const rows = mat.map(r => r.map(fmtNum));
-  const w = Math.max(...rows.flat().map(s => s.length));
-  return rows.map(r => '[ ' + r.map(s => s.padStart(w, ' ')).join(', ') + ' ]').join('\n');
+  if (!mat.length || !mat[0].length) return '[]';
+  const cells = mat.flat().map((value) => `<span>${fmtNum(value)}</span>`).join('');
+  return `<span class="matrix-values" style="--columns:${mat[0].length}">${cells}</span>`;
 }
 
 async function callApi(url, payload = {}) {
-  const res = await fetch(url, {
+  const res = await fetch(url.replace(/^\//, ''), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
@@ -353,16 +408,16 @@ function playSteps(containerId) {
 (async () => {
   const badge = document.getElementById('serverStatus');
   try {
-    const r = await fetch('/report/results.json');
+    const r = await fetch('report/results.json');
     if (r.ok) {
-      badge.textContent = '● Đã kết nối Python Server (Live)';
+      badge.textContent = 'Đã kết nối máy chủ Python';
       badge.className = 'badge ok';
-      runConvexCompare();
-      runDescent();
-      runBoatIsland(true);
+      if (new URLSearchParams(location.search).get('bai') === 'thuyen-dao') {
+        openTab('tab-qp', document.getElementById('qpTabButton'));
+      }
     } else throw new Error();
   } catch {
-    badge.textContent = 'Chạy .venv/bin/python scripts/web_server.py để bật tính toán động';
+    badge.textContent = 'Cần mở trang qua máy chủ Python';
     badge.className = 'badge warn';
   }
 })();
@@ -375,7 +430,7 @@ async function runConvexCompare() {
     let html = `<h3>Bảng so sánh 2 phương pháp (${d.so_luong_ham} hàm, seed=${d.seed})</h3>
       <table><tr><th>Hàm</th><th>Công thức</th><th>Lý thuyết</th><th>Định nghĩa Jensen</th><th>Hessian trị riêng</th><th>Khớp</th></tr>`;
     for (const r of d.bang_so_sanh) {
-      html += `<tr><td><code>${r.ten_ham}</code></td><td>${r.cong_thuc}</td><td>${r.loi_ly_thuyet ? 'Lồi' : 'Không lồi'}</td>
+      html += `<tr><td><code>${r.ten_ham}</code></td><td>${markup(mathView.notationNode(r.cong_thuc))}</td><td>${r.loi_ly_thuyet ? 'Lồi' : 'Không lồi'}</td>
         <td><code>${r.dinh_nghia_ket_luan}</code></td><td><code>${r.hessian_ket_luan}</code></td>
         <td style="color:${r.khop_ly_thuyet ? '#22c55e' : '#ef4444'}">${r.khop_ly_thuyet ? 'Đạt' : 'Lệch'}</td></tr>`;
     }
@@ -419,7 +474,7 @@ async function runDescent() {
     sl.max = maxS; sl.value = 0; descStep = 0;
     let tbl = `<table><tr><th>Phương pháp</th><th>Vòng lặp</th><th>Hội tụ</th><th>f* cuối</th><th>||∇f|| cuối</th></tr>`;
     for (const r of descData.ket_qua) {
-      tbl += `<tr><td><code>${r.method}</code></td><td>${r.iters}</td><td>${r.converged}</td><td>${r.f_str}</td><td>${r.gnorm_final.toExponential(2)}</td></tr>`;
+      tbl += `<tr><td><code>${r.method}</code></td><td>${r.iters}</td><td>${r.converged}</td><td>${fmtNum(r.f_final)}</td><td>${fmtNum(r.gnorm_final)}</td></tr>`;
     }
     tbl += `</table>`;
     document.getElementById('descTable').innerHTML = tbl;
@@ -575,7 +630,7 @@ async function runLagrange() {
         <table><tr><th>Phương pháp</th><th>x*</th><th>λ*</th><th>f*</th><th>Vòng lặp</th></tr>
         <tr><td>SymPy</td><td>${JSON.stringify(ng.x_bieu_tuong)}</td><td>${JSON.stringify(ng.lambda_bieu_tuong)}</td><td>${ng.f_bieu_tuong}</td><td>Đóng</td></tr>
         <tr><td>Newton-KKT</td><td>[${num.x.map(fmtNum).join(', ')}]</td><td>[${num.lambda.map(fmtNum).join(', ')}]</td><td>${fmtNum(num.f)}</td><td>${num.iters}</td></tr></table>
-        <div style="margin-top:6px">Sai khác: ||x<sub>num</sub> - x<sub>sym</sub>||₂ = <b>${d.sai_khac_x.toExponential(2)}</b> | ||λ<sub>num</sub> - λ<sub>sym</sub>||₂ = <b>${d.sai_khac_lambda.toExponential(2)}</b> (Đạt &lt; 10⁻⁸: <b>${d.dat_nguong_1e_8}</b>)</div>
+        <div style="margin-top:6px">Sai khác: ‖x<sub>num</sub> − x<sub>sym</sub>‖₂ = <b>${fmtNum(d.sai_khac_x)}</b> | ‖λ<sub>num</sub> − λ<sub>sym</sub>‖₂ = <b>${fmtNum(d.sai_khac_lambda)}</b> (Đạt &lt; 10<sup>−8</sup>: <b>${d.dat_nguong_1e_8}</b>)</div>
       </div>`;
     if (num.cac_buoc.length > 1 && num.cac_buoc[1].ma_tran_kkt) {
       html += `<div class="step-box"><b>[Bước 4] Ma trận KKT bước 1:</b><pre class="mat">${fmtMatrix(num.cac_buoc[1].ma_tran_kkt)}</pre></div>`;
@@ -587,25 +642,162 @@ async function runLagrange() {
 
 // --- TAB 5: QP & BOAT-ISLAND ---
 let qpData = null, qpStep = 0, qpTimer = null;
-async function runBoatIsland(macDinh) {
-  document.getElementById('qpErr').textContent = '';
-  if (qpTimer) { clearInterval(qpTimer); qpTimer = null; }
+let boatRevision = 0;
+
+const coordinateNumber = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+
+function parseBoatPair(value, label) {
+  const tokens = value.trim().split(/(?:\s*,\s*|\s+)/);
+  if (tokens.length !== 2) {
+    throw new Error(`${label} cần đúng 2 tọa độ, ví dụ 6 4.`);
+  }
+  return tokens.map((token) => {
+    const parts = token.split('/');
+    if (parts.length > 2 || !parts.every((part) => coordinateNumber.test(part))) {
+      throw new Error(`${label} có tọa độ “${token}” sai định dạng. Dùng số như 6, 0.5 hoặc 1/2.`);
+    }
+    const [numerator, denominator = 1] = parts.map(Number);
+    if (denominator === 0) {
+      throw new Error(`${label} có phân số mẫu bằng 0.`);
+    }
+    const number = numerator / denominator;
+    if (![numerator, denominator, number].every(Number.isFinite)) {
+      throw new Error(`${label} cần tọa độ hữu hạn.`);
+    }
+    return number;
+  });
+}
+
+function parseBoatVertices(value) {
+  const rows = value.split(/\r?\n/).map((text, i) => [text, i + 1])
+    .filter(([text]) => text.trim());
+  const seen = new Map();
+  const vertices = rows.map(([row, line]) => {
+    const point = parseBoatPair(row, `Dòng ${line}`);
+    const key = point.join(',');
+    if (seen.has(key)) {
+      throw new Error(`Dòng ${line} trùng đỉnh với dòng ${seen.get(key)}.`);
+    }
+    seen.set(key, line);
+    return point;
+  });
+  if (vertices.length < 3) {
+    throw new Error('Nhập ít nhất 3 đỉnh, mỗi đỉnh trên một dòng.');
+  }
+
+  // Match the server's supporting-half-plane check in either boundary direction.
+  const doubleArea = vertices.reduce((sum, [x, y], i) => {
+    const [nextX, nextY] = vertices[(i + 1) % vertices.length];
+    return sum + x * nextY - y * nextX;
+  }, 0);
+  if (!Number.isFinite(doubleArea)) {
+    throw new Error('Tọa độ quá lớn để kiểm tra đa giác. Hãy thu nhỏ các giá trị tọa độ.');
+  }
+  if (Math.abs(doubleArea) <= 2e-12) {
+    throw new Error('Diện tích đa giác bằng hoặc gần 0. Kiểm tra các đỉnh thẳng hàng và thứ tự dọc đường biên.');
+  }
+  const orientation = Math.sign(doubleArea);
+  for (const [i, [x, y]] of vertices.entries()) {
+    const next = (i + 1) % vertices.length;
+    const [nextX, nextY] = vertices[next];
+    const length = Math.hypot(nextX - x, nextY - y);
+    if (length <= 1e-12) {
+      throw new Error(`Hai đỉnh ở dòng ${rows[i][1]} và ${rows[next][1]} quá gần nhau.`);
+    }
+    const nx = orientation * (nextY - y) / length;
+    const ny = -orientation * (nextX - x) / length;
+    const outside = vertices.findIndex(([px, py]) => nx * (px - x) + ny * (py - y) > 1e-8);
+    if (outside !== -1) {
+      throw new Error(`Đỉnh ở dòng ${rows[outside][1]} nằm phía ngoài miền theo cạnh nối dòng ${rows[i][1]} và ${rows[next][1]}. Hãy nhập các đỉnh của đa giác lồi theo thứ tự dọc đường biên.`);
+    }
+  }
+  return vertices;
+}
+
+const boatFields = {
+  boatA: (value) => parseBoatPair(value, 'Vị trí thuyền'),
+  boatPoly: parseBoatVertices,
+};
+
+function validateBoatField(id) {
+  const control = document.getElementById(id);
+  const message = document.getElementById(`${id}Error`);
   try {
-    const payload = macDinh ? { mac_dinh: true } : {
+    const values = boatFields[id](control.value);
+    control.removeAttribute('aria-invalid');
+    message.textContent = '';
+    return values;
+  } catch (error) {
+    control.setAttribute('aria-invalid', 'true');
+    if (message.textContent !== error.message) message.textContent = error.message;
+    return null;
+  }
+}
+
+function resetBoatResult(message) {
+  boatRevision++;
+  if (qpTimer) { clearInterval(qpTimer); qpTimer = null; }
+  qpData = null;
+  const canvas = document.getElementById('qpCanvas');
+  canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+  document.getElementById('btnQpPlay').textContent = '▶ Chạy PGD / FW';
+  document.getElementById('qpErr').textContent = '';
+  document.getElementById('qpOut').textContent = message;
+}
+
+function loadBoatExample() {
+  document.getElementById('boatA').value = '6 4';
+  document.getElementById('boatPoly').value = '1 1\n4 1\n4 3\n2 4';
+  Object.keys(boatFields).forEach(validateBoatField);
+  resetBoatResult('Đã nạp ví dụ. Chạy phép tính để tìm điểm gần nhất.');
+}
+
+for (const field of Object.keys(boatFields)) {
+  document.getElementById(field).addEventListener('input', () => {
+    validateBoatField(field);
+    resetBoatResult('Dữ liệu đã thay đổi. Chạy lại phép tính để xem kết quả.');
+  });
+}
+
+async function runBoatIsland() {
+  const position = validateBoatField('boatA');
+  const vertices = validateBoatField('boatPoly');
+  if (!position || !vertices) {
+    document.getElementById(position ? 'boatPoly' : 'boatA').focus();
+    return;
+  }
+  const error = document.getElementById('qpErr');
+  const output = document.getElementById('qpOut');
+  const button = document.getElementById('solveBoat');
+  resetBoatResult('Đang kiểm tra điều kiện và tìm nghiệm…');
+  const revision = boatRevision;
+  button.disabled = true;
+  try {
+    const payload = {
       mac_dinh: false,
-      vi_tri_thuyen: document.getElementById('boatA').value.trim().split(/[\s,]+/),
-      dinh_dao: document.getElementById('boatPoly').value.trim().split('\n').map(r => r.trim().split(/[\s,]+/))
+      vi_tri_thuyen: position,
+      dinh_dao: vertices
     };
-    qpData = await callApi('/api/boat_island', payload);
+    const data = await callApi('/api/boat_island', payload);
+    if (revision !== boatRevision) return;
+    qpData = data;
     qpStep = 0;
-    document.getElementById('qpOut').innerHTML = `
-      <div class="step-box"><b>Điểm cập bờ x*:</b> [${qpData.x_cap_bo.map(fmtNum).join(', ')}] |
-      <b>Khoảng cách d*:</b> ${fmtNum(qpData.khoang_cach)} |
-      <b>in_polytope:</b> ${qpData.nam_trong_da_dien} |
-      <b>PGD:</b> ${qpData.pgd_iters} bước | <b>Frank–Wolfe:</b> ${qpData.fw_iters} bước</div>`;
+    output.innerHTML = `
+      <div class="step-box"><b>Có, đây là bài toán lồi.</b> Hessian I xác định dương và
+      ${qpData.doi_chieu_loi.so_dinh} đỉnh tạo miền lồi, khác rỗng. Điểm gần nhất là duy nhất.</div>
+      <div class="step-box"><b>Điểm gần nhất x*:</b> [${qpData.x_cap_bo.map(fmtNum).join(', ')}]<br>
+      <b>Khoảng cách:</b> ${fmtNum(qpData.khoang_cach)}<br>
+      <b>Bộ giải:</b> ${qpData.solver_su_dung === 'cvxopt' ? 'CVXOPT' : 'SciPy'}<br>
+      <b>Số bước:</b> Gradient chiếu ${qpData.pgd_iters} · Frank–Wolfe ${qpData.fw_iters}</div>`;
     drawBoat(0);
-    toggleQpPlay();
-  } catch (e) { document.getElementById('qpErr').textContent = e.message; }
+  } catch (e) {
+    if (revision === boatRevision) {
+      output.textContent = 'Chưa có kết quả cho dữ liệu này.';
+      error.textContent = e.message;
+    }
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function drawBoat(step) {

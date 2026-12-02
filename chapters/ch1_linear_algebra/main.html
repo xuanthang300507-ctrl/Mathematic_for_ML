@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chương 1 · Ma trận và định thức</title>
+  <link rel="stylesheet" href="/assets/learning.css">
+  <link rel="stylesheet" href="/assets/lesson-formulas.css">
+  <script src="/assets/math-view.js" defer></script>
+  <script src="/assets/lesson-formulas.js" defer></script>
+  <script src="view.js" defer></script>
+</head>
+<body class="learning-page" data-lesson-chapter="1">
+  <main class="lesson">
+    <header class="lesson-header">
+      <h1>Ma trận và định thức</h1>
+      <p>Kiểm tra kích thước và tính chất của ma trận trước khi thực hiện phép tính.</p>
+    </header>
+
+    <div class="lesson-workspace">
+      <section class="lesson-panel lesson-input" aria-labelledby="input-heading">
+        <h2 id="input-heading">Dữ liệu</h2>
+        <form id="matrix-form" novalidate>
+          <label class="field" for="operation">
+            Phép tính
+            <select id="operation">
+              <option value="multiply">Nhân hai ma trận</option>
+              <option value="inverse">Tìm nghịch đảo</option>
+              <option value="determinant">Tính định thức</option>
+              <option value="recognize">Nhận dạng ma trận</option>
+            </select>
+          </label>
+          <p id="matrix-help" class="guide">Mỗi hàng viết trên một dòng, các số cách nhau bằng dấu cách. Có thể nhập 0.5 hoặc 1/2. Tối đa 12 hàng và 12 cột.</p>
+          <div class="lesson-fields">
+            <label class="field" for="matrix-a">
+              <span id="matrix-a-label">Ma trận A</span>
+              <textarea id="matrix-a" rows="4" spellcheck="false" aria-describedby="matrix-help matrix-a-error" required></textarea>
+              <span id="matrix-a-error" class="field-error" aria-live="polite"></span>
+            </label>
+            <label class="field" for="matrix-b" id="matrix-b-field" hidden>
+              <span id="matrix-b-label">Ma trận B</span>
+              <textarea id="matrix-b" rows="4" spellcheck="false" aria-describedby="matrix-help matrix-b-error" disabled></textarea>
+              <span id="matrix-b-error" class="field-error" aria-live="polite"></span>
+            </label>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <div class="lesson-actions">
+            <button class="primary" type="submit">Kiểm tra và tính</button>
+            <button class="secondary" type="button" id="load-example">Nạp mẫu</button>
+            <button class="secondary" type="button" id="load-edge">Thử mẫu khác</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="lesson-panel lesson-result" aria-labelledby="result-heading">
+        <h2 id="result-heading">Điều kiện và kết quả</h2>
+        <div class="lesson-condition">
+          <h3 id="exercise-question"></h3>
+          <div id="exercise-formula"></div>
+          <ul id="exercise-conditions"></ul>
+        </div>
+        <div id="matrix-result" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="application/json" id="exercise-data">
+    {
+      "multiply": {
+        "question": "Khi nào tính được tích AB?",
+        "conditions": [
+          "Số cột của A phải bằng số hàng của B.",
+          "Tích AB lấy số hàng từ A và số cột từ B."
+        ],
+        "a": [[1, 2, 3], [4, 5, 6]],
+        "b": [[7, 8], [9, 10], [11, 12]],
+        "edge": {"a": [[1, 2, 3], [4, 5, 6]], "b": [[7, 8], [9, 10]]},
+        "edgeLabel": "Thử lệch kích thước"
+      },
+      "inverse": {
+        "question": "Ma trận A có khả nghịch không?",
+        "conditions": [
+          "A phải vuông và có hạng bằng số cột.",
+          "Gauss–Jordan tìm pivot khi khử hàng. Có thể kiểm tra nghịch đảo bằng tích AA⁻¹."
+        ],
+        "a": [[2, 1], [1, 2]],
+        "edge": {"a": [[1, 2], [2, 4]]},
+        "edgeLabel": "Thử ma trận suy biến"
+      },
+      "determinant": {
+        "question": "A có định thức không?",
+        "conditions": [
+          "A phải vuông. Một lần đổi chỗ hai hàng đổi dấu định thức.",
+          "Có thể đối chiếu phép khử với khai triển Laplace khi A có cấp không quá 8."
+        ],
+        "a": [[0, 2], [3, 1]],
+        "edge": {"a": [[1, 2, 3], [4, 5, 6]]},
+        "edgeLabel": "Thử ma trận chữ nhật"
+      },
+      "recognize": {
+        "question": "A có dạng bậc thang, đối xứng hay tam giác?",
+        "conditions": [
+          "Ở dạng bậc thang, các hàng toàn 0 nằm dưới cùng và các pivot dịch sang phải khi đi xuống.",
+          "Với ma trận vuông, A đối xứng nếu A = Aᵀ. Kiểm tra các vùng trên và dưới đường chéo để nhận dạng tam giác."
+        ],
+        "a": [[2, 1], [0, 3]],
+        "edge": {"a": [[0, 0], [1, 2], [0, 3]]},
+        "edgeLabel": "Thử hàng 0 ở trên"
+      }
+    }
+  </script>
+</body>
+</html>

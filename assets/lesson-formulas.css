@@ -1,0 +1,23 @@
+.formula-card {
+  min-width: 0;
+  margin: 13px 0;
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #f4f8f5;
+  border: 1px solid #dbe9df;
+}
+.formula-card h3 {
+  margin: 0 0 7px;
+  color: #075e50;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.formula-expression {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px 0 6px;
+  color: #173c33;
+}
+.formula-expression math { font-size: 1.065rem; }
+.formula-card p { margin: 4px 0 0; color: #455d56; font-size: .86rem; line-height: 1.45; }

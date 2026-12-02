@@ -52,8 +52,10 @@ def test_chieu_diem_khop_vi_du_tay():
     assert '"bai_toan": "chieu_diem_len_da_dien"' in json.dumps(kq2, ensure_ascii=False)
 
 
-def test_solve_qp_nhanh_cvxopt_du_phong_scipy():
-    """Nhánh solver='cvxopt' của solve_qp chạy được (tự dự phòng scipy nếu thiếu cvxopt)."""
+def test_solve_qp_nhanh_cvxopt_du_phong_scipy() -> None:
+    """Đối chiếu tính khả thi và mục tiêu của QP có biến suy biến trên biên."""
+    from importlib.util import find_spec
+
     kq = solve_qp(
         P=np.eye(2),
         q=np.array([-3.0, -1.0]),
@@ -62,7 +64,10 @@ def test_solve_qp_nhanh_cvxopt_du_phong_scipy():
         solver="cvxopt",
     )
     assert kq["thanh_cong"] is True
-    assert np.allclose(kq["x"], [1.0, 1.0], atol=1e-6)
+    assert kq["kiem_tra_kha_thi"]["kha_thi"] is True
+    assert kq["solver_su_dung"] == ("cvxopt" if find_spec("cvxopt") else "scipy_du_phong")
+    # Tại (1, 1), mục tiêu bằng -3 và đạo hàm theo biến thứ hai bằng 0.
+    assert abs(kq["gia_tri_toi_uu"] - (-3.0)) <= 1e-6
 
 
 def test_projected_gradient_descent_khop_qp():

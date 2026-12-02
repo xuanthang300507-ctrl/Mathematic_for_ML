@@ -2,7 +2,18 @@
 
 Chương này cài đặt thống kê mẫu, khoảng tin cậy, hồi quy bình phương tối thiểu (OLS), ước lượng hợp lý cực đại (MLE) và ước lượng hậu nghiệm cực đại (MAP). Các bài thực nghiệm gồm đo độ phủ và độ chệch trên dữ liệu mô phỏng, ước lượng thu nhập từ bảng khoảng và đối chiếu hồi quy Gaussian MLE/MAP.
 
+## Thực hành tay
+
+- [Notebook mẫu](thuc_hanh_chuong_6.ipynb) có các ô thực hành trống để tự làm lại.
+- [Hướng dẫn tính tay](xemthem/HuongDan.md) có dữ liệu mẫu, công thức và từng bước tính để đối chiếu.
+
 ## Mở giao diện thực hành
+
+Để học cùng Chương 1, 2, 3 và 5, dùng [giao diện chung](../../README.md#chạy-giao-diện-chung) rồi chọn Chương 6. Mỗi phương pháp có câu hỏi, giả định, điều kiện nhập liệu và cách đọc kết quả.
+
+- **Khoảng tin cậy** cập nhật đồ thị khi đổi giữa hai phía, cận dưới và cận trên. Dấu hình thoi chỉ ước lượng điểm, dấu tròn rỗng chỉ giới hạn miền tham số và mũi tên chỉ phía kéo dài vô hạn.
+- **Thống kê mẫu** có biểu đồ tròn cạnh bảng phân bố. Khi có nhiều nhóm, biểu đồ gộp các nhóm nhỏ để dễ đọc. Bảng vẫn có đủ các nhóm.
+- **Thực nghiệm độ phủ** có biểu đồ thanh trên cùng thang 0–100% và vạch chỉ mức tin cậy danh định.
 
 Từ thư mục gốc dự án, chạy máy chủ bằng môi trường Python đã cài các thư viện của chương.
 
@@ -21,7 +32,6 @@ Mở [giao diện Chương 6](http://127.0.0.1:8001/main.html) để nhập dữ
 | [analysis.md](analysis.md) | Phân tích kết quả và trả lời câu hỏi phản biện |
 | [prompts.md](prompts.md) | Các prompt tiêu biểu theo yêu cầu nộp bài |
 | [docs/PROMPT_LOG.md](docs/PROMPT_LOG.md) | Nhật ký prompt riêng của Chương 6 |
-| [thuc_hanh_chuong_6.ipynb](thuc_hanh_chuong_6.ipynb) | Notebook thực hành của người làm bài |
 | [experiments.py](experiments.py) và [verify_results.py](verify_results.py) | Chạy mô phỏng, tạo hình và đối chiếu kết quả |
 | [test_report.md](test_report.md), [issues.md](issues.md) và [evidence/](evidence/) | Báo cáo kiểm thử, lỗi và cách sửa, cùng kết quả gốc |
 
@@ -37,7 +47,7 @@ python -m venv .venv
 .venv/Scripts/python.exe -m pytest chapters/ch6_estimation/tests -q
 ~~~
 
-Với môi trường tạo bằng uv, cài bằng `uv pip install --python .venv/Scripts/python.exe -r requirements.txt`. Để thực hành, mở [notebook](thuc_hanh_chuong_6.ipynb) và chọn kernel Python từ môi trường ở gốc dự án.
+Với môi trường tạo bằng uv, cài bằng `uv pip install --python .venv/Scripts/python.exe -r requirements.txt`. Khi mở notebook, chọn kernel Python từ môi trường ở gốc dự án.
 
 ## Chạy thí nghiệm và đối chiếu kết quả
 
