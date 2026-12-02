@@ -8,14 +8,20 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import time
 from pathlib import Path
+from tempfile import gettempdir
 from typing import Any
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-LOG_DIR = ROOT / "logs"
+LOG_DIR = (
+    Path(gettempdir()) / "mathematic-for-ml-logs"
+    if os.environ.get("VERCEL") == "1"
+    else ROOT / "logs"
+)
 _CONFIGURED = False
 
 

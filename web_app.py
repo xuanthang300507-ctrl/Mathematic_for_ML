@@ -45,6 +45,8 @@ PUBLIC_FILES.update({
         ROOT / "chapters" / ESTIMATION / "evidence/review_2026_11_23/results.json",
 })
 LOGGER = logging.getLogger(__name__)
+MAX_REQUEST_BYTES = 65536
+JSON_MEDIA_TYPE = "application/json; charset=utf-8"
 
 
 def calculation_for(chapter: str, endpoint: str) -> Callable[[dict], dict] | None:
@@ -59,6 +61,45 @@ def calculation_for(chapter: str, endpoint: str) -> Callable[[dict], dict] | Non
     return None
 
 
+def api_response(path: str, body: bytes) -> tuple[int, bytes]:
+    """Dispatch a calculation for the local server or the Flask entrypoint."""
+    def reply(status: int, data: dict) -> tuple[int, bytes]:
+        return status, json.dumps(data, ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+    parts = path.split("/", 3)
+    missing = {"error": "Phép tính này không tồn tại."}
+    if len(parts) != 4 or parts[1] != "chapters" or not parts[3].startswith("api/"):
+        return reply(404, missing)
+    chapter, endpoint = parts[2], "/" + parts[3]
+    try:
+        calculate = calculation_for(chapter, endpoint)
+        if calculate is None:
+            return reply(404, missing)
+        if not 0 < len(body) <= MAX_REQUEST_BYTES:
+            raise ValueError("Dữ liệu phải có nội dung và tối đa 64 KiB.")
+        data = json.loads(body)
+        if not isinstance(data, dict):
+            raise ValueError("Dữ liệu phép tính phải là một tập các trường.")
+        with np.errstate(over="raise", invalid="raise"):
+            result = calculate(data)
+        return reply(200, result)
+    except NotImplementedError:
+        return reply(404, missing)
+    except (ValueError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError) as exc:
+        return reply(400, {"error": str(exc)})
+    except Exception:
+        LOGGER.exception("Lỗi API khi tính %s%s", chapter, endpoint)
+        return reply(500, {"error": "Máy chủ gặp lỗi khi thực hiện phép tính."})
+
+
+def public_media_type(resource: Path) -> str:
+    """Return the same MIME type for a public file in both servers."""
+    if resource.suffix == ".js":
+        return "text/javascript"
+    media_type, _ = mimetypes.guess_type(resource.name)
+    return media_type or "application/octet-stream"
+
+
 class DashboardHandler(BaseHTTPRequestHandler):
     def reply(self, status: int, media_type: str, body: bytes) -> None:
         self.send_response(status)
@@ -68,12 +109,6 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(body)
-
-    def reply_json(self, status: int, data: dict) -> None:
-        self.reply(
-            status, "application/json; charset=utf-8",
-            json.dumps(data, ensure_ascii=False, allow_nan=False).encode("utf-8"),
-        )
 
     def do_GET(self) -> None:
         path = urlsplit(self.path).path
@@ -86,40 +121,18 @@ class DashboardHandler(BaseHTTPRequestHandler):
         except FileNotFoundError:
             self.send_error(404)
             return
-        media_type, _ = mimetypes.guess_type(resource.name)
-        if resource.suffix == ".js":
-            media_type = "text/javascript"
-        self.reply(200, (media_type or "application/octet-stream") + "; charset=utf-8", body)
+        self.reply(200, public_media_type(resource) + "; charset=utf-8", body)
 
     do_HEAD = do_GET
 
     def do_POST(self) -> None:
-        parts = urlsplit(self.path).path.split("/", 3)
-        if len(parts) != 4 or parts[1] != "chapters" or not parts[3].startswith("api/"):
-            self.reply_json(404, {"error": "Phép tính này không tồn tại."})
-            return
-        chapter, endpoint = parts[2], "/" + parts[3]
         try:
-            calculate = calculation_for(chapter, endpoint)
-            if calculate is None:
-                self.reply_json(404, {"error": "Phép tính này không tồn tại."})
-                return
             size = int(self.headers.get("Content-Length", "0"))
-            if not 0 < size <= 65536:
-                raise ValueError("Dữ liệu phải có nội dung và tối đa 64 KiB.")
-            data = json.loads(self.rfile.read(size))
-            if not isinstance(data, dict):
-                raise ValueError("Dữ liệu phép tính phải là một tập các trường.")
-            with np.errstate(over="raise", invalid="raise"):
-                result = calculate(data)
-            self.reply_json(200, result)
-        except NotImplementedError:
-            self.reply_json(404, {"error": "Phép tính này không tồn tại."})
-        except (ValueError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError) as exc:
-            self.reply_json(400, {"error": str(exc)})
-        except Exception:
-            LOGGER.exception("Lỗi API khi tính %s%s", chapter, endpoint)
-            self.reply_json(500, {"error": "Máy chủ gặp lỗi khi thực hiện phép tính."})
+        except ValueError:
+            size = 0
+        body = self.rfile.read(size) if 0 < size <= MAX_REQUEST_BYTES else b""
+        status, result = api_response(urlsplit(self.path).path, body)
+        self.reply(status, JSON_MEDIA_TYPE, result)
 
 
 def main() -> None:

@@ -8,13 +8,19 @@ from urllib.request import Request, urlopen
 
 import numpy as np
 import pytest
+from werkzeug.serving import make_server
 
+from app import app
 from web_app import DashboardHandler
 
 
-@pytest.fixture(scope="module")
-def dashboard():
-    with ThreadingHTTPServer(("127.0.0.1", 0), DashboardHandler) as server:
+@pytest.fixture(scope="module", params=("local", "flask"))
+def dashboard(request):
+    if request.param == "local":
+        server = ThreadingHTTPServer(("127.0.0.1", 0), DashboardHandler)
+    else:
+        server = make_server("127.0.0.1", 0, app)
+    with server:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:

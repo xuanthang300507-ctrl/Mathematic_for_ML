@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "functions": {
+    "app.py": {
+      "includeFiles": "{index.html,assets/**,chapters/**/*.py,chapters/*/main.html,chapters/*/view.js,chapters/ch6_estimation/lab.js,chapters/ch5_optimization/report/results.json,chapters/ch6_estimation/evidence/review_2026_11_23/results.json}"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+.venv/
+.uv-cache/
+.pytest_cache/
+**/__pycache__/
+**/.mpl-cache/
+**/matplotlib_cache/
+**/benchmarks/
+**/tests/
+**/logs/
+**/*.ipynb
+**/*.md
+**/user_request.txt
+integration/
