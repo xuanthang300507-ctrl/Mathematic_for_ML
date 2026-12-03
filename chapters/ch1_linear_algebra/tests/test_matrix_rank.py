@@ -12,7 +12,7 @@ from typing import Callable
 import numpy as np
 import pytest
 
-from chapters.ch1_linear_algebra.src.matrix_rank import matrix_rank_raw as matrix_rank
+from chapters.ch1_linear_algebra.src.matrix_rank import matrix_rank
 
 
 rank_module = importlib.import_module(

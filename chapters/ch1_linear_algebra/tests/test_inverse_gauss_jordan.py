@@ -14,7 +14,7 @@ import numpy as np
 import pytest
 
 from chapters.ch1_linear_algebra.src.inverse_gauss_jordan import (
-    inverse_gauss_jordan_raw as inverse_gauss_jordan,
+    inverse_gauss_jordan,
 )
 
 

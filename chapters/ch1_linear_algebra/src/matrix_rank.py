@@ -135,7 +135,7 @@ def _count_nonzero_rows(
     return count
 
 
-def matrix_rank_raw(A: NDArray[np.generic]) -> int:
+def matrix_rank(A: NDArray[np.generic]) -> int:
     """Return the rank from row-echelon reduction followed by row counting.
 
     Parameters
@@ -235,19 +235,3 @@ def matrix_rank_raw(A: NDArray[np.generic]) -> int:
     if rank != pivots or not 0 <= rank <= min(rows, columns):
         raise ArithmeticError("Final row and pivot counts are inconsistent.")
     return rank
-
-
-def matrix_rank(A: NDArray[np.generic]) -> int:
-    """Return exact rank for integers and scale-aware numerical rank otherwise.
-
-    The original zero-comparison process remains available explicitly as
-    matrix_rank_raw for teaching and reproducing historical experiments.
-    Floating numerical rank uses eps * max(shape) after global scaling;
-    it is not a certificate of exact algebraic rank near that threshold.
-    """
-    from .numerical import numerical_rank, validate_matrix
-
-    validate_matrix(A)
-    if A.dtype.kind in "iu":
-        return matrix_rank_raw(A)
-    return numerical_rank(A)

@@ -45,10 +45,6 @@ def _multiply(a: Matrix, data: dict[str, Any]) -> Result:
     }
 
 
-def _numerical_rank(a: Matrix) -> int:
-    return matrix_rank(a)
-
-
 def _inverse(a: Matrix, _data: dict[str, Any]) -> Result:
     square = a.shape[0] == a.shape[1]
     checks = [entry("A là ma trận vuông", square)]
@@ -56,71 +52,23 @@ def _inverse(a: Matrix, _data: dict[str, Any]) -> Result:
         return {"answer": "A không có nghịch đảo hai phía vì số hàng và số cột khác nhau.",
                 "checks": checks}
 
-    exact = a.dtype.kind in "iu"
-    rank = matrix_rank(a) if exact else _numerical_rank(a)
-    checks.append(entry("Hạng của A" if exact else "Hạng số của A", rank))
+    rank = matrix_rank(a)
+    checks.append(entry("Hạng của A", rank))
     checks.append(entry("Hạng bằng số cột", rank == a.shape[1]))
-    notes = [] if exact else [
-        "Hạng số dùng khử hàng với ngưỡng tương đối theo độ lớn dữ liệu; "
-        "không phải chứng nhận hạng đại số chính xác."
-    ]
-    if rank < a.shape[1]:
-        return {
-            "answer": (
-                "A không khả nghịch vì hạng nhỏ hơn số cột." if exact else
-                "Không tìm được nghịch đảo ở độ chính xác hiện tại: "
-                "hạng số nhỏ hơn số cột."
-            ),
-            "checks": checks,
-            "notes": notes,
-        }
     try:
         inverse = inverse_gauss_jordan(a)
     except np.linalg.LinAlgError:
         return {
             "answer": "Không tìm được nghịch đảo. Gauss–Jordan gặp cột thiếu pivot khác 0.",
             "checks": checks,
-            "notes": notes + ["Với dữ liệu thập phân, kết luận phản ánh độ chính xác của phép tính số."],
+            "notes": ["Với dữ liệu thập phân, kết luận phản ánh độ chính xác của phép tính số."],
         }
-    a_values = a.astype(float)
-    inverse_values = inverse.astype(float)
-    if not np.isfinite(inverse_values).all():
-        return {
-            "answer": "Chưa xác nhận được nghịch đảo: kết quả vượt độ chính xác tính toán.",
-            "checks": checks,
-            "notes": notes,
-        }
-    identity = np.eye(a.shape[0])
-    with np.errstate(over="raise", invalid="raise"):
-        residual = float(np.max(np.abs(a_values @ inverse_values - identity)))
-        right_residual = float(np.max(np.abs(inverse_values @ a_values - identity)))
-    residuals = [
-        entry("Sai lệch lớn nhất của AA⁻¹ so với I", residual),
-        entry("Sai lệch lớn nhất của A⁻¹A so với I", right_residual),
-    ]
-    verified = max(residual, right_residual) <= 100 * np.finfo(float).eps * a.shape[0]
-    checks.append(entry("Cả hai tích kiểm tra gần ma trận đơn vị", verified))
-    if not verified:
-        return {
-            "answer": "Chưa xác nhận được nghịch đảo: sai lệch kiểm tra vượt ngưỡng cho phép.",
-            "checks": checks,
-            "results": residuals,
-            "notes": notes + ["Không dùng ma trận ứng viên khi một trong hai tích kiểm tra chưa gần I."],
-        }
-    a_scale = float(np.max(np.abs(a_values)))
-    inverse_scale = float(np.max(np.abs(inverse_values)))
-    log_condition = (
-        np.log(a_scale) + np.log(inverse_scale)
-        + np.log(np.max(np.sum(np.abs(a_values / a_scale), axis=1)))
-        + np.log(np.max(np.sum(np.abs(inverse_values / inverse_scale), axis=1)))
-    )
-    if log_condition > -0.5 * np.log(np.finfo(float).eps):
-        notes.append("A kém điều kiện: sai lệch kiểm tra nhỏ vẫn không bảo đảm nghiệm ít nhạy với dữ liệu.")
+    residual = float(np.max(np.abs(a.astype(float) @ inverse.astype(float) - np.eye(a.shape[0]))))
     return {
         "answer": "Tính được ma trận nghịch đảo bằng Gauss–Jordan.",
         "checks": checks,
-        "results": [entry("A⁻¹", inverse), *residuals],
-        "notes": notes + ["Sai lệch càng nhỏ thì tích kiểm tra càng gần ma trận đơn vị."],
+        "results": [entry("A⁻¹", inverse), entry("Sai lệch lớn nhất của AA⁻¹ so với I", residual)],
+        "notes": ["Sai lệch càng nhỏ thì tích kiểm tra càng gần ma trận đơn vị."],
     }
 
 

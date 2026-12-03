@@ -1,21 +1,35 @@
-# Phân tích Chương 1
+# Phân tích thuật toán — Chương 1: Ma trận và định thức
 
-## Thuật toán và hai bài tập
+## 1. Chi phí Laplace và khử Gauss
 
-Chương 1 tự cài phép toán ma trận, sáu dạng nhận biết, hai phương pháp định thức, hạng và hai phương pháp nghịch đảo. Bài EX01 dùng ma trận khối 4×4 có det=m−1: hạng giảm từ 4 xuống 3 tại m=1; nghịch đảo tại m=2 khớp tính tay và SymPy. Bài EX02 lập phương trình chuẩn trên 5 điểm tổng hợp, dùng chuyển vị, nhân và Gauss–Jordan của chương: hệ số chặn 1.06, hệ số góc 1.97, SSE=0.091, khớp lstsq. X hạng cột đầy đủ là điều kiện để nghịch đảo XᵀX tồn tại.
+Laplace tạo n nhánh cấp n−1, đệ quy đến cấp 2: T(n)=nT(n−1)+O(n³), kể cả sao chép minor, nên có chi phí O(n!). Cây đệ quy khiến phương pháp không phù hợp khi n lớn; F12 giới hạn n≤8. Test `test_determinant_laplace.py::test_minor_tree_order_ownership_and_zero_coefficient` kiểm tra cây minor. Khử Gauss có O(n³) phép cập nhật, giả định chi phí vô hướng hằng số.
 
-## Chi phí và số đo
+BM01 dùng chung ma trận float64/cấp theo Oracle §11.1; mỗi hàm có một warm-up, năm lần đo perf_counter, luân phiên thứ tự. Timer gồm kiểm tra/cấp phát nội bộ, loại chuẩn bị dữ liệu. Đối chiếu định thức n! độc lập. Trung vị (ms):
 
-Laplace có truy hồi T(n)=nT(n−1)+O(n³), tăng theo O(n!); khử có O(n³) phép vô hướng. Đợt đo 03/12/2026 dùng cùng một ma trận float64 mỗi cấp 2–7, một warm-up và 5 lần đo/hàm/cấp; 60 mẫu đo, 12 preflight và 12 warm-up đều hoàn tất. Ở n=7, trung vị Laplace 6.6460 ms, khử 0.2002 ms, tỷ số khoảng 33.20. Đây là số đo một họ ma trận và một máy, không chứng minh tốc độ phổ quát. Cấp 2 chưa đủ độ phân giải theo ngưỡng giao thức nên không dùng tỷ số để kết luận.
+| n | Laplace | Gauss |
+|---:|---:|---:|
+| 2 | 0,0156001 | 0,0445999 |
+| 4 | 0,1050 | 0,1617 |
+| 5 | 0,4537 | 0,2691 |
+| 7 | 15,9618 | 0,4502 |
 
-## Pivot và sai số số học
+Ở n=7, tỷ số trung vị khoảng 35,45; min–max lần lượt 15,2376–30,9305 và 0,4178–0,8351 ms. Gauss nhanh hơn ở n=5–7 trong lần đo này. Môi trường: Windows 11 build 26200, Python 3.12.7, NumPy 2.1.3. Chỉ năm mẫu/hàm/cấp, một họ ma trận; không suy độ phức tạp/tốc độ phổ quát. Xem đủ n=2–7 trong `summary.csv`, đối chiếu `raw.csv`, `metadata.json`, `report.md` tại `benchmarks/results/20261126T081517077717+0700_ea89acd8/`.
 
-Chọn phần tử có độ lớn lớn nhất trong phần cột còn lại giúp hệ số khử không vượt 1 về độ lớn trong số học chính xác, hạn chế khuếch đại sai số. Pivot bằng 0 có thể cần đổi hàng; nếu không có pivot phù hợp thì dừng trước chia. Partial pivoting không khắc phục mọi ma trận kém điều kiện. Hạng số dùng eps nhân kích thước sau chuẩn hóa; không đồng nhất với hạng đại số. Ma trận [[0.5,0.5],[24.5,24.5]] có hạng 1 nhưng quy trình float cũ từng sinh pivot giả và dư nghịch đảo 1.28125.
+## 2. Ý nghĩa của partial pivoting
 
-## Sửa lỗi và kiểm chứng
+F13/F14/F15 chọn pivot có độ lớn lớn nhất trong phần cột đang hoạt động. Vì |aᵢⱼ|≤|pivot|, hệ số factor=aᵢⱼ/pivot thỏa |factor|≤1 trong số học chính xác. Tránh mẫu số nhỏ khi có ứng viên lớn hơn giúp hạn chế khuếch đại sai số. Partial pivoting không loại bỏ triệt tiêu, tăng trưởng phần tử hoặc tính kém điều kiện, nên không bảo đảm chính xác tuyệt đối.
 
-API mặc định hiện chặn pivot giả, kiểm tra hai tích nghịch đảo và còn kiểm tra dư hữu tỉ trên chính các số máy đã lưu, tránh phép nhân lớn triệt tiêu thành dư 0 giả. Quy trình cũ, comment và test quá trình được giữ rõ dưới tên raw để làm bằng chứng; bộ test API mặc định được tách riêng, không xóa ca chỉ ra lỗi. Lần chạy cuối có 2281 test chương đạt và 11 test tích hợp Chương 6 đạt. Oracle gồm tính tay, SymPy, NumPy, bất biến đầu vào, đổi hàng, thực/phức và nhiều thang đo; test đạt vẫn không chứng minh đúng trên mọi số máy.
+Dẫn chứng trong `tests/test_*.py` tương ứng: F13 có `test_elimination_process_swap_count_and_intermediate_types`; F15 có `test_actual_two_phase_order_both_blocks_and_scalar_types`. F14 có `test_matrix_rank.py::test_rounding_can_create_a_false_pivot_without_algebraic_rank_change`: [[1,1],[49,49]] có hạng chính xác 1 nhưng dư lượng float64 2⁻⁵³ tạo pivot giả, trả hạng 2.
 
-## Hạn chế và phản tư
+## 3. Xử lý pivot bằng 0
 
-Laplace/phụ hợp bị giới hạn cấp 8; số nguyên/Fraction có chi phí phụ thuộc độ dài bit. Phương trình chuẩn làm vấn đề điều kiện nặng hơn, nên ví dụ hồi quy mang mục đích học thuật. Thí nghiệm delta tiến về 0 được lưu trong results.json để thấy quyết định số học và dư thay đổi. Lượt sửa AI đầu chỉ chặn thông báo UI, chưa sửa lõi; bài học là phải kiểm trực tiếp hàm công khai và kiểm chứng độc lập. Nhật ký thật đã khôi phục nhưng thiếu định danh mô hình chính xác, không được bịa bổ sung. Người phụ trách cần tự giải thích lại công thức, mã và giới hạn trước khi vấn đáp; tài liệu này không tự chứng nhận bước hiểu mã.
+- F13, `src/determinant_elimination.py`: thiếu ứng viên pivot trả định thức 0; đổi hàng thì cập nhật dấu.
+- F14, `src/matrix_rank.py`: cột thiếu pivot thì giữ hàng trụ, xét cột tiếp theo.
+- F15, `src/inverse_gauss_jordan.py`: tìm pivot trước chia; thiếu thì báo `np.linalg.LinAlgError`. Test: `test_pres06_failure_after_work_does_not_start_backward`.
+- F16, `src/inverse_adjugate.py`: gọi F12; định thức bằng 0 thì báo `np.linalg.LinAlgError` trước chia. Test: `test_pres06_determinant_zero_exits_before_cofactors_or_division`.
+
+Input nguyên dùng Fraction trong F13–F15; F12/F16 tính định thức bằng Python int, F16 trả phân số chính xác. Float/complex so sánh đúng bằng 0; làm tròn/underflow có thể tạo/mất pivot, không chứng nhận suy biến đại số. Các hàm kiểm tra input hữu hạn và bảo toàn input.
+
+## 4. Kết luận và giới hạn
+
+Laplace/phụ hợp hữu ích ở cấp nhỏ; khử phù hợp hơn về chi phí. `PROMPT_LOG.md` lưu kết quả chạy F12–F15. Theo người dùng, F16 từng có kết quả kiểm thử độc lập trên các file được cung cấp; repository hiện tại chưa lưu đầy đủ bằng chứng, hash và môi trường để xác minh phiên bản hiện tại. Sinh viên chưa xác nhận nghiệm thu F16. Lượt này không chạy lại test/benchmark. Test đã viết/đã chạy khác nghiệm thu và không chứng minh đúng trên mọi dữ liệu chấm động. Bước 5 thuộc sinh viên.
