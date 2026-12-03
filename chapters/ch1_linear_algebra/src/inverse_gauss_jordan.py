@@ -157,7 +157,7 @@ def _invert(
     return inverse
 
 
-def inverse_gauss_jordan(A: NDArray[np.generic]) -> NDArray[np.generic]:
+def inverse_gauss_jordan_raw(A: NDArray[np.generic]) -> NDArray[np.generic]:
     """Invert A using two-stage Gauss-Jordan on independent [A | I] storage.
 
     Parameters
@@ -240,3 +240,20 @@ def inverse_gauss_jordan(A: NDArray[np.generic]) -> NDArray[np.generic]:
     with np.errstate(over="raise", invalid="raise", divide="raise",
                      under="warn"):
         return _invert(A, working_dtype, False)
+
+
+def inverse_gauss_jordan(A: NDArray[np.generic]) -> NDArray[np.generic]:
+    """Return an exact integer inverse or a verified floating-point inverse.
+
+    Integer inputs retain Fraction outputs. Float/complex inputs use
+    scaled two-stage Gauss-Jordan, relative pivot checks and both product
+    residuals. Numerical rejection raises LinAlgError, arithmetic failure
+    raises FloatingPointError. The historical process and its unchanged
+    explanation remain explicitly available as inverse_gauss_jordan_raw.
+    """
+    from .numerical import numerical_inverse, validate_matrix
+
+    validate_matrix(A, square=True)
+    if A.dtype.kind in "iu":
+        return inverse_gauss_jordan_raw(A)
+    return numerical_inverse(A)

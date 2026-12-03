@@ -1,5 +1,12 @@
 # Oracle Test Cases – Chapter 1
 
+> Cập nhật hiện hành 03/12/2026: dữ liệu và đáp án toán học bên dưới được giữ để truy vết, đặc biệt nguyên trạng BM-01–BM-06 và A7/L7 phục vụ benchmark. Các trạng thái “chờ”, “chưa triển khai” ở phần thiết kế cũ là lịch sử; giao diện đang dùng theo [spec.md](spec.md), kết quả thực thi theo [SUBMISSION_STATUS.md](SUBMISSION_STATUS.md). Bản nguyên gốc ở [evidence/history/oracle_test_cases_before_completion.md](evidence/history/oracle_test_cases_before_completion.md).
+>
+> Ánh xạ hiện hành: OP-01–OP-20 → năm suite phép toán; REC-01–REC-16 → sáu suite nhận dạng; DET-01–DET-14 → hai suite định thức; RNK-01–RNK-09 → suite quy trình raw và test_numerical_public.py; INV-01–INV-11 → suite raw, API tích hợp, test_numerical_public.py và test_view_api_inverse.py. EX01/EX02 và bài mẫu được kiểm tại test_exercises.py. Đối chiếu thư viện không thay thuật toán tự cài.
+>
+> Quyết định đã chốt: không nhận kích thước 0; không ép float 1.0 thành số mũ int; nhận k=0, từ chối k âm; các dạng vuông từ chối chữ nhật; nhận dạng so đúng với 0; hạng/nghịch đảo float mặc định dùng ngưỡng có scale, còn `_raw` giữ so đúng với 0 để phân tích. Không đồng nhất hạng số với hạng đại số. Các kiểm thử quy trình raw không thay kiểm chứng API mặc định mới.
+
+
 ## 1. Mục đích và phạm vi
 
 Tài liệu xác lập oracle cho Bước 2 của Chương 1, gồm phép toán ma trận, nhận dạng sáu dạng ma trận, định thức theo hai phương pháp, hạng qua bậc thang và nghịch đảo theo hai phương pháp. Mỗi ca có dữ liệu cụ thể, đáp án toán học, cơ sở tính và lỗi cần phát hiện.

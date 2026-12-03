@@ -1,5 +1,8 @@
 # Hai prompt tiêu biểu — Chương 1: Ma trận và định thức
 
+> Bổ sung ngày 03/12/2026: log gốc và attachment F15 đã được khôi phục trong [evidence/history](evidence/history/recovery_manifest.json). Phần trích tuyển chọn dưới đây giữ nguyên ý nghĩa lịch sử; các dòng mô tả nguồn chưa đóng gói được hiểu tại thời điểm 26/11. Xem [PROMPT_LOG.md](PROMPT_LOG.md) để biết bằng chứng đã khôi phục và lượt sửa mới.
+
+
 Ngày tuyển chọn: 26/11/2026 (Asia/Bangkok). Công cụ trong các lượt gốc: Codex; định danh phiên bản mô hình chính xác: **MISSING**, không suy đoán.
 
 ## 1. Phạm vi và quy ước bằng chứng
@@ -67,7 +70,7 @@ Thuật toán tạo `[A | I]`, chọn pivot, **khử xuôi rồi khử ngược/
 **Kết quả thực tế: 195 passed, 0 failed trong 1,05 giây.** Đã đối chiếu 13 Oracle ID: INV-01–INV-11, PRES-05 và PRES-06; kiểm tra cả hai tích, trình tự biến đổi và bảo toàn dữ liệu. Hai ca underflow ghi nhận tổng cộng 2 `RuntimeWarning` trong test.
 ```
 
-**Tóm tắt sản phẩm:** [source F15](<C:/Users/ADMIN/Toán cho ML/chapters/ch1_linear_algebra/src/inverse_gauss_jordan.py:24>) chứa _find_pivot, _forward_reduce, _backward_reduce, _invert và inverse_gauss_jordan; [test F15](<C:/Users/ADMIN/Toán cho ML/chapters/ch1_linear_algebra/tests/test_inverse_gauss_jordan.py:70>) chứa đáp án độc lập, kiểm tra hai tích và quan sát trạng thái khử. Source không gọi nghịch đảo thư viện hoặc F13/F14.
+**Tóm tắt sản phẩm:** [source F15](<src/inverse_gauss_jordan.py>) chứa _find_pivot, _forward_reduce, _backward_reduce, _invert và inverse_gauss_jordan; [test F15](<tests/test_inverse_gauss_jordan.py>) chứa đáp án độc lập, kiểm tra hai tích và quan sát trạng thái khử. Source không gọi nghịch đảo thư viện hoặc F13/F14.
 
 ### 2.3. Cách kiểm chứng và kết quả có bằng chứng
 
@@ -154,7 +157,7 @@ Yêu cầu:
 **Kết quả thực tế:** 164 trường hợp pytest đạt, 0 thất bại/lỗi/bỏ qua, trong **0,67 giây** trên Python 3.12.7 / NumPy 2.1.3. Đã đối chiếu đủ **17 Oracle ID** thuộc nhánh Laplace. Các test ghi nhận **23 RuntimeWarning dự kiến** và xác nhận phục hồi `np.errstate`.
 ```
 
-**Tóm tắt:** AI tạo [source F12](<C:/Users/ADMIN/Toán cho ML/chapters/ch1_linear_algebra/src/determinant_laplace.py:7>) và [test F12](<C:/Users/ADMIN/Toán cho ML/chapters/ch1_linear_algebra/tests/test_determinant_laplace.py:296>). Lần chạy ban đầu của AI có stdout “164 passed in 0.67s” trong lịch sử, tương ứng [S4]. Đây là một lần chạy riêng, không phủ nhận lần kiểm tra độc lập thất bại sau đó.
+**Tóm tắt:** AI tạo [source F12](<src/determinant_laplace.py>) và [test F12](<tests/test_determinant_laplace.py>). Lần chạy ban đầu của AI có stdout “164 passed in 0.67s” trong lịch sử, tương ứng [S4]. Đây là một lần chạy riêng, không phủ nhận lần kiểm tra độc lập thất bại sau đó.
 
 ### 3.2. Phát hiện lỗi và prompt sửa thực tế
 
@@ -202,7 +205,7 @@ Source vẫn khai triển hàng đầu, lập minor bằng vòng lặp và khôn
 **Trích nguyên văn phản hồi AI sau sửa** [H12-F]:
 
 ```text
-Đã sửa đúng một biểu thức tại [test_determinant_laplace.py:310](</C:/Users/ADMIN/Toán cho ML/chapters/ch1_linear_algebra/tests/test_determinant_laplace.py:310>) thành `names & set(frame.f_locals)`, giữ nguyên logic kiểm tra và toàn bộ test.
+Đã sửa đúng một biểu thức tại [test_determinant_laplace.py:310](<tests/test_determinant_laplace.py>) thành `names & set(frame.f_locals)`, giữ nguyên logic kiểm tra và toàn bộ test.
 
 Chạy lại toàn bộ pytest F12: **164 passed, 0 failed**, trong **0,88 giây**. Các cảnh báo số học dự kiến vẫn được kiểm tra.
 
@@ -254,12 +257,12 @@ AI có thể sinh đúng thuật toán nhưng test quan sát nội bộ chưa đ
 
 ### 4.1. Nguồn truy xuất được
 
-- **[S0] Đề giảng viên:** [yêu cầu prompt tiêu biểu, dòng 69](<C:/Users/ADMIN/Downloads/Bài tập lớn Lập trình Phương pháp toán cho Máy học bằng Python với Vibe Coding.md:69>); §3.1 nêu kiểm chứng, gỡ lỗi và phản tư.
-- **[S1] Bộ prompt/quy trình:** [MASTER/Common](<C:/Users/ADMIN/Toán cho ML/chapters/ch1_linear_algebra/PROMPTS.md:13>), CH1-F12 dòng 373, CH1-F15 dòng 454. ZIP [Mathematic_for_ML-main.zip](<C:/Users/ADMIN/Downloads/Mathematic_for_ML-main.zip>) chứa flow/RULES.md §10, prompt_templates.md P01/P03/§5, checklist.md §4–5 và flow_explanation.md. Đây là quy tắc/template, không tự là bằng chứng đã gửi prompt.
-- **[S2] Prompt F15 thực gửi:** [attachment gốc, 150 dòng](<C:/Users/ADMIN/.codex/attachments/05a978f8-8ae8-4e12-973c-b829085d3e35/Văn bản đã dán.txt>).
-- **[S3] Hồ sơ F15:** [PROMPT_LOG.md dòng 2551](<C:/Users/ADMIN/Toán cho ML/PROMPT_LOG.md:2551>), kết quả/môi trường dòng 2690–2728, hash dòng 2732–2735; source/test liên kết ở §2.
-- **[S4] Hồ sơ F12 ban đầu:** [PROMPT_LOG.md dòng 1889](<C:/Users/ADMIN/Toán cho ML/PROMPT_LOG.md:1889>), kết quả dòng 2025, hash cũ dòng 2084–2087. Hash test ban đầu khác bản đã sửa; không dùng kết quả ban đầu để chứng nhận test hiện tại.
-- **[S5] Bằng chứng chạy chung:** [pytest_f12_f13_20261126.json](<C:/Users/ADMIN/Toán cho ML/chapters/ch1_linear_algebra/benchmarks/pytest_f12_f13_20261126.json>); recorded_at_utc=2026-11-26T01:10:20.198Z; đối chiếu [PROMPT_LOG.md dòng 2895](<C:/Users/ADMIN/Toán cho ML/PROMPT_LOG.md:2895>).
+- **[S0] Đề giảng viên:** [yêu cầu prompt tiêu biểu, dòng 69](<evidence/assignment_ch1_excerpt.txt>); §3.1 nêu kiểm chứng, gỡ lỗi và phản tư.
+- **[S1] Bộ prompt/quy trình:** [MASTER/Common](<PROMPTS.md>), CH1-F12 dòng 373, CH1-F15 dòng 454. Bản quy trình hiện có trong repo: [RULES](../../flow/RULES.md), [prompt templates](../../flow/prompt_templates.md), [checklist](../../flow/checklist.md), [giải thích flow](../../flow/flow_explanation.md). Đây là quy tắc/template, không tự là bằng chứng đã gửi prompt.
+- **[S2] Prompt F15 thực gửi:** [attachment gốc, 150 dòng](<evidence/history/prompt_f15_original.txt>).
+- **[S3] Hồ sơ F15:** [PROMPT_LOG.md dòng 2551](<evidence/history/prompt_log_original.md>), kết quả/môi trường dòng 2690–2728, hash dòng 2732–2735; source/test liên kết ở §2.
+- **[S4] Hồ sơ F12 ban đầu:** [PROMPT_LOG.md dòng 1889](<evidence/history/prompt_log_original.md>), kết quả dòng 2025, hash cũ dòng 2084–2087. Hash test ban đầu khác bản đã sửa; không dùng kết quả ban đầu để chứng nhận test hiện tại.
+- **[S5] Bằng chứng chạy chung:** [pytest_f12_f13_20261126.json](<benchmarks/pytest_f12_f13_20261126.json>); recorded_at_utc=2026-11-26T01:10:20.198Z; đối chiếu [PROMPT_LOG.md dòng 2895](<evidence/history/prompt_log_original.md>).
 
 **Lịch sử đã đọc trực tiếp bằng read_thread**, thread 01a203e8-a6db-7151-8e5c-1377231b5ef1, host local:
 
@@ -273,8 +276,8 @@ Các trích đoạn lịch sử được lưu ngay trong tài liệu này; ID gi
 
 - Stdout/traceback đầy đủ, hash, môi trường của lần kiểm tra độc lập F12 157 passed/7 failed và bản sao 164 passed; hiện có tin nhắn báo cáo, không có artifact gốc tương ứng.
 - Chưa đủ chứng cứ xác định vì sao môi trường kiểm tra độc lập trả list ở biểu thức keys(); không quy lỗi cho phiên bản Python hoặc công cụ cụ thể.
-- Định danh mô hình/phiên bản AI chính xác của các lượt gốc.
-- Repository chưa có bản xuất đầy đủ lịch sử F12/F15 và file stdout riêng F15/F12 sau sửa; các output đã truy xuất được từ lịch sử và trích có nguồn ở trên. [S5] có stdout riêng trong JSON.
+- Định danh mô hình/phiên bản AI chính xác của các lượt gốc (log gốc cũng không lưu thông tin này).
+- Cập nhật 03/12: đã khôi phục log gốc F12/F15 và attachment F15 trong evidence/history. Log chứa các output đã lưu; vẫn không tự coi đây là bản xuất đầy đủ mọi lượt chat hoặc stdout độc lập chưa từng được lưu. [S5] có stdout riêng trong JSON.
 - Bước 5 và nghiệm thu do sinh viên xác nhận; hồ sơ này không tự đánh dấu REVIEWED/ACCEPTED.
 
 Hai trường hợp có prompt và phản hồi thực truy xuất được; phần chứng cứ độc lập còn thiếu đã được nêu rõ. Không suy kết quả kiểm thử mới từ việc tuyển chọn tài liệu.

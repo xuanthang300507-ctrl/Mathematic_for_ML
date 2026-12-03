@@ -1,0 +1,19 @@
+{
+  "scope": "chapters/ch1_linear_algebra only",
+  "existing_comments_unchanged": true,
+  "existing_docstrings_retained": true,
+  "checked_python_files": [
+    "chapters/ch1_linear_algebra/src/inverse_adjugate.py",
+    "chapters/ch1_linear_algebra/src/inverse_gauss_jordan.py",
+    "chapters/ch1_linear_algebra/src/matrix_rank.py",
+    "chapters/ch1_linear_algebra/tests/test_inverse_adjugate.py",
+    "chapters/ch1_linear_algebra/tests/test_inverse_gauss_jordan.py",
+    "chapters/ch1_linear_algebra/tests/test_matrix_rank.py",
+    "chapters/ch1_linear_algebra/view_api.py"
+  ],
+  "test_passed": 2281,
+  "benchmark_status": "COMPLETED",
+  "timed_samples": 60,
+  "other_chapter_source_changes": false,
+  "deployment_performed": false
+}

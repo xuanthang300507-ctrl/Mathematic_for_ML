@@ -1,0 +1,211 @@
+GHI CHÚ RÀ SOÁT CHƯƠNG 1 VÀ ĐỀ XUẤT ĐIỀU CHỈNH
+Ngày rà soát: 03/12/2026, múi giờ Asia/Bangkok
+Trạng thái: phân tích để người phụ trách duyệt; chưa sửa mã, đặc tả, test hay website.
+
+KẾT LUẬN CHÍNH
+
+Chương 1 có nền tảng thuật toán và kiểm thử khá đầy đủ, nhưng chưa nên xác nhận đã hoàn tất bài nộp. Có một lỗi kết luận khả nghịch tái hiện trực tiếp trên website; thiếu hai bài tự đặt hoàn chỉnh và nhật ký prompt gốc trong repository; giao diện mới trình bày một phần chức năng đã cài đặt. Các điểm này cần được tách riêng vì test đạt không đồng nghĩa toàn bộ yêu cầu học phần và trải nghiệm demo đã đạt.
+
+1. PHẠM VI VÀ CĂN CỨ ĐỐI CHIẾU
+
+- Tài liệu đề bài được cung cấp: C:/Users/ADMIN/Downloads/Bài tập lớn Lập trình Phương pháp toán cho Máy học bằng Python với Vibe Coding.docx. Các mục liên quan: quy định chung; flow kiểm chứng; yêu cầu Chương 1; sản phẩm mỗi chương; thang điểm.
+- Giáo trình được spec dẫn chiếu, tìm thấy tại C:/Users/ADMIN/Downloads/Math_for_ML_chapter1,2.pdf: đọc nội dung Chương 1 ở trang PDF 3–12 để đối chiếu định nghĩa, phép toán, định thức, hạng và Gauss–Jordan. Đánh giá này tập trung nội dung, không đánh giá dàn trang tài liệu.
+- Mã nguồn tại D:/Projects/Mathematic_for_ML, commit 4cae52f980a6a38c256860268f28855cc6ff752d. Working tree ban đầu sạch.
+- Đã đọc spec.md, oracle_test_cases.md, PROMPTS.md, prompt_examples.md, analysis.md, các hàm src/, API/giao diện, hồ sơ benchmark và kiểm thử liên quan.
+- Website: https://mathematic-for-ml-ecru.vercel.app/ và trang độc lập /chapters/ch1_linear_algebra/main.html.
+- Kiểm thử trình duyệt tập trung toàn bộ 4 module hiện có của Chương 1 và điều hướng liên quan. Không coi đây là kiểm thử đầy đủ các module Chương 2, 3, 5, 6. Bộ test tích hợp dùng chung có kiểm tra một số tuyến của các chương khác.
+- Không xác minh được commit đang được Vercel triển khai. Lỗi quan trọng có cùng kết quả trên website và mã local, nhưng điều đó không chứng minh mọi file triển khai trùng commit local.
+
+2. ĐỐI CHIẾU NỘI DUNG VỚI ĐỀ BÀI
+
+2.1. Những phần đã có
+
+- Phép toán tự cài: matrix_transpose, matrix_conjugate_transpose, matrix_add, matrix_multiply, matrix_power.
+- Sáu hàm nhận dạng: bậc thang, tam giác trên, tam giác dưới, đường chéo, đối xứng và Hermitian. Phân biệt chuyển vị/chuyển vị liên hợp, đối xứng/Hermitian và bậc thang/bậc thang rút gọn được trình bày đúng về ý nghĩa toán học trong các phần đã rà.
+- Định thức: Laplace đệ quy và khử Gauss có theo dõi dấu đổi hàng.
+- Hạng: khử về bậc thang, có xử lý ma trận chữ nhật.
+- Nghịch đảo: Gauss–Jordan và phụ hợp; ngoài F15 còn có API matrix_inverse_gauss_jordan phục vụ tích hợp Chương 6.
+- Quét AST các file src/ không thấy @, np.dot, np.matmul, np.linalg.inv/det/solve/matrix_rank/matrix_power thay thế các thuật toán bắt buộc. Phép @ tại view_api.py dùng để kiểm tra dư nghịch đảo, phù hợp vai trò kiểm chứng.
+- Benchmark đã có dữ liệu thật, script, raw.csv, summary.csv, metadata.json và report.md. Không phải phần còn thiếu. analysis.md trả lời ba hướng phản biện: chi phí Laplace, ý nghĩa pivot lớn, pivot bằng 0.
+- Đã có hai prompt tiêu biểu, gồm một tình huống sản phẩm AI chưa tốt và vòng sửa, trong prompt_examples.md. PROMPTS.md chủ yếu là thiết kế prompt; cần phân biệt với log tương tác thực tế.
+
+2.2. Những phần chưa hoàn chỉnh
+
+R02 — Hai bài tự đặt chưa thành sản phẩm bàn giao (ưu tiên cao).
+
+PROMPTS.md có CH1-EX01 và CH1-EX02 ở dòng 541 và 561, nhưng mới là hướng dẫn để đề xuất/chọn bài. Trong thư mục Chương 1 chưa tìm thấy hai bài hoàn chỉnh gồm đề cụ thể, dữ liệu, lời giải, chương trình chạy và đối chiếu. Các ca oracle hoặc việc Chương 6 dùng lại nghịch đảo không tự thay thế bài cơ bản và bài ứng dụng ML do cá nhân/nhóm chọn cho Chương 1. Đây là yêu cầu trực tiếp của đề.
+
+R03 — Hồ sơ prompt và nguồn truy vết chưa đủ để bàn giao độc lập (ưu tiên cao).
+
+Các file nguồn, spec và analysis dẫn tới ../../PROMPT_LOG.md, nhưng tệp này không có trong repository. prompt_examples.md vẫn lưu được trích đoạn hữu ích; không kết luận là hoàn toàn không có prompt log. Tuy nhiên các đường dẫn C:/Users/ADMIN/Toán cho ML/... và attachment của chat cũ không tái lập được chỉ bằng việc clone kho hiện tại. Định danh mô hình/phiên bản trong prompt_examples.md dòng 3 còn MISSING. Cần thu hồi log thật từ người bàn giao, đóng gói phần được phép chia sẻ, đổi sang liên kết tương đối và ghi rõ phần không thể phục hồi. Không tạo lại hội thoại hoặc phiên bản AI bằng suy đoán. Đề nêu thiếu prompt log có thể bị trừ 30% điểm chương.
+
+R05 — Tài liệu tổng hợp chưa phản ánh nhất quán trạng thái triển khai (ưu tiên vừa).
+
+spec.md còn nhiều mục “còn mở” về kiểu dữ liệu, số mũ, pivot, dữ liệu rỗng, benchmark; oracle_test_cases.md cuối tài liệu còn nói chưa có chương trình tự cài và chưa đo benchmark. Đây có thể là ảnh chụp của bước thiết kế trước đây, nhưng chưa được đánh dấu/tách đủ rõ để người mới nhận việc biết trạng thái hiện tại. analysis.md vẫn có ghi chú thiếu bằng chứng F16 và chưa nghiệm thu. Lượt rà soát hiện tại xác nhận suite đang chạy đạt; không thay sinh viên xác nhận hiểu mã hoặc nghiệm thu. Nên giữ lịch sử và bổ sung một bản trạng thái hiện hành thay vì xóa các dấu vết cũ.
+
+Hai API nghịch đảo đã được spec phân biệt, nên bản thân việc tồn tại hai hàm không phải lỗi. Tuy nhiên website dùng F15 so sánh pivot đúng bằng 0, còn Chương 6 dùng bản có ngưỡng tương đối. Cần bảng giải thích rõ mục đích, kiểu trả về và kiểu ngoại lệ của mỗi API để tránh dùng nhầm. Ngưỡng của bản Chương 6 cũng có thể loại ma trận khả nghịch nhưng kém điều kiện; không thể chỉ đổi import rồi coi đã giải quyết mọi vấn đề số học.
+
+3. LỖI ĐÃ TÁI HIỆN TRÊN WEBSITE
+
+R01 — Báo có nghịch đảo cho ma trận suy biến thập phân (ưu tiên cao).
+
+Các bước tái hiện:
+1) Chọn “Tìm nghịch đảo”.
+2) Nhập A:
+   0.5 0.5
+   24.5 24.5
+3) Chọn “Kiểm tra và tính”.
+
+Đáp án toán học: hàng 2 bằng 49 lần hàng 1; hai cột giống nhau; det(A)=0, rank(A)=1, không có nghịch đảo.
+
+Kết quả quan sát: website báo “Tính được ma trận nghịch đảo bằng Gauss–Jordan”, hạng 2 và hạng bằng số cột. Ma trận trả về xấp xỉ:
+   [-1.8014398509481984e16,  367640785907795.56]
+   [ 1.8014398509481984e16, -367640785907795.56]
+Sai lệch lớn nhất của AA⁻¹ so với I là 1.28125, hiển thị dưới dạng 41/32. Đây không phải một sai lệch làm tròn nhỏ có thể chấp nhận cho ví dụ này.
+
+Tại module định thức với cùng A: khử cho khoảng -1.3600232051658168e-15; Laplace cho 0. Chênh lệch nhỏ của định thức là biểu hiện số học có thể giải thích được; vấn đề nghiêm trọng là dùng pivot dư để khẳng định tồn tại nghịch đảo và không chặn kết quả có dư lớn.
+
+Nguyên nhân đối chiếu mã:
+- src/matrix_rank.py dùng raw value != 0 khi chọn pivot cho float.
+- src/inverse_gauss_jordan.py:24 trở đi cũng tìm pivot bằng so sánh đúng với 0. Làm tròn có thể sinh một giá trị rất nhỏ khác 0 ở ma trận vốn suy biến.
+- view_api.py:48–72 dùng hai kết quả này để kết luận. Dư được tính ở dòng 66 nhưng chỉ hiển thị, không phải điều kiện chấp nhận.
+- tests/test_matrix_rank.py:416 trở đi đã có test chủ ý ghi nhận ví dụ pivot giả trả rank=2 trong khi hạng đại số bằng 1. Vì vậy suite đạt không chứng nhận cách diễn giải hiện tại trên UI là đúng.
+
+Hướng sửa đề xuất, chưa áp dụng:
+- Phân biệt “khử minh họa theo số máy”, “hạng số theo dung sai” và “hạng đại số chính xác”. Không dùng một kết quả khử float chưa kiểm chứng để khẳng định khả nghịch.
+- Thống nhất chính sách pivot/hạng ở lớp API; chọn ngưỡng có xét thang đo và kiểm thử ranh giới. Không thay mọi giá trị nhỏ bằng 0 theo một hằng số tuyệt đối.
+- Kiểm tra cả AB-I và BA-I, kèm dư chuẩn hóa và cảnh báo kém điều kiện. Không chỉ đổi sang đánh giá dư chuẩn hóa vì ma trận nghịch đảo rất lớn có thể khiến thước đo đó gây hiểu nhầm; phải phối hợp kiểm tra pivot/hạng và thông tin điều kiện.
+- Chặn thông điệp thành công hoặc chuyển sang “chưa xác nhận được nghịch đảo ở độ chính xác hiện tại” khi điều kiện kiểm chứng không đạt. Với suy biến được xác minh chính xác thì báo không khả nghịch.
+- Giữ phép tính chính xác cho đầu vào nguyên nếu đó là mục tiêu học tập; thêm kiểm thử API cho ma trận trên, các bội thang đo, ma trận thực sự khả nghịch nhưng có pivot nhỏ, đổi hàng và số phức.
+- Không dùng np.linalg.det(A) == 0 làm cách sửa: chính NumPy cũng có thể trả định thức cỡ 1e-15 cho ví dụ suy biến này.
+
+4. KẾT QUẢ DÙNG THỬ ĐỦ NÚT CỦA CHƯƠNG 1
+
+Đã thao tác dropdown 4 lựa chọn và cả 3 nút “Kiểm tra và tính”, “Nạp mẫu”, nút thử tình huống biên ở từng module.
+
+4.1. Nhân hai ma trận
+
+- Mẫu 2×3 nhân 3×2 trả [[58,64],[139,154]]: đạt.
+- “Thử lệch kích thước” nạp B 2×2; trang báo chưa xác định tích, nêu A có 3 cột nên B cần 3 hàng: đạt.
+- “Nạp mẫu” khôi phục dữ liệu đúng: đạt.
+- A=[1/2,1/3], B=[6;3] trả [4]: đạt đối với ví dụ này.
+- Sửa dữ liệu sau khi đã tính làm kết quả cũ được xóa và yêu cầu tính lại: đạt.
+- B có hàng lệch độ dài được báo ngay tại trường B: đạt.
+
+4.2. Nghịch đảo
+
+- Mẫu [[2,1],[1,2]] trả [[2/3,-1/3],[-1/3,2/3]], dư 0: đạt.
+- “Thử ma trận suy biến” với [[1,2],[2,4]] báo không tìm được nghịch đảo, hạng 1: đạt.
+- “Nạp mẫu” khôi phục: đạt.
+- [[0,1],[1,0]] cần đổi hàng, trả đúng chính nó và dư 0: đạt.
+- Ma trận hai hàng tỉ lệ có phần tử thập phân nêu tại R01: không đạt.
+- Nhập 1.0 1.0 / 49.0 49.0 trên web lại báo suy biến đúng. Qua mã parser/JSON, các giá trị này trở thành số nguyên ở phía Python; đây là lý do ca nguyên không bộc lộ lỗi float. Cần ma trận chứa phần tử thực sự không nguyên như 0.5 để tái hiện.
+
+4.3. Định thức
+
+- Mẫu [[0,2],[3,1]] trả -6 theo cả hai cách, kiểm tra được dấu đổi hàng: đạt.
+- “Thử ma trận chữ nhật” báo định thức chỉ xác định với ma trận vuông: đạt.
+- “Nạp mẫu” khôi phục: đạt.
+- Ma trận đơn vị 12×12 cho det=1, chỉ chạy khử và thông báo Laplace giới hạn cấp 8: đạt theo phạm vi giao diện.
+- Cùng ma trận suy biến thập phân R01: hai kết quả lệch nhau cỡ 1e-15. Cần giải thích sự không nhất quán khi nối với kết luận khả nghịch; không nên chỉ ghi chung “chênh nhẹ do làm tròn”.
+
+4.4. Nhận dạng
+
+- [[2,1],[0,3]]: bậc thang/tam giác trên đúng; đối xứng/chéo/tam giác dưới sai; chuyển vị [[2,0],[1,3]]: đạt.
+- “Thử hàng 0 ở trên” nạp ma trận chữ nhật, trả không bậc thang và chuyển vị đúng: đạt.
+- “Nạp mẫu” khôi phục: đạt.
+- Ma trận đơn vị 2×2 được nhận đúng các tính chất đang hiển thị: đạt.
+- Ma trận 0 2×2 được nhận là bậc thang, đối xứng, chéo và cả hai loại tam giác: đúng định nghĩa, không phải lỗi.
+- Không có kiểm tra Hermitian trên UI; xem R04.
+
+4.5. Kiểm tra dữ liệu và điều hướng
+
+- Mười lớp đầu vào A: rỗng; hàng lệch; ký tự abc; 1/0; 1+2j; NaN; Infinity; số nguyên 9007199254740992; 13 cột; 13 hàng. Tất cả được chặn và có thông báo gắn với trường. Việc chặn số phức là đúng với parser thực hiện nay, nhưng cho thấy UI chưa phủ miền phức mà spec đã chốt.
+- Liên kết Chương 1 tải bài trong iframe: đạt.
+- Trang chương độc lập tải được; “Mở trong thẻ riêng” thực sự tạo thẻ mới: đạt.
+- “Tất cả chương” quay về tổng quan: đạt.
+- Chưa kiểm thử đầy đủ màn hình điện thoại, trình đọc màn hình, mất mạng, timeout hoặc thao tác đồng thời. Không kết luận về các mục này từ kết quả hiện tại.
+
+5. KHOẢNG TRỐNG GIỮA WEBSITE VÀ MÃ NGUỒN
+
+R04 — Giao diện chưa thể demo toàn bộ phần cá nhân (ưu tiên vừa).
+
+Đã có trong Python nhưng chưa có thao tác riêng trên website:
+- Cộng ma trận.
+- Lũy thừa, nhập số mũ k.
+- Chuyển vị liên hợp và dữ liệu phức.
+- Nhận dạng Hermitian.
+- Nghịch đảo bằng phụ hợp để so sánh Gauss–Jordan.
+- Tính hạng ma trận chữ nhật độc lập; hiện hạng chỉ hiện trong nhánh nghịch đảo và chỉ sau khi kiểm tra vuông.
+- Chuyển vị thường chỉ hiện kèm “Nhận dạng”, chưa có bài riêng.
+
+Benchmark đã có trong kho nhưng website không có thời gian chạy/đồ thị để thấy khác biệt hai phương pháp. Các bước biến đổi hàng, pivot được chọn và số lần đổi hàng cũng chưa được hiển thị.
+
+Đề bài không bắt buộc xây website có đầy đủ mọi nút. Vì vậy đây là thiếu độ phủ demo/học tập của hệ thống, không được đánh đồng với việc thiếu các thuật toán bắt buộc trong Python.
+
+6. KIỂM THỬ TỰ ĐỘNG VÀ CÁCH ĐỌC KẾT QUẢ
+
+Môi trường: Python 3.12.7, NumPy 2.1.3. pytest 9.2.0 và Flask 3.1.3 được bổ sung vào thư mục phụ thuộc tạm, không thay requirements.txt hoặc môi trường global. Máy ban đầu thiếu hai gói này.
+
+- python -m pytest chapters/ch1_linear_algebra/tests -q -p no:cacheprovider
+  Kết quả: 2119 passed, 1 warning in 9.80s.
+  Warning underflow thuộc test biên số học tại determinant_elimination.py:111; không phải ca test thất bại.
+- python -m pytest integration/test_web_app.py chapters/ch6_estimation/tests/test_ch1_integration.py -q -p no:cacheprovider --tb=short
+  Kết quả cuối: 29 passed in 9.00s.
+  Lần đầu sandbox chặn socket localhost với WinError 10013, gây 18 fail môi trường và 11 pass. Chạy lại khi có quyền loopback đạt toàn bộ; không ghi các lỗi môi trường đó thành lỗi sản phẩm.
+
+R01 được tái hiện riêng bằng view_api.calculate trên local và trực tiếp qua các điều khiển web. Các kết quả test đã có là kiểm chứng các hợp đồng hiện tại; một số hợp đồng chủ ý giữ giới hạn số học. Cần thêm tiêu chí ở API và câu chữ UI để tránh biến hạn chế đã biết thành đáp án toán học sai.
+
+verification_summary.json đi kèm lưu số liệu và đầu vào tái hiện. Đây là bản tóm tắt từ output quan sát, không giả là toàn bộ stdout pytest hoặc chứng thư phiên bản triển khai.
+
+7. Ý TƯỞNG VÀ ĐÁNH GIÁ HẠN CHẾ CHO PHẦN CÁ NHÂN
+
+7.1. Hai bài tự đặt đề xuất để bạn chọn hoặc sửa
+
+Đây là phương án đề xuất, chưa coi là bài bạn tự hoàn thành hoặc đã phê duyệt.
+
+Bài cơ bản: xét A(m) 4×4:
+   [1 2 0 0]
+   [0 1 0 0]
+   [0 0 1 1]
+   [0 0 1 m]
+Yêu cầu tìm điều kiện khả nghịch, hạng tại m=1, tính nghịch đảo tại m=2 bằng hai cách, thử m gần 1 để thảo luận sai số.
+Đáp án đã đối chiếu SymPy: det(A)=m-1; rank=3 khi m=1; rank=4 khi m khác 1. Điểm học tập: cấu trúc khối, suy biến theo tham số, đổi từ lý thuyết chính xác sang tính toán hữu hạn.
+
+Bài ứng dụng ML: hồi quy y=w0+w1*x với x=[0,1,2,3,4], y=[1.1,2.9,5.2,6.8,9.0].
+X có 5 hàng và 2 cột [1,x]. XᵀX=[[5,10],[10,30]], Xᵀy=[25,69.7]. Dùng chuyển vị, nhân tự cài và Gauss–Jordan của Chương 1 để tìm w, rồi đối chiếu np.linalg.lstsq. Đáp án được kiểm bằng SymPy hữu tỉ: w0=1.06, w1=1.97; tổng bình phương phần dư SSE=0.091. Thêm ca các giá trị x giống nhau để thấy XᵀX suy biến.
+Hạn chế cần trình bày: phương trình chuẩn làm tăng vấn đề điều kiện; đây là cách minh họa đại số tuyến tính, không phải lựa chọn số học tốt nhất cho mọi dữ liệu hồi quy.
+
+7.2. Cải thiện khả năng giải thích khi demo
+
+- Chọn một ô kết quả AB để xem các tích hàng–cột cụ thể; lợi ích là bạn dễ giải thích công thức, chi phí triển khai thấp hơn việc dựng toàn bộ trực quan hóa.
+- Thêm “Xem bước khử”: đánh dấu pivot, đổi hàng, phép biến đổi trên [A|I], cuối cùng kiểm tra hai tích. Cần giới hạn ma trận nhỏ để tránh quá nhiều bước.
+- Thêm số phức và một ví dụ Hermitian nhưng không đối xứng, như [[2,1+2j],[1-2j,3]]. Hạn chế: cần thống nhất cú pháp nhập, JSON và cách hiển thị phần thực/ảo, không chỉ thêm một option.
+- Đưa kết quả benchmark đã có vào phần đọc thêm; nếu cho đo trực tiếp thì phải tách thời gian tính toán khỏi độ trễ gọi mạng và hạn chế Laplace ở cấp nhỏ. Không dùng thời gian phản hồi Vercel để so sánh độ phức tạp thuật toán.
+- Bổ sung chuyển vị, cộng, lũy thừa, hạng và phụ hợp để người chấm có thể thử các nội dung cá nhân ngay trên cùng giao diện.
+
+7.3. Đoạn đánh giá có thể dùng làm khung để tự viết lại
+
+“Phần Chương 1 của em hướng tới việc tự cài các phép toán ma trận, nhận dạng ma trận, hai cách tính định thức, tính hạng và tìm nghịch đảo. Điểm mạnh là có đáp án độc lập, kiểm thử dữ liệu biên và đo thời gian hai thuật toán định thức. Hạn chế hiện tại là giao diện chưa phủ hết các hàm; kết luận hạng và khả nghịch với số thực chưa đủ tin cậy khi pivot rất nhỏ do làm tròn; hồ sơ bàn giao còn thiếu nhật ký prompt gốc và hai bài tự đặt hoàn chỉnh. Em đề xuất ưu tiên sửa cách kiểm chứng kết quả nghịch đảo, hoàn thiện hai ví dụ có lời giải và bằng chứng, sau đó bổ sung các bước biến đổi để tăng khả năng giải thích khi demo.”
+
+Đoạn này mô tả hiện trạng và hướng cải thiện. Bạn cần chỉnh thành lời của mình, bổ sung việc thực sự đã làm và không nhận phần chưa triển khai là thành tích đã hoàn thành.
+
+7.4. Giới hạn cần nói rõ khi vấn đáp
+
+- Laplace và phụ hợp chỉ phù hợp cấp nhỏ; cap 8 là giới hạn dự án, không phải định lý toán học.
+- Partial pivoting giúp giảm tác hại của phép chia cho pivot nhỏ, không chữa được mọi ma trận kém điều kiện.
+- So sánh đúng với 0 trên float không giống chứng minh giá trị toán học bằng 0.
+- Nhận dạng các dạng ma trận đang dùng so sánh đúng với giá trị máy; nếu kết quả từ phép tính trước chỉ gần đối xứng/tam giác thì có thể bị trả False.
+- Kết quả Fraction của nhánh nguyên chính xác hơn về đại số, nhưng cần adapter/biểu diễn phù hợp khi ghép với API chỉ nhận dtype i/u/f/c.
+- Benchmark hiện có một họ ma trận, cấp 2–7, 5 lần đo mỗi hàm/cấp và một môi trường. Giữ kết luận trong phạm vi đó, không tuyên bố Gauss luôn nhanh hơn cho mọi n.
+- Không tự xác nhận bạn đã hiểu mã; phần giải thích lại thuật toán và trả lời câu hỏi phản biện vẫn cần chính bạn thực hiện.
+
+8. PHẠM VI CHỈNH SỬA ĐỀ XUẤT ĐỂ DUYỆT
+
+Gói 1, ưu tiên trước: sửa lớp diễn giải/kiểm chứng hạng và nghịch đảo trên web; bổ sung ca R01 và các ranh giới số học; giải thích hai API nghịch đảo; cập nhật trạng thái tài liệu. Tiêu chí đạt: ví dụ R01 không còn được báo thành công; ma trận đổi hàng và dữ liệu hợp lệ vẫn tính đúng; không phá tích hợp Chương 6.
+
+Gói 2, hoàn thiện bài nộp: bạn chọn/chỉnh hai đề ở mục 7.1; sau đó mới triển khai lời giải, script và test bằng các hàm Chương 1. Thu hồi prompt log thật, bổ sung phiên bản công cụ khi có chứng cứ và đóng gói nguồn tương đối. Phần lịch sử không thu hồi được phải giữ nhãn thiếu.
+
+Gói 3, nâng giao diện: bổ sung cộng, chuyển vị, lũy thừa, hạng độc lập, phụ hợp và Hermitian/số phức; tiếp đến là xem bước khử và benchmark. Ưu tiên chức năng bắt buộc của phần cá nhân trước hiệu ứng trình bày.
+
+Chưa thực hiện gói nào. Lượt này chỉ thêm hai tệp ghi chú trong review_2026_12_03. Người phụ trách duyệt phạm vi trước khi mã nguồn, tài liệu chương hoặc website được chỉnh sửa.

@@ -1,5 +1,8 @@
 # CHAPTER 1 — PROMPTS.md
 
+> Trạng thái 03/12/2026: đây là bộ prompt thiết kế và các hợp đồng lịch sử. API float mặc định hiện hành theo [spec.md](spec.md); quy trình cũ được giữ dưới tên `_raw` và kiểm thử riêng. Hai bài EX01/EX02 đã được cụ thể hóa tại [exercises.md](exercises.md), không còn chỉ là prompt đề xuất. Nhật ký thực thi nằm trong [PROMPT_LOG.md](PROMPT_LOG.md).
+
+
 **Project:** Mathematics for Machine Learning with Python using Vibe Coding  
 **Chapter:** 1 — Ma trận và Định thức  
 **Document role:** Bước 3 (thiết kế prompt của Phần B, Chương 1); tài liệu đầu vào cho Bước 4. Không phải bằng chứng đã chạy test hoặc đã nghiệm thu.  

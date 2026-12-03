@@ -104,7 +104,7 @@ def _calculate_inverse(
     return inverse
 
 
-def inverse_adjugate(A: NDArray[np.generic]) -> NDArray[np.generic]:
+def inverse_adjugate_raw(A: NDArray[np.generic]) -> NDArray[np.generic]:
     """Return adj(A)/det(A), using F12 and explicit minor/cofactor loops.
 
     Parameters
@@ -198,3 +198,27 @@ def inverse_adjugate(A: NDArray[np.generic]) -> NDArray[np.generic]:
     with np.errstate(over="raise", invalid="raise", divide="raise",
                      under="warn"):
         return _calculate_inverse(work, False)
+
+
+def inverse_adjugate(A: NDArray[np.generic]) -> NDArray[np.generic]:
+    """Compute the cofactor inverse, with scale and numerical safety checks.
+
+    Integer inputs keep exact Fraction output. Floating/complex inputs
+    are scaled before Laplace/cofactor arithmetic and checked for numerical
+    rank and both inverse products. The unchanged historical algorithm is
+    explicitly exposed as inverse_adjugate_raw for process demonstrations.
+    """
+    from .numerical import _scaled_copy, numerical_rank, validate_matrix, verify_inverse
+
+    validate_matrix(A, square=True)
+    if A.shape[0] > 8:
+        raise ValueError("Adjugate input order must not exceed 8.")
+    if A.dtype.kind in "iu":
+        return inverse_adjugate_raw(A)
+    if numerical_rank(A) != A.shape[0]:
+        raise np.linalg.LinAlgError("Numerically singular matrix at working precision.")
+    work, scale, _ = _scaled_copy(A)
+    with np.errstate(over="raise", invalid="raise", divide="raise", under="ignore"):
+        result = inverse_adjugate_raw(work) / scale
+        verify_inverse(A, result)
+    return result

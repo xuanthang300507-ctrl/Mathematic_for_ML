@@ -13,9 +13,9 @@ from typing import Callable
 import numpy as np
 import pytest
 
-from chapters.ch1_linear_algebra.src.inverse_adjugate import inverse_adjugate
+from chapters.ch1_linear_algebra.src.inverse_adjugate import inverse_adjugate_raw as inverse_adjugate
 from chapters.ch1_linear_algebra.src.inverse_gauss_jordan import (
-    inverse_gauss_jordan,
+    inverse_gauss_jordan_raw as inverse_gauss_jordan,
 )
 
 
