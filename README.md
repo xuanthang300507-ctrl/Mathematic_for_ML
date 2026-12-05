@@ -6,7 +6,7 @@ Bản trực tuyến: https://mathematic-for-ml-ecru.vercel.app
 
 ## Nội dung và phân công
 
-| Chương | Chủ đề | Bài thực hành trong giao diện | Phụ trách | Mã sinh viên |
+| Chương | Chủ đề | Bài thực hành trong giao diện | Phụ trách |
 | --- | --- | --- | --- | --- |
 | [1](chapters/ch1_linear_algebra/spec.md) | Ma trận và định thức | Nhân ma trận, nghịch đảo, định thức, nhận dạng ma trận | Thu Hằng |
 | [2](chapters/ch2_vector_spaces/spec.md) | Không gian vector | Cơ sở, Gram–Schmidt, ảnh và hạt nhân, đổi cơ sở, chéo hóa, Cholesky | Hưng Phát |
