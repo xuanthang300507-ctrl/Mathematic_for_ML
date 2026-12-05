@@ -1,0 +1,118 @@
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0], tol=1.0e-07, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=27, f*=1.78602, ||grad||=7.630e-08
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=2, f*=11/1250, ||grad||=4.441e-17
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=13, f*=0.246558, ||grad||=6.384e-09
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0, 0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=101, f*=0.159112, ||grad||=9.822e-09
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0, 0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=93, f*=0.15994, ||grad||=9.633e-09
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[1], tol=1.0e-08, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=0, f*=0, ||grad||=0.000e+00
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[1], tol=1.0e-08, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=False, iters=0, f*=0, ||grad||=1.000e+00
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[1], tol=1.0e-08, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=34, f*=0, ||grad||=6.386e-09
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0], tol=1.0e-07, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=10, f*=3.36506, ||grad||=5.504e-08
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0], tol=1.0e-07, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=5, f*=1.69315, ||grad||=8.027e-14
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0], tol=1.0e-07, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=27, f*=1.84538, ||grad||=9.893e-08
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0, 0, 0, 0], tol=1.0e-06, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=23, f*=3.09427, ||grad||=6.894e-07
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0, 0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=61, f*=1.02965, ||grad||=8.155e-09
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=7, f*=0.613706, ||grad||=6.091e-13
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[5], tol=1.0e-08, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=1, f*=0, ||grad||=0.000e+00
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[5], tol=1.0e-08, max_iter=1
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=False, iters=1, f*=2401/100, ||grad||=9.800e+00
+2026-11-26 11:17:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:17:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=False, iters=0, f*=0, ||grad||=1.000e+00
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=2, f*=11/1250, ||grad||=4.441e-17
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=59, f*=11/5000, ||grad||=8.079e-09
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=13, f*=0.246558, ||grad||=6.384e-09
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=44, f*=0.147074, ||grad||=9.001e-09
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0], tol=1.0e-07, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=27, f*=1.78602, ||grad||=7.630e-08
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=2, f*=11/1250, ||grad||=4.441e-17
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=13, f*=0.246558, ||grad||=6.384e-09
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0, 0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=101, f*=0.159112, ||grad||=9.822e-09
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0, 0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=93, f*=0.15994, ||grad||=9.633e-09
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[1], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=0, f*=0, ||grad||=0.000e+00
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[1], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=False, iters=0, f*=0, ||grad||=1.000e+00
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[1], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=34, f*=0, ||grad||=6.386e-09
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0], tol=1.0e-07, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=10, f*=3.36506, ||grad||=5.504e-08
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0], tol=1.0e-07, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=5, f*=1.69315, ||grad||=8.027e-14
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0], tol=1.0e-07, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=27, f*=1.84538, ||grad||=9.893e-08
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0, 0, 0, 0], tol=1.0e-06, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=23, f*=3.09427, ||grad||=6.894e-07
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0, 0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=61, f*=1.02965, ||grad||=8.155e-09
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=7, f*=0.613706, ||grad||=6.091e-13
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[5], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=1, f*=0, ||grad||=0.000e+00
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[5], tol=1.0e-08, max_iter=1
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=False, iters=1, f*=2401/100, ||grad||=9.800e+00
+2026-11-26 11:26:19 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:26:19 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=False, iters=0, f*=0, ||grad||=1.000e+00
+2026-11-26 11:36:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=2, f*=11/1250, ||grad||=4.441e-17
+2026-11-26 11:36:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=59, f*=11/5000, ||grad||=8.079e-09
+2026-11-26 11:36:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=13, f*=0.246558, ||grad||=6.384e-09
+2026-11-26 11:36:41 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:41 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=44, f*=0.147074, ||grad||=9.001e-09
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0], tol=1.0e-07, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=27, f*=1.78602, ||grad||=7.630e-08
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=2, f*=11/1250, ||grad||=4.441e-17
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[3/10, -1/10], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=13, f*=0.246558, ||grad||=6.384e-09
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0, 0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=101, f*=0.159112, ||grad||=9.822e-09
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0, 0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=93, f*=0.15994, ||grad||=9.633e-09
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[1], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=0, f*=0, ||grad||=0.000e+00
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[1], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=False, iters=0, f*=0, ||grad||=1.000e+00
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[1], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=34, f*=0, ||grad||=6.386e-09
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0], tol=1.0e-07, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=10, f*=3.36506, ||grad||=5.504e-08
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0], tol=1.0e-07, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=5, f*=1.69315, ||grad||=8.027e-14
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0], tol=1.0e-07, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=27, f*=1.84538, ||grad||=9.893e-08
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0, 0, 0, 0], tol=1.0e-06, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=23, f*=3.09427, ||grad||=6.894e-07
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0, 0, 0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=61, f*=1.02965, ||grad||=8.155e-09
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=7, f*=0.613706, ||grad||=6.091e-13
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[5], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=True, iters=1, f*=0, ||grad||=0.000e+00
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[5], tol=1.0e-08, max_iter=1
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=False, iters=1, f*=2401/100, ||grad||=9.800e+00
+2026-11-26 11:36:42 | INFO    | optim.descent | Bắt đầu gd_backtracking: hàm=checked_objective, x0=[0], tol=1.0e-08, max_iter=10000
+2026-11-26 11:36:42 | INFO    | optim.descent | Kết thúc gd_backtracking (checked_objective): converged=False, iters=0, f*=0, ||grad||=1.000e+00

@@ -4,6 +4,7 @@ Chương này cài đặt thống kê mẫu, khoảng tin cậy, hồi quy bình
 
 ## Thực hành tay
 
+- [Notebook thực hành đã khôi phục](thuc_hanh_chuong_6_khoi_phuc.ipynb) gồm mã từng chạy và các bản nháp tìm được trong lịch sử IPython.
 - [Notebook mẫu](thuc_hanh_chuong_6.ipynb) có các ô thực hành trống để tự làm lại.
 - [Hướng dẫn tính tay](xemthem/HuongDan.md) có dữ liệu mẫu, công thức và từng bước tính để đối chiếu.
 

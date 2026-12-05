@@ -1,4 +1,4 @@
-﻿# Nhật ký Prompt & Kiểm chứng AI – Chương 2
+# Nhật ký Prompt & Kiểm chứng AI – Chương 2
 
 ## Prompt 1: Cài đặt đổi cơ sở, Gram–Schmidt, ánh xạ tuyến tính, chéo hóa trực giao & Cholesky
 - **Mục tiêu prompt:** Yêu cầu cài đặt các hàm đại số tuyến tính cho Chương 2 (độc lập tuyến tính, hạng, chuẩn, đổi cơ sở, Gram–Schmidt, ảnh/hạt nhân, chéo hóa trực giao, Sylvester & Cholesky) với kích thước tổng quát và không gọi sẵn hàm phân rã/trị riêng có sẵn của NumPy/SciPy bên trong hàm tự cài.
@@ -13,7 +13,7 @@
 
 ## Prompt 3 — Sửa chéo hóa trực giao, 2026-11-30
 
-> sửa lỗi Chương 2 và bổ sung kiểm chứng Chương 3, 5
+> sửa lỗi Chương 2 và bổ sung kiểm chứng Chương 3, 5 (nhóm trưởng thực hiện)
 
 - Hàm cũ gộp hai trị riêng cách nhau $5\cdot10^{-7}$ và báo thiếu vector riêng. Thay bước tìm nghiệm đa thức bằng phép quay Jacobi và giữ thứ tự trị riêng tăng dần.
 - Bốn ca hồi quy kiểm tra ma trận chéo hoặc sau khi quay, tại hai thang đo. Mỗi ca kiểm tra $P^T P$, tái tạo $A$ và đối chiếu trị riêng với `numpy.linalg.eigvalsh`.

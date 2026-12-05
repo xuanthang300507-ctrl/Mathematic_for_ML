@@ -1,0 +1,489 @@
+2026-11-27 17:37:37 | INFO    | optim.web_server | Ðang ch\u1ea1y web server t\u1ea1i http://127.0.0.1:8000/main.html (Ctrl+C ð\u1ec3 d\u1eebng)
+127.0.0.1 - - [27/Nov/2026 17:42:34] "GET /main.html HTTP/1.1" 200 -
+2026-11-27 17:42:34 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Sylvester cho ma tr\u1eadn 2x2.
+2026-11-27 17:42:34 | INFO    | optim.convexity | K\u1ebft qu\u1ea3 Sylvester (2x2): phân lo\u1ea1i=xac_dinh_duong, la_pd=True, la_psd=True, Delta=['2', '4']
+127.0.0.1 - - [27/Nov/2026 17:42:34] "POST /api/convexity/sylvester HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 17:42:41] "GET /main.html HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 17:42:41] "GET /report/results.json HTTP/1.1" 200 -
+2026-11-27 17:42:41 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=tong_binh_phuong, n=2, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 17:42:41 | INFO    | optim.descent | B\u1eaft ð\u1ea7u gd_fixed: hàm=<lambda>, x0=[10, 2], tol=1.0e-06, max_iter=500
+2026-11-27 17:42:41 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 17:42:41 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 4] ===
+2026-11-27 17:42:41 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (tong_binh_phuong) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -0.0496928 <= 1.0e-09).
+2026-11-27 17:42:41 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (4x2):
+  [        0,        -1]
+  [        1,         0]
+  [ 0.447214,  0.894427]
+  [-0.948683,  0.316228]
+127.0.0.1 - - [27/Nov/2026 17:42:42] code 404, message File not found
+2026-11-27 17:42:42 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=tong_binh_phuong, n=2, s\u1ed1 ði\u1ec3m=100, seed=42
+127.0.0.1 - - [27/Nov/2026 17:42:42] "GET /favicon.ico HTTP/1.1" 404 -
+2026-11-27 17:42:42 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [-1, 4, 4.47214, -0.632456]
+2026-11-27 17:42:42 | INFO    | optim.convexity | H(x) xác ð\u1ecbnh dýõng (PD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (tong_binh_phuong): lambda_min = 2 > 1.0e-09.
+2026-11-27 17:42:42 | INFO    | optim.descent | K\u1ebft thúc gd_fixed (<lambda>): converged=True, iters=315, f*=0, ||grad||=9.615e-07
+2026-11-27 17:42:42 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-47/2, x=[4, 3]
+2026-11-27 17:42:42 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=tich_hai_bien, n=2, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 17:42:42 | INFO    | optim.descent | B\u1eaft ð\u1ea7u heavy_ball: hàm=<lambda>, x0=[10, 2], alpha=1/20, beta=7/10, tol=1.0e-06
+2026-11-27 17:42:42 | INFO    | optim.thuyendao | Bý\u1edbc 2 & 3 - Ði\u1ec3m c\u1eadp b\u1edd x*=[4, 3], hý\u1edbng ði=[-2, -1], kho\u1ea3ng cách=2.23607, trong ð\u1ea3o=True
+2026-11-27 17:42:42 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i (tich_hai_bien): 103/200 m\u1eabu vi ph\u1ea1m. Ph\u1ea3n ví d\u1ee5 t\u1ea1i bý\u1edbc 44: ð\u1ed9 l\u1ec7ch = 11.8345
+2026-11-27 17:42:42 | INFO    | optim.descent | K\u1ebft thúc heavy_ball (<lambda>): converged=True, iters=95, f*=0, ||grad||=7.127e-07
+2026-11-27 17:42:42 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 17:42:42 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=tich_hai_bien, n=2, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 17:42:42 | INFO    | optim.descent | B\u1eaft ð\u1ea7u nesterov: hàm=<lambda>, x0=[10, 2], alpha=1/20, beta=7/10, tol=1.0e-06
+2026-11-27 17:42:42 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Projected GD: x0=[11/4, 9/4], alpha=1/2, tol=1.0e-06, max_iter=100
+2026-11-27 17:42:42 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i theo Hessian (tich_hai_bien): 100/100 ði\u1ec3m có lambda_min < -1.0e-09 (lambda_min nh\u1ecf nh\u1ea5t = -1, phân lo\u1ea1i=bat_dinh).
+2026-11-27 17:42:42 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=ham_mu_exp, n=1, mi\u1ec1n=[-3, 3], so_mau=200, seed=42
+2026-11-27 17:42:42 | INFO    | optim.descent | K\u1ebft thúc nesterov (<lambda>): converged=True, iters=80, f*=0, ||grad||=8.397e-07
+2026-11-27 17:42:42 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-115/8, x=[4, 3]
+2026-11-27 17:42:42 | INFO    | optim.descent | B\u1eaft ð\u1ea7u newton_damped: hàm=<lambda>, x0=[10, 2], tol=1.0e-06, max_iter=100
+2026-11-27 17:42:42 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-18, x=[4, 3]
+2026-11-27 17:42:42 | INFO    | optim.descent | K\u1ebft thúc newton_damped (<lambda>): converged=True, iters=1, f*=0, ||grad||=0.000e+00
+127.0.0.1 - - [27/Nov/2026 17:42:42] "POST /api/descent/compare HTTP/1.1" 200 -
+2026-11-27 17:42:42 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (ham_mu_exp) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -1.77083e-06 <= 1.0e-09).
+2026-11-27 17:42:42 | INFO    | optim.qp | K\u1ebft thúc Projected GD: converged=True, iters=2, f*=5/2, x*=[4, 3], trong_C=True
+2026-11-27 17:42:42 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=ham_mu_exp, n=1, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 17:42:42 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Frank–Wolfe: x0=[11/4, 9/4], buoc_nhay=line_search, tol=1.0e-06, max_iter=100
+2026-11-27 17:42:42 | INFO    | optim.convexity | H(x) xác ð\u1ecbnh dýõng (PD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (ham_mu_exp): lambda_min = 0.0520356 > 1.0e-09.
+2026-11-27 17:42:42 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 17:42:42 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=luy_thua_bac_bon, n=1, mi\u1ec1n=[-3, 3], so_mau=200, seed=42
+2026-11-27 17:42:42 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (luy_thua_bac_bon) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -0.000643722 <= 1.0e-09).
+2026-11-27 17:42:42 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=luy_thua_bac_bon, n=1, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 17:42:42 | INFO    | optim.convexity | H(x) xác ð\u1ecbnh dýõng (PD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (luy_thua_bac_bon): lambda_min = 0.000471552 > 1.0e-09.
+2026-11-27 17:42:42 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=binh_phuong_tong_hai_bien, n=2, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 17:42:42 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-73/4, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 17:42:42 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (binh_phuong_tong_hai_bien) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -0.000457393 <= 1.0e-09).
+2026-11-27 17:42:42 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 17:42:42 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=binh_phuong_tong_hai_bien, n=2, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 17:42:42 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-11, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 17:42:42 | INFO    | optim.convexity | H(x) n\u1eeda xác ð\u1ecbnh dýõng (PSD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (binh_phuong_tong_hai_bien): lambda_min = 0 >= -1.0e-09.
+2026-11-27 17:42:42 | INFO    | optim.qp | K\u1ebft thúc Frank–Wolfe: converged=True, iters=1, f*=5/2, x*=[4, 3], FW_gap=0.000e+00
+127.0.0.1 - - [27/Nov/2026 17:42:42] "POST /api/boat_island HTTP/1.1" 200 -
+2026-11-27 17:42:42 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=tri_tuyet_doi, n=1, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 17:42:42 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (tri_tuyet_doi) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = 0 <= 1.0e-09).
+2026-11-27 17:42:42 | INFO    | optim.convexity | B\u1ecf qua ki\u1ec3m tra Hessian cho 'tri_tuyet_doi': hàm không thu\u1ed9c C^2 (không kh\u1ea3 vi b\u1eadc 2).
+2026-11-27 17:42:42 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=ham_sin, n=1, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 17:42:42 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i (ham_sin): 102/200 m\u1eabu vi ph\u1ea1m. Ph\u1ea3n ví d\u1ee5 t\u1ea1i bý\u1edbc 155: ð\u1ed9 l\u1ec7ch = 1.93832
+2026-11-27 17:42:42 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=ham_sin, n=1, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 17:42:42 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i theo Hessian (ham_sin): 54/100 ði\u1ec3m có lambda_min < -1.0e-09 (lambda_min nh\u1ecf nh\u1ea5t = -0.999789, phân lo\u1ea1i=xac_dinh_am_hoac_nua_am).
+2026-11-27 17:42:42 | INFO    | optim.convexity | Hoàn thành b\u1ea3ng so sánh 2 phýõng pháp trên 7 hàm (kh\u1edbp l\xfd thuy\u1ebft: True).
+127.0.0.1 - - [27/Nov/2026 17:42:42] "POST /api/convexity/compare HTTP/1.1" 200 -
+2026-11-27 17:43:09 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 17:43:09 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 4] ===
+2026-11-27 17:43:09 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (4x2):
+  [        0,        -1]
+  [        1,         0]
+  [ 0.447214,  0.894427]
+  [-0.948683,  0.316228]
+2026-11-27 17:43:09 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [-1, 4, 4.47214, -0.632456]
+2026-11-27 17:43:09 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-47/2, x=[4, 3]
+2026-11-27 17:43:09 | INFO    | optim.thuyendao | Bý\u1edbc 2 & 3 - Ði\u1ec3m c\u1eadp b\u1edd x*=[4, 3], hý\u1edbng ði=[-2, -1], kho\u1ea3ng cách=2.23607, trong ð\u1ea3o=True
+2026-11-27 17:43:09 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 17:43:09 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Projected GD: x0=[11/4, 9/4], alpha=1/2, tol=1.0e-06, max_iter=100
+2026-11-27 17:43:09 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-115/8, x=[4, 3]
+2026-11-27 17:43:09 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-18, x=[4, 3]
+2026-11-27 17:43:09 | INFO    | optim.qp | K\u1ebft thúc Projected GD: converged=True, iters=2, f*=5/2, x*=[4, 3], trong_C=True
+2026-11-27 17:43:09 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Frank–Wolfe: x0=[11/4, 9/4], buoc_nhay=line_search, tol=1.0e-06, max_iter=100
+2026-11-27 17:43:09 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 17:43:09 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-73/4, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 17:43:09 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 17:43:09 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-11, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 17:43:09 | INFO    | optim.qp | K\u1ebft thúc Frank–Wolfe: converged=True, iters=1, f*=5/2, x*=[4, 3], FW_gap=0.000e+00
+127.0.0.1 - - [27/Nov/2026 17:43:09] "POST /api/boat_island HTTP/1.1" 200 -
+2026-11-27 17:43:12 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 17:43:12 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 4] ===
+2026-11-27 17:43:12 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (4x2):
+  [        0,        -1]
+  [        1,         0]
+  [ 0.447214,  0.894427]
+  [-0.948683,  0.316228]
+2026-11-27 17:43:12 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [-1, 4, 4.47214, -0.632456]
+2026-11-27 17:43:12 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-47/2, x=[4, 3]
+2026-11-27 17:43:12 | INFO    | optim.thuyendao | Bý\u1edbc 2 & 3 - Ði\u1ec3m c\u1eadp b\u1edd x*=[4, 3], hý\u1edbng ði=[-2, -1], kho\u1ea3ng cách=2.23607, trong ð\u1ea3o=True
+2026-11-27 17:43:12 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 17:43:12 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Projected GD: x0=[11/4, 9/4], alpha=1/2, tol=1.0e-06, max_iter=100
+2026-11-27 17:43:12 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-115/8, x=[4, 3]
+2026-11-27 17:43:12 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-18, x=[4, 3]
+2026-11-27 17:43:12 | INFO    | optim.qp | K\u1ebft thúc Projected GD: converged=True, iters=2, f*=5/2, x*=[4, 3], trong_C=True
+2026-11-27 17:43:12 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Frank–Wolfe: x0=[11/4, 9/4], buoc_nhay=line_search, tol=1.0e-06, max_iter=100
+2026-11-27 17:43:12 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 17:43:12 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-73/4, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 17:43:12 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 17:43:12 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-11, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 17:43:12 | INFO    | optim.qp | K\u1ebft thúc Frank–Wolfe: converged=True, iters=1, f*=5/2, x*=[4, 3], FW_gap=0.000e+00
+127.0.0.1 - - [27/Nov/2026 17:43:12] "POST /api/boat_island HTTP/1.1" 200 -
+2026-11-27 17:43:13 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 17:43:13 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 4] ===
+2026-11-27 17:43:13 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (4x2):
+  [        0,        -1]
+  [        1,         0]
+  [ 0.447214,  0.894427]
+  [-0.948683,  0.316228]
+2026-11-27 17:43:13 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [-1, 4, 4.47214, -0.632456]
+2026-11-27 17:43:13 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-47/2, x=[4, 3]
+2026-11-27 17:43:13 | INFO    | optim.thuyendao | Bý\u1edbc 2 & 3 - Ði\u1ec3m c\u1eadp b\u1edd x*=[4, 3], hý\u1edbng ði=[-2, -1], kho\u1ea3ng cách=2.23607, trong ð\u1ea3o=True
+2026-11-27 17:43:13 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 17:43:13 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Projected GD: x0=[11/4, 9/4], alpha=1/2, tol=1.0e-06, max_iter=100
+2026-11-27 17:43:13 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-115/8, x=[4, 3]
+2026-11-27 17:43:13 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-18, x=[4, 3]
+2026-11-27 17:43:13 | INFO    | optim.qp | K\u1ebft thúc Projected GD: converged=True, iters=2, f*=5/2, x*=[4, 3], trong_C=True
+2026-11-27 17:43:13 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Frank–Wolfe: x0=[11/4, 9/4], buoc_nhay=line_search, tol=1.0e-06, max_iter=100
+2026-11-27 17:43:13 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 17:43:13 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-73/4, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 17:43:13 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 17:43:13 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-11, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 17:43:13 | INFO    | optim.qp | K\u1ebft thúc Frank–Wolfe: converged=True, iters=1, f*=5/2, x*=[4, 3], FW_gap=0.000e+00
+127.0.0.1 - - [27/Nov/2026 17:43:13] "POST /api/boat_island HTTP/1.1" 200 -
+2026-11-27 17:43:23 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Sylvester cho ma tr\u1eadn 2x2.
+2026-11-27 17:43:23 | INFO    | optim.convexity | K\u1ebft qu\u1ea3 Sylvester (2x2): phân lo\u1ea1i=khong_psd, la_pd=False, la_psd=False, Delta=['0', '0']
+2026-11-27 17:43:23 | INFO    | optim.convexity | Ph\u1ea3n ví d\u1ee5 PSD: t\u1eadp ch\u1ec9 s\u1ed1 I=[2] có det(H_I) = -1 < 0.
+127.0.0.1 - - [27/Nov/2026 17:43:23] "POST /api/convexity/sylvester HTTP/1.1" 200 -
+2026-11-27 19:28:26 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=tong_binh_phuong, n=2, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:28:26 | INFO    | optim.descent | B\u1eaft ð\u1ea7u gd_fixed: hàm=<lambda>, x0=[10, 2], tol=1.0e-06, max_iter=500
+2026-11-27 19:28:26 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 19:28:26 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 4] ===
+2026-11-27 19:28:26 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (4x2):
+  [        0,        -1]
+  [        1,         0]
+  [ 0.447214,  0.894427]
+  [-0.948683,  0.316228]
+2026-11-27 19:28:26 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [-1, 4, 4.47214, -0.632456]
+2026-11-27 19:28:26 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-47/2, x=[4, 3]
+2026-11-27 19:28:26 | INFO    | optim.thuyendao | Bý\u1edbc 2 & 3 - Ði\u1ec3m c\u1eadp b\u1edd x*=[4, 3], hý\u1edbng ði=[-2, -1], kho\u1ea3ng cách=2.23607, trong ð\u1ea3o=True
+2026-11-27 19:28:27 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 19:28:27 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Projected GD: x0=[11/4, 9/4], alpha=1/2, tol=1.0e-06, max_iter=100
+2026-11-27 19:28:27 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-115/8, x=[4, 3]
+2026-11-27 19:28:27 | INFO    | optim.descent | K\u1ebft thúc gd_fixed (<lambda>): converged=True, iters=315, f*=0, ||grad||=9.615e-07
+2026-11-27 19:28:27 | INFO    | optim.descent | B\u1eaft ð\u1ea7u heavy_ball: hàm=<lambda>, x0=[10, 2], alpha=1/20, beta=7/10, tol=1.0e-06
+2026-11-27 19:28:27 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-18, x=[4, 3]
+2026-11-27 19:28:27 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (tong_binh_phuong) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -0.0496928 <= 1.0e-09).
+2026-11-27 19:28:27 | INFO    | optim.qp | K\u1ebft thúc Projected GD: converged=True, iters=2, f*=5/2, x*=[4, 3], trong_C=True
+2026-11-27 19:28:27 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Frank–Wolfe: x0=[11/4, 9/4], buoc_nhay=line_search, tol=1.0e-06, max_iter=100
+2026-11-27 19:28:27 | INFO    | optim.descent | K\u1ebft thúc heavy_ball (<lambda>): converged=True, iters=95, f*=0, ||grad||=7.127e-07
+2026-11-27 19:28:27 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=tong_binh_phuong, n=2, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:28:27 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 19:28:27 | INFO    | optim.descent | B\u1eaft ð\u1ea7u nesterov: hàm=<lambda>, x0=[10, 2], alpha=1/20, beta=7/10, tol=1.0e-06
+2026-11-27 19:28:27 | INFO    | optim.convexity | H(x) xác ð\u1ecbnh dýõng (PD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (tong_binh_phuong): lambda_min = 2 > 1.0e-09.
+2026-11-27 19:28:27 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=tich_hai_bien, n=2, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:28:27 | INFO    | optim.descent | K\u1ebft thúc nesterov (<lambda>): converged=True, iters=80, f*=0, ||grad||=8.397e-07
+2026-11-27 19:28:27 | INFO    | optim.descent | B\u1eaft ð\u1ea7u newton_damped: hàm=<lambda>, x0=[10, 2], tol=1.0e-06, max_iter=100
+2026-11-27 19:28:27 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-73/4, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:28:27 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 19:28:27 | INFO    | optim.descent | K\u1ebft thúc newton_damped (<lambda>): converged=True, iters=1, f*=0, ||grad||=0.000e+00
+2026-11-27 19:28:27 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i (tich_hai_bien): 103/200 m\u1eabu vi ph\u1ea1m. Ph\u1ea3n ví d\u1ee5 t\u1ea1i bý\u1edbc 44: ð\u1ed9 l\u1ec7ch = 11.8345
+127.0.0.1 - - [27/Nov/2026 19:28:27] "POST /api/descent/compare HTTP/1.1" 200 -
+2026-11-27 19:28:27 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-11, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:28:27 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=tich_hai_bien, n=2, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:28:27 | INFO    | optim.qp | K\u1ebft thúc Frank–Wolfe: converged=True, iters=1, f*=5/2, x*=[4, 3], FW_gap=0.000e+00
+127.0.0.1 - - [27/Nov/2026 19:28:27] "POST /api/boat_island HTTP/1.1" 200 -
+2026-11-27 19:28:27 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i theo Hessian (tich_hai_bien): 100/100 ði\u1ec3m có lambda_min < -1.0e-09 (lambda_min nh\u1ecf nh\u1ea5t = -1, phân lo\u1ea1i=bat_dinh).
+2026-11-27 19:28:27 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=ham_mu_exp, n=1, mi\u1ec1n=[-3, 3], so_mau=200, seed=42
+2026-11-27 19:28:27 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (ham_mu_exp) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -1.77083e-06 <= 1.0e-09).
+2026-11-27 19:28:27 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=ham_mu_exp, n=1, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:28:27 | INFO    | optim.convexity | H(x) xác ð\u1ecbnh dýõng (PD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (ham_mu_exp): lambda_min = 0.0520356 > 1.0e-09.
+2026-11-27 19:28:27 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=luy_thua_bac_bon, n=1, mi\u1ec1n=[-3, 3], so_mau=200, seed=42
+2026-11-27 19:28:27 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (luy_thua_bac_bon) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -0.000643722 <= 1.0e-09).
+2026-11-27 19:28:27 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=luy_thua_bac_bon, n=1, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:28:27 | INFO    | optim.convexity | H(x) xác ð\u1ecbnh dýõng (PD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (luy_thua_bac_bon): lambda_min = 0.000471552 > 1.0e-09.
+2026-11-27 19:28:27 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=binh_phuong_tong_hai_bien, n=2, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:28:27 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (binh_phuong_tong_hai_bien) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -0.000457393 <= 1.0e-09).
+2026-11-27 19:28:27 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=binh_phuong_tong_hai_bien, n=2, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:28:27 | INFO    | optim.convexity | H(x) n\u1eeda xác ð\u1ecbnh dýõng (PSD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (binh_phuong_tong_hai_bien): lambda_min = 0 >= -1.0e-09.
+2026-11-27 19:28:27 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=tri_tuyet_doi, n=1, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:28:27 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (tri_tuyet_doi) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = 0 <= 1.0e-09).
+2026-11-27 19:28:27 | INFO    | optim.convexity | B\u1ecf qua ki\u1ec3m tra Hessian cho 'tri_tuyet_doi': hàm không thu\u1ed9c C^2 (không kh\u1ea3 vi b\u1eadc 2).
+2026-11-27 19:28:27 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=ham_sin, n=1, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:28:27 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i (ham_sin): 102/200 m\u1eabu vi ph\u1ea1m. Ph\u1ea3n ví d\u1ee5 t\u1ea1i bý\u1edbc 155: ð\u1ed9 l\u1ec7ch = 1.93832
+2026-11-27 19:28:27 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=ham_sin, n=1, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:28:27 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i theo Hessian (ham_sin): 54/100 ði\u1ec3m có lambda_min < -1.0e-09 (lambda_min nh\u1ecf nh\u1ea5t = -0.999789, phân lo\u1ea1i=xac_dinh_am_hoac_nua_am).
+2026-11-27 19:28:27 | INFO    | optim.convexity | Hoàn thành b\u1ea3ng so sánh 2 phýõng pháp trên 7 hàm (kh\u1edbp l\xfd thuy\u1ebft: True).
+127.0.0.1 - - [27/Nov/2026 19:28:27] "POST /api/convexity/compare HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 19:35:17] "GET /main.html HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 19:35:17] "GET /report/results.json HTTP/1.1" 200 -
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=tong_binh_phuong, n=2, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:35:17 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (tong_binh_phuong) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -0.0496928 <= 1.0e-09).
+2026-11-27 19:35:17 | INFO    | optim.descent | B\u1eaft ð\u1ea7u gd_fixed: hàm=<lambda>, x0=[10, 2], tol=1.0e-06, max_iter=500
+2026-11-27 19:35:17 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 19:35:17 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 4] ===
+127.0.0.1 - - [27/Nov/2026 19:35:17] code 404, message File not found
+127.0.0.1 - - [27/Nov/2026 19:35:17] "GET /favicon.ico HTTP/1.1" 404 -
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=tong_binh_phuong, n=2, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:35:17 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (4x2):
+  [        0,        -1]
+  [        1,         0]
+  [ 0.447214,  0.894427]
+  [-0.948683,  0.316228]
+2026-11-27 19:35:17 | INFO    | optim.convexity | H(x) xác ð\u1ecbnh dýõng (PD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (tong_binh_phuong): lambda_min = 2 > 1.0e-09.
+2026-11-27 19:35:17 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [-1, 4, 4.47214, -0.632456]
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=tich_hai_bien, n=2, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:35:17 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-47/2, x=[4, 3]
+2026-11-27 19:35:17 | INFO    | optim.descent | K\u1ebft thúc gd_fixed (<lambda>): converged=True, iters=315, f*=0, ||grad||=9.615e-07
+2026-11-27 19:35:17 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i (tich_hai_bien): 103/200 m\u1eabu vi ph\u1ea1m. Ph\u1ea3n ví d\u1ee5 t\u1ea1i bý\u1edbc 44: ð\u1ed9 l\u1ec7ch = 11.8345
+2026-11-27 19:35:17 | INFO    | optim.thuyendao | Bý\u1edbc 2 & 3 - Ði\u1ec3m c\u1eadp b\u1edd x*=[4, 3], hý\u1edbng ði=[-2, -1], kho\u1ea3ng cách=2.23607, trong ð\u1ea3o=True
+2026-11-27 19:35:17 | INFO    | optim.descent | B\u1eaft ð\u1ea7u heavy_ball: hàm=<lambda>, x0=[10, 2], alpha=1/20, beta=7/10, tol=1.0e-06
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=tich_hai_bien, n=2, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:35:17 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 19:35:17 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i theo Hessian (tich_hai_bien): 100/100 ði\u1ec3m có lambda_min < -1.0e-09 (lambda_min nh\u1ecf nh\u1ea5t = -1, phân lo\u1ea1i=bat_dinh).
+2026-11-27 19:35:17 | INFO    | optim.descent | K\u1ebft thúc heavy_ball (<lambda>): converged=True, iters=95, f*=0, ||grad||=7.127e-07
+2026-11-27 19:35:17 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Projected GD: x0=[11/4, 9/4], alpha=1/2, tol=1.0e-06, max_iter=100
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=ham_mu_exp, n=1, mi\u1ec1n=[-3, 3], so_mau=200, seed=42
+2026-11-27 19:35:17 | INFO    | optim.descent | B\u1eaft ð\u1ea7u nesterov: hàm=<lambda>, x0=[10, 2], alpha=1/20, beta=7/10, tol=1.0e-06
+2026-11-27 19:35:17 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-115/8, x=[4, 3]
+2026-11-27 19:35:17 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (ham_mu_exp) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -1.77083e-06 <= 1.0e-09).
+2026-11-27 19:35:17 | INFO    | optim.descent | K\u1ebft thúc nesterov (<lambda>): converged=True, iters=80, f*=0, ||grad||=8.397e-07
+2026-11-27 19:35:17 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-18, x=[4, 3]
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=ham_mu_exp, n=1, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:35:17 | INFO    | optim.descent | B\u1eaft ð\u1ea7u newton_damped: hàm=<lambda>, x0=[10, 2], tol=1.0e-06, max_iter=100
+2026-11-27 19:35:17 | INFO    | optim.qp | K\u1ebft thúc Projected GD: converged=True, iters=2, f*=5/2, x*=[4, 3], trong_C=True
+2026-11-27 19:35:17 | INFO    | optim.convexity | H(x) xác ð\u1ecbnh dýõng (PD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (ham_mu_exp): lambda_min = 0.0520356 > 1.0e-09.
+2026-11-27 19:35:17 | INFO    | optim.descent | K\u1ebft thúc newton_damped (<lambda>): converged=True, iters=1, f*=0, ||grad||=0.000e+00
+127.0.0.1 - - [27/Nov/2026 19:35:17] "POST /api/descent/compare HTTP/1.1" 200 -
+2026-11-27 19:35:17 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Frank–Wolfe: x0=[11/4, 9/4], buoc_nhay=line_search, tol=1.0e-06, max_iter=100
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=luy_thua_bac_bon, n=1, mi\u1ec1n=[-3, 3], so_mau=200, seed=42
+2026-11-27 19:35:17 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 19:35:17 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (luy_thua_bac_bon) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -0.000643722 <= 1.0e-09).
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=luy_thua_bac_bon, n=1, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:35:17 | INFO    | optim.convexity | H(x) xác ð\u1ecbnh dýõng (PD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (luy_thua_bac_bon): lambda_min = 0.000471552 > 1.0e-09.
+2026-11-27 19:35:17 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-73/4, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=binh_phuong_tong_hai_bien, n=2, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:35:17 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 19:35:17 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (binh_phuong_tong_hai_bien) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -0.000457393 <= 1.0e-09).
+2026-11-27 19:35:17 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-11, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=binh_phuong_tong_hai_bien, n=2, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:35:17 | INFO    | optim.qp | K\u1ebft thúc Frank–Wolfe: converged=True, iters=1, f*=5/2, x*=[4, 3], FW_gap=0.000e+00
+127.0.0.1 - - [27/Nov/2026 19:35:17] "POST /api/boat_island HTTP/1.1" 200 -
+2026-11-27 19:35:17 | INFO    | optim.convexity | H(x) n\u1eeda xác ð\u1ecbnh dýõng (PSD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (binh_phuong_tong_hai_bien): lambda_min = 0 >= -1.0e-09.
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=tri_tuyet_doi, n=1, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:35:17 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (tri_tuyet_doi) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = 0 <= 1.0e-09).
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1ecf qua ki\u1ec3m tra Hessian cho 'tri_tuyet_doi': hàm không thu\u1ed9c C^2 (không kh\u1ea3 vi b\u1eadc 2).
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=ham_sin, n=1, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:35:17 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i (ham_sin): 102/200 m\u1eabu vi ph\u1ea1m. Ph\u1ea3n ví d\u1ee5 t\u1ea1i bý\u1edbc 155: ð\u1ed9 l\u1ec7ch = 1.93832
+2026-11-27 19:35:17 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=ham_sin, n=1, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:35:17 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i theo Hessian (ham_sin): 54/100 ði\u1ec3m có lambda_min < -1.0e-09 (lambda_min nh\u1ecf nh\u1ea5t = -0.999789, phân lo\u1ea1i=xac_dinh_am_hoac_nua_am).
+2026-11-27 19:35:17 | INFO    | optim.convexity | Hoàn thành b\u1ea3ng so sánh 2 phýõng pháp trên 7 hàm (kh\u1edbp l\xfd thuy\u1ebft: True).
+127.0.0.1 - - [27/Nov/2026 19:35:17] "POST /api/convexity/compare HTTP/1.1" 200 -
+2026-11-27 19:35:31 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 19:35:31 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=tong_binh_phuong, n=2, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:35:31 | INFO    | optim.descent | B\u1eaft ð\u1ea7u gd_fixed: hàm=<lambda>, x0=[10, 2], tol=1.0e-06, max_iter=500
+2026-11-27 19:35:31 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 4] ===
+2026-11-27 19:35:31 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (4x2):
+  [        0,        -1]
+  [        1,         0]
+  [ 0.447214,  0.894427]
+  [-0.948683,  0.316228]
+2026-11-27 19:35:31 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [-1, 4, 4.47214, -0.632456]
+2026-11-27 19:35:31 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-47/2, x=[4, 3]
+2026-11-27 19:35:31 | INFO    | optim.thuyendao | Bý\u1edbc 2 & 3 - Ði\u1ec3m c\u1eadp b\u1edd x*=[4, 3], hý\u1edbng ði=[-2, -1], kho\u1ea3ng cách=2.23607, trong ð\u1ea3o=True
+2026-11-27 19:35:31 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 19:35:31 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Projected GD: x0=[11/4, 9/4], alpha=1/2, tol=1.0e-06, max_iter=100
+2026-11-27 19:35:31 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-115/8, x=[4, 3]
+2026-11-27 19:35:31 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-18, x=[4, 3]
+2026-11-27 19:35:31 | INFO    | optim.qp | K\u1ebft thúc Projected GD: converged=True, iters=2, f*=5/2, x*=[4, 3], trong_C=True
+2026-11-27 19:35:31 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (tong_binh_phuong) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -0.0496928 <= 1.0e-09).
+2026-11-27 19:35:31 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Frank–Wolfe: x0=[11/4, 9/4], buoc_nhay=line_search, tol=1.0e-06, max_iter=100
+2026-11-27 19:35:31 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=tong_binh_phuong, n=2, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:35:31 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 19:35:31 | INFO    | optim.convexity | H(x) xác ð\u1ecbnh dýõng (PD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (tong_binh_phuong): lambda_min = 2 > 1.0e-09.
+2026-11-27 19:35:31 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=tich_hai_bien, n=2, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:35:31 | INFO    | optim.descent | K\u1ebft thúc gd_fixed (<lambda>): converged=True, iters=315, f*=0, ||grad||=9.615e-07
+2026-11-27 19:35:31 | INFO    | optim.descent | B\u1eaft ð\u1ea7u heavy_ball: hàm=<lambda>, x0=[10, 2], alpha=1/20, beta=7/10, tol=1.0e-06
+2026-11-27 19:35:31 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-73/4, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:35:31 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 19:35:31 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i (tich_hai_bien): 103/200 m\u1eabu vi ph\u1ea1m. Ph\u1ea3n ví d\u1ee5 t\u1ea1i bý\u1edbc 44: ð\u1ed9 l\u1ec7ch = 11.8345
+2026-11-27 19:35:31 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-11, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:35:31 | INFO    | optim.qp | K\u1ebft thúc Frank–Wolfe: converged=True, iters=1, f*=5/2, x*=[4, 3], FW_gap=0.000e+00
+127.0.0.1 - - [27/Nov/2026 19:35:31] "POST /api/boat_island HTTP/1.1" 200 -
+2026-11-27 19:35:31 | INFO    | optim.descent | K\u1ebft thúc heavy_ball (<lambda>): converged=True, iters=95, f*=0, ||grad||=7.127e-07
+2026-11-27 19:35:31 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=tich_hai_bien, n=2, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:35:31 | INFO    | optim.descent | B\u1eaft ð\u1ea7u nesterov: hàm=<lambda>, x0=[10, 2], alpha=1/20, beta=7/10, tol=1.0e-06
+2026-11-27 19:35:31 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i theo Hessian (tich_hai_bien): 100/100 ði\u1ec3m có lambda_min < -1.0e-09 (lambda_min nh\u1ecf nh\u1ea5t = -1, phân lo\u1ea1i=bat_dinh).
+2026-11-27 19:35:31 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=ham_mu_exp, n=1, mi\u1ec1n=[-3, 3], so_mau=200, seed=42
+2026-11-27 19:35:31 | INFO    | optim.descent | K\u1ebft thúc nesterov (<lambda>): converged=True, iters=80, f*=0, ||grad||=8.397e-07
+2026-11-27 19:35:31 | INFO    | optim.descent | B\u1eaft ð\u1ea7u newton_damped: hàm=<lambda>, x0=[10, 2], tol=1.0e-06, max_iter=100
+2026-11-27 19:35:31 | INFO    | optim.descent | K\u1ebft thúc newton_damped (<lambda>): converged=True, iters=1, f*=0, ||grad||=0.000e+00
+127.0.0.1 - - [27/Nov/2026 19:35:31] "POST /api/descent/compare HTTP/1.1" 200 -
+2026-11-27 19:35:31 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (ham_mu_exp) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -1.77083e-06 <= 1.0e-09).
+2026-11-27 19:35:31 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=ham_mu_exp, n=1, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:35:31 | INFO    | optim.convexity | H(x) xác ð\u1ecbnh dýõng (PD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (ham_mu_exp): lambda_min = 0.0520356 > 1.0e-09.
+2026-11-27 19:35:31 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=luy_thua_bac_bon, n=1, mi\u1ec1n=[-3, 3], so_mau=200, seed=42
+2026-11-27 19:35:31 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (luy_thua_bac_bon) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -0.000643722 <= 1.0e-09).
+2026-11-27 19:35:31 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=luy_thua_bac_bon, n=1, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:35:31 | INFO    | optim.convexity | H(x) xác ð\u1ecbnh dýõng (PD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (luy_thua_bac_bon): lambda_min = 0.000471552 > 1.0e-09.
+2026-11-27 19:35:31 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=binh_phuong_tong_hai_bien, n=2, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:35:31 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (binh_phuong_tong_hai_bien) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = -0.000457393 <= 1.0e-09).
+2026-11-27 19:35:31 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=binh_phuong_tong_hai_bien, n=2, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:35:31 | INFO    | optim.convexity | H(x) n\u1eeda xác ð\u1ecbnh dýõng (PSD) t\u1ea1i c\u1ea3 100 ði\u1ec3m (binh_phuong_tong_hai_bien): lambda_min = 0 >= -1.0e-09.
+2026-11-27 19:35:31 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=tri_tuyet_doi, n=1, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:35:31 | INFO    | optim.convexity | Không phát hi\u1ec7n vi ph\u1ea1m (tri_tuyet_doi) trên 200 m\u1eabu (ð\u1ed9 l\u1ec7ch l\u1edbn nh\u1ea5t = 0 <= 1.0e-09).
+2026-11-27 19:35:31 | INFO    | optim.convexity | B\u1ecf qua ki\u1ec3m tra Hessian cho 'tri_tuyet_doi': hàm không thu\u1ed9c C^2 (không kh\u1ea3 vi b\u1eadc 2).
+2026-11-27 19:35:31 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra theo ð\u1ecbnh ngh\u0129a Jensen: hàm=ham_sin, n=1, mi\u1ec1n=[-5, 5], so_mau=200, seed=42
+2026-11-27 19:35:31 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i (ham_sin): 102/200 m\u1eabu vi ph\u1ea1m. Ph\u1ea3n ví d\u1ee5 t\u1ea1i bý\u1edbc 155: ð\u1ed9 l\u1ec7ch = 1.93832
+2026-11-27 19:35:32 | INFO    | optim.convexity | B\u1eaft ð\u1ea7u ki\u1ec3m tra Hessian b\u1eb1ng tr\u1ecb riêng: hàm=ham_sin, n=1, s\u1ed1 ði\u1ec3m=100, seed=42
+2026-11-27 19:35:32 | INFO    | optim.convexity | BÁC B\u1ece tính l\u1ed3i theo Hessian (ham_sin): 54/100 ði\u1ec3m có lambda_min < -1.0e-09 (lambda_min nh\u1ecf nh\u1ea5t = -0.999789, phân lo\u1ea1i=xac_dinh_am_hoac_nua_am).
+2026-11-27 19:35:32 | INFO    | optim.convexity | Hoàn thành b\u1ea3ng so sánh 2 phýõng pháp trên 7 hàm (kh\u1edbp l\xfd thuy\u1ebft: True).
+127.0.0.1 - - [27/Nov/2026 19:35:32] "POST /api/convexity/compare HTTP/1.1" 200 -
+2026-11-27 19:36:31 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 19:36:31 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 4] ===
+2026-11-27 19:36:31 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (4x2):
+  [        0,        -1]
+  [        1,         0]
+  [ 0.447214,  0.894427]
+  [-0.948683,  0.316228]
+2026-11-27 19:36:31 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [-1, 4, 4.47214, -0.632456]
+2026-11-27 19:36:31 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-47/2, x=[4, 3]
+2026-11-27 19:36:31 | INFO    | optim.thuyendao | Bý\u1edbc 2 & 3 - Ði\u1ec3m c\u1eadp b\u1edd x*=[4, 3], hý\u1edbng ði=[-2, -1], kho\u1ea3ng cách=2.23607, trong ð\u1ea3o=True
+2026-11-27 19:36:31 | INFO    | optim.qp | Chuy\u1ec3n ða giác 4 ð\u1ec9nh -> G (4x2), h (4).
+2026-11-27 19:36:31 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Projected GD: x0=[11/4, 9/4], alpha=1/2, tol=1.0e-06, max_iter=100
+2026-11-27 19:36:31 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-115/8, x=[4, 3]
+2026-11-27 19:36:31 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-18, x=[4, 3]
+2026-11-27 19:36:31 | INFO    | optim.qp | K\u1ebft thúc Projected GD: converged=True, iters=2, f*=5/2, x*=[4, 3], trong_C=True
+2026-11-27 19:36:31 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Frank–Wolfe: x0=[11/4, 9/4], buoc_nhay=line_search, tol=1.0e-06, max_iter=100
+2026-11-27 19:36:31 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 19:36:31 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-73/4, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:36:31 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=4, m_eq=0, solver=scipy
+2026-11-27 19:36:31 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-11, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:36:31 | INFO    | optim.qp | K\u1ebft thúc Frank–Wolfe: converged=True, iters=1, f*=5/2, x*=[4, 3], FW_gap=0.000e+00
+127.0.0.1 - - [27/Nov/2026 19:36:31] "POST /api/boat_island HTTP/1.1" 200 -
+2026-11-27 19:37:17 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:37:17 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 4] ===
+2026-11-27 19:37:17 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (5x2):
+  [-0.822909,  0.568174]
+  [-0.447214, -0.894427]
+  [       -1,         0]
+  [        0,         1]
+  [ 0.823432, -0.567415]
+2026-11-27 19:37:17 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [0.626878, -4.47214, -4, 1, 0.256016]
+2026-11-27 19:37:17 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=False, f*=None, x=[1, 1]
+2026-11-27 19:37:17 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:37:17 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=False, f*=None, x=[1, 1]
+127.0.0.1 - - [27/Nov/2026 19:37:17] "POST /api/boat_island HTTP/1.1" 400 -
+2026-11-27 19:37:32 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:37:32 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 4] ===
+2026-11-27 19:37:32 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (5x2):
+  [-0.822192,   0.56921]
+  [-0.447214, -0.894427]
+  [       -1,         0]
+  [        0,         1]
+  [ 0.836461, -0.548026]
+2026-11-27 19:37:32 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [0.632456, -4.47214, -4, 1, 0.288435]
+2026-11-27 19:37:32 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=False, f*=None, x=[1, 1]
+2026-11-27 19:37:32 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:37:32 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=False, f*=None, x=[1, 1]
+127.0.0.1 - - [27/Nov/2026 19:37:32] "POST /api/boat_island HTTP/1.1" 400 -
+2026-11-27 19:37:41 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:37:41 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 4] ===
+2026-11-27 19:37:41 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (5x2):
+  [-0.496139,  0.868243]
+  [-0.447214, -0.894427]
+  [       -1,         0]
+  [        0,         1]
+  [ 0.548026, -0.836461]
+2026-11-27 19:37:41 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [2.48069, -4.47214, -4, 1, -0.288435]
+2026-11-27 19:37:41 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=False, f*=None, x=[27/20, 1]
+2026-11-27 19:37:41 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:37:41 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=False, f*=None, x=[27/20, 1]
+127.0.0.1 - - [27/Nov/2026 19:37:42] "POST /api/boat_island HTTP/1.1" 400 -
+2026-11-27 19:37:55 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:37:55 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 4] ===
+2026-11-27 19:37:55 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (5x2):
+  [-0.573462,  0.819232]
+  [-0.447214, -0.894427]
+  [       -1,         0]
+  [        0,         1]
+  [ 0.672673,  -0.73994]
+2026-11-27 19:37:55 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [2.13, -4.47214, -4, 1, -0.0672673]
+2026-11-27 19:37:55 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=False, f*=None, x=[1.07317, 1]
+2026-11-27 19:37:55 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:37:55 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=False, f*=None, x=[1.07317, 1]
+127.0.0.1 - - [27/Nov/2026 19:37:55] "POST /api/boat_island HTTP/1.1" 400 -
+127.0.0.1 - - [27/Nov/2026 19:38:02] "POST /api/boat_island HTTP/1.1" 400 -
+2026-11-27 19:38:17 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:38:17 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 4] ===
+2026-11-27 19:38:17 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (5x2):
+  [        0,        -1]
+  [        1,         0]
+  [ 0.447214,  0.894427]
+  [-0.707107,  0.707107]
+  [       -1,         0]
+2026-11-27 19:38:17 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [-1, 4, 4.47214, 1.41421, -1]
+2026-11-27 19:38:17 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-47/2, x=[4, 3]
+2026-11-27 19:38:17 | INFO    | optim.thuyendao | Bý\u1edbc 2 & 3 - Ði\u1ec3m c\u1eadp b\u1edd x*=[4, 3], hý\u1edbng ði=[-2, -1], kho\u1ea3ng cách=2.23607, trong ð\u1ea3o=True
+2026-11-27 19:38:17 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:38:17 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Projected GD: x0=[12/5, 12/5], alpha=1/2, tol=1.0e-06, max_iter=100
+2026-11-27 19:38:17 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-139/10, x=[4, 3]
+2026-11-27 19:38:17 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-18, x=[4, 3]
+2026-11-27 19:38:17 | INFO    | optim.qp | K\u1ebft thúc Projected GD: converged=True, iters=2, f*=5/2, x*=[4, 3], trong_C=True
+2026-11-27 19:38:17 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Frank–Wolfe: x0=[12/5, 12/5], buoc_nhay=line_search, tol=1.0e-06, max_iter=100
+2026-11-27 19:38:17 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=5, m_eq=0, solver=scipy
+2026-11-27 19:38:17 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-96/5, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:38:17 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=5, m_eq=0, solver=scipy
+2026-11-27 19:38:17 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-11, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:38:17 | INFO    | optim.qp | K\u1ebft thúc Frank–Wolfe: converged=True, iters=1, f*=5/2, x*=[4, 3], FW_gap=0.000e+00
+127.0.0.1 - - [27/Nov/2026 19:38:17] "POST /api/boat_island HTTP/1.1" 200 -
+2026-11-27 19:38:28 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:38:28 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[6, 3] ===
+2026-11-27 19:38:28 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (5x2):
+  [        0,        -1]
+  [        1,         0]
+  [ 0.447214,  0.894427]
+  [-0.707107,  0.707107]
+  [       -1,         0]
+2026-11-27 19:38:28 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [-1, 4, 4.47214, 1.41421, -1]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-41/2, x=[4, 3]
+2026-11-27 19:38:28 | INFO    | optim.thuyendao | Bý\u1edbc 2 & 3 - Ði\u1ec3m c\u1eadp b\u1edd x*=[4, 3], hý\u1edbng ði=[-2, 0], kho\u1ea3ng cách=2, trong ð\u1ea3o=True
+2026-11-27 19:38:28 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:38:28 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Projected GD: x0=[12/5, 12/5], alpha=1/2, tol=1.0e-06, max_iter=100
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-2489/200, x=[4, 27/10]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-12849/800, x=[4, 57/20]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-52089/3200, x=[4, 117/40]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.3882, x=[4, 237/80]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.4439, x=[4, 477/160]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.4719, x=[4, 957/320]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.4859, x=[4, 1917/640]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.493, x=[4, 3837/1280]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.4965, x=[4, 7677/2560]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.4982, x=[4, 15357/5120]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.4991, x=[4, 2.99971]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.4996, x=[4, 2.99985]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.4998, x=[4, 2.99993]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.4999, x=[4, 2.99996]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.4999, x=[4, 2.99998]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.5, x=[4, 2.99999]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.5, x=[4, 3]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.5, x=[4, 3]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.5, x=[4, 3]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.5, x=[4, 3]
+2026-11-27 19:38:28 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-16.5, x=[4, 3]
+2026-11-27 19:38:28 | INFO    | optim.qp | K\u1ebft thúc Projected GD: converged=True, iters=21, f*=2, x*=[4, 3], trong_C=True
+2026-11-27 19:38:28 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Frank–Wolfe: x0=[12/5, 12/5], buoc_nhay=line_search, tol=1.0e-06, max_iter=100
+2026-11-27 19:38:28 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=5, m_eq=0, solver=scipy
+2026-11-27 19:38:28 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-81/5, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:38:28 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=5, m_eq=0, solver=scipy
+2026-11-27 19:38:28 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-8, x=[4, 1], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:38:28 | INFO    | optim.qp | K\u1ebft thúc Frank–Wolfe: converged=True, iters=1, f*=2, x*=[4, 3], FW_gap=8.882e-16
+127.0.0.1 - - [27/Nov/2026 19:38:28] "POST /api/boat_island HTTP/1.1" 200 -
+2026-11-27 19:38:48 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:38:48 | INFO    | optim.thuyendao | === B\u1eaeT Ð\u1ea6U GI\u1ea2I CON THUY\u1ec0N – Ð\u1ea2O: a=[15, 20] ===
+2026-11-27 19:38:48 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Ma tr\u1eadn ràng bu\u1ed9c G (5x2):
+  [        0,        -1]
+  [        1,         0]
+  [ 0.447214,  0.894427]
+  [-0.707107,  0.707107]
+  [       -1,         0]
+2026-11-27 19:38:48 | INFO    | optim.thuyendao | Bý\u1edbc 1 - Vector h = [-1, 4, 4.47214, 1.41421, -1]
+2026-11-27 19:38:48 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-215/2, x=[4, 3]
+2026-11-27 19:38:48 | INFO    | optim.thuyendao | Bý\u1edbc 2 & 3 - Ði\u1ec3m c\u1eadp b\u1edd x*=[4, 3], hý\u1edbng ði=[-11, -17], kho\u1ea3ng cách=20.2485, trong ð\u1ea3o=True
+2026-11-27 19:38:48 | INFO    | optim.qp | Chuy\u1ec3n ða giác 5 ð\u1ec9nh -> G (5x2), h (5).
+2026-11-27 19:38:48 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Projected GD: x0=[12/5, 12/5], alpha=1/2, tol=1.0e-06, max_iter=100
+2026-11-27 19:38:48 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-559/10, x=[4, 3]
+2026-11-27 19:38:48 | INFO    | optim.qp | Gi\u1ea3i QP (scipy): thanh_cong=True, f*=-60, x=[4, 3]
+2026-11-27 19:38:48 | INFO    | optim.qp | K\u1ebft thúc Projected GD: converged=True, iters=2, f*=205, x*=[4, 3], trong_C=True
+2026-11-27 19:38:48 | INFO    | optim.qp | B\u1eaft ð\u1ea7u Frank–Wolfe: x0=[12/5, 12/5], buoc_nhay=line_search, tol=1.0e-06, max_iter=100
+2026-11-27 19:38:48 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=5, m_eq=0, solver=scipy
+2026-11-27 19:38:48 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-516/5, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:38:48 | INFO    | optim.lp | B\u1eaft ð\u1ea7u gi\u1ea3i LP: n=2, m_ub=5, m_eq=0, solver=scipy
+2026-11-27 19:38:48 | INFO    | optim.lp | Gi\u1ea3i LP xong (scipy): thanh_cong=True, f*=-95, x=[4, 3], kha_thi=True (max_vi_pham=0.00e+00)
+2026-11-27 19:38:48 | INFO    | optim.qp | K\u1ebft thúc Frank–Wolfe: converged=True, iters=1, f*=205, x*=[4, 3], FW_gap=0.000e+00
+127.0.0.1 - - [27/Nov/2026 19:38:48] "POST /api/boat_island HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 13:11:15] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 13:11:15] code 404, message File not found
+127.0.0.1 - - [02/Dec/2026 13:11:15] "GET /assets/math-view.js HTTP/1.1" 404 -
