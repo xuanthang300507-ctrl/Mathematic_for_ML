@@ -6,13 +6,13 @@ Bản trực tuyến: https://mathematic-for-ml-ecru.vercel.app
 
 ## Nội dung và phân công
 
-| Chương | Chủ đề | Bài thực hành trong giao diện | Phụ trách |
-| --- | --- | --- | --- |
-| [1](chapters/ch1_linear_algebra/spec.md) | Ma trận và định thức | Nhân ma trận, nghịch đảo, định thức, nhận dạng ma trận | Trần Thị Thu Hằng |
-| [2](chapters/ch2_vector_spaces/spec.md) | Không gian vector | Cơ sở, Gram–Schmidt, ảnh và hạt nhân, đổi cơ sở, chéo hóa, Cholesky | Nguyễn Võ Hưng Phát |
-| [3](chapters/ch3_matrix_calculus/README.md) | Giải tích ma trận | Gradient, Hessian, khai triển Taylor, đạo hàm của hàm mất mát hồi quy | Tăng Quốc Anh |
-| [5](chapters/ch5_optimization/README.md) | Các bài toán tối ưu | Tính lồi, GD và Newton, quy hoạch tuyến tính, Lagrange, Con thuyền – Đảo | Lưu Minh Hoà |
-| [6](chapters/ch6_estimation/README.md) | Đặc trưng mẫu và ước lượng | Thống kê mẫu, khoảng tin cậy, hồi quy, MLE, MAP | Nguyễn Xuân Thắng |
+| Chương | Chủ đề | Bài thực hành trong giao diện | Phụ trách | Mã sinh viên |
+| --- | --- | --- | --- | --- |
+| [1](chapters/ch1_linear_algebra/spec.md) | Ma trận và định thức | Nhân ma trận, nghịch đảo, định thức, nhận dạng ma trận | Trần Thị Thu Hằng | `066306012819` |
+| [2](chapters/ch2_vector_spaces/spec.md) | Không gian vector | Cơ sở, Gram–Schmidt, ảnh và hạt nhân, đổi cơ sở, chéo hóa, Cholesky | Nguyễn Võ Hưng Phát | `052207012957` |
+| [3](chapters/ch3_matrix_calculus/README.md) | Giải tích ma trận | Gradient, Hessian, khai triển Taylor, đạo hàm của hàm mất mát hồi quy | Tăng Quốc Anh | `064206009890` |
+| [5](chapters/ch5_optimization/README.md) | Các bài toán tối ưu | Tính lồi, GD và Newton, quy hoạch tuyến tính, Lagrange, Con thuyền – Đảo | Lưu Minh Hoà | `038206015438` |
+| [6](chapters/ch6_estimation/README.md) | Đặc trưng mẫu và ước lượng | Thống kê mẫu, khoảng tin cậy, hồi quy, MLE, MAP | Nguyễn Xuân Thắng | `060207005808` |
 
 Giao diện chung chỉ gồm Chương 1, 2, 3, 5 và 6. Chương 4 chưa có nội dung và không nằm trong phạm vi hiện tại.
 
