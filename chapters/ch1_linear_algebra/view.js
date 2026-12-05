@@ -3,17 +3,109 @@
 const exercises = JSON.parse(document.querySelector("#exercise-data").textContent);
 const form = document.querySelector("#matrix-form");
 const operation = document.querySelector("#operation");
-const matrixA = document.querySelector("#matrix-a");
-const matrixB = document.querySelector("#matrix-b");
-const matrixBField = document.querySelector("#matrix-b-field");
 const result = document.querySelector("#matrix-result");
 const errorMessage = document.querySelector("#form-error");
 const submit = form.querySelector('button[type="submit"]');
 const exampleButton = document.querySelector("#load-example");
 const edgeButton = document.querySelector("#load-edge");
 
+const MAX_SIZE = 12;
 const numberFormat = new Intl.NumberFormat("vi-VN", { maximumSignificantDigits: 8 });
 let pendingRequest = null;
+
+const matrices = ["a", "b"].map((id) => ({
+  id,
+  name: id.toUpperCase(),
+  block: document.querySelector(`#matrix-${id}-container`),
+  grid: document.querySelector(`#matrix-${id}-grid`),
+  rows: document.querySelector(`#rows-${id}`),
+  cols: document.querySelector(`#cols-${id}`),
+  error: document.querySelector(`#matrix-${id}-error`),
+}));
+const [matrixA, matrixB] = matrices;
+
+function cellsOf(matrix) {
+  return [...matrix.grid.querySelectorAll(".matrix-cell-input")];
+}
+
+function currentValues(matrix) {
+  const columns = Number(matrix.grid.dataset.cols) || 0;
+  const values = [];
+  cellsOf(matrix).forEach((cell, index) => {
+    const row = Math.floor(index / columns);
+    (values[row] ??= []).push(cell.value);
+  });
+  return values;
+}
+
+function parseSize(input, label) {
+  const text = input.value.trim();
+  if (!/^\d+$/.test(text) || Number(text) < 1 || Number(text) > MAX_SIZE) {
+    throw new Error(`${label} phải là số nguyên từ 1 đến ${MAX_SIZE}.`);
+  }
+  return Number(text);
+}
+
+function buildGrid(matrix, rows, cols, values = []) {
+  const grid = document.createElement("div");
+  grid.className = "matrix-grid";
+  grid.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+  grid.setAttribute("role", "group");
+  grid.setAttribute("aria-label", `Các phần tử của ma trận ${matrix.name}`);
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < cols; j++) {
+      const name = `${matrix.name}${i + 1}${j + 1}`;
+      const cell = document.createElement("div");
+      cell.className = "matrix-cell";
+      const label = document.createElement("span");
+      label.className = "matrix-cell-label";
+      label.textContent = name;
+      label.setAttribute("aria-hidden", "true");
+      const input = document.createElement("input");
+      input.className = "matrix-cell-input";
+      input.type = "text";
+      input.inputMode = "decimal";
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      input.value = values[i]?.[j] ?? "0";
+      input.setAttribute("aria-label", `Phần tử ${name}`);
+      input.dataset.row = i;
+      input.dataset.col = j;
+      cell.append(label, input);
+      grid.append(cell);
+    }
+  }
+  matrix.grid.dataset.rows = rows;
+  matrix.grid.dataset.cols = cols;
+  matrix.grid.replaceChildren(grid);
+}
+
+function setMatrix(matrix, values) {
+  matrix.rows.value = values.length;
+  matrix.cols.value = values[0].length;
+  [matrix.rows, matrix.cols].forEach((input) => input.removeAttribute("aria-invalid"));
+  matrix.error.textContent = "";
+  buildGrid(matrix, values.length, values[0].length, values.map((row) => row.map(String)));
+}
+
+function resizeMatrix(matrix) {
+  try {
+    const rows = parseSize(matrix.rows, "Số hàng");
+    const cols = parseSize(matrix.cols, "Số cột");
+    const previous = currentValues(matrix);
+    matrix.rows.removeAttribute("aria-invalid");
+    matrix.cols.removeAttribute("aria-invalid");
+    matrix.error.textContent = "";
+    buildGrid(matrix, rows, cols, previous);
+  } catch (error) {
+    matrix.rows.setAttribute("aria-invalid", String(!/^\d+$/.test(matrix.rows.value.trim())
+      || Number(matrix.rows.value) < 1 || Number(matrix.rows.value) > MAX_SIZE));
+    matrix.cols.setAttribute("aria-invalid", String(!/^\d+$/.test(matrix.cols.value.trim())
+      || Number(matrix.cols.value) < 1 || Number(matrix.cols.value) > MAX_SIZE));
+    matrix.error.textContent = error.message;
+  }
+  resetFeedback("Kích cỡ đã thay đổi. Điền các phần tử rồi chọn “Kiểm tra và tính”.");
+}
 
 function parseNumber(token, label) {
   const value = mathView.parseReal(token);
@@ -23,39 +115,34 @@ function parseNumber(token, label) {
   return value;
 }
 
-function parseMatrix(input) {
-  const label = document.querySelector(`#${input.id}-label`).textContent;
-  const rows = input.value.split(/\r?\n/)
-    .map((row, index) => ({ value: row.trim(), line: index + 1 }))
-    .filter((row) => row.value);
-  if (rows.length === 0 || rows.length > 12) {
-    throw new Error(`${label} cần từ 1 đến 12 hàng.`);
-  }
-  const width = rows[0].value.split(/\s+/).length;
-  if (width > 12) throw new Error(`Hàng ${rows[0].line} cần có tối đa 12 giá trị.`);
-  return rows.map(({value, line}) => {
-    const tokens = value.split(/\s+/);
-    if (tokens.length !== width) {
-      throw new Error(`Hàng ${line} cần ${width} giá trị như hàng đầu.`);
-    }
-    try {
-      return tokens.map((token) => parseNumber(token, label));
-    } catch (error) {
-      throw new Error(`Hàng ${line}: ${error.message}`);
-    }
-  });
-}
-
-function validateMatrix(input) {
-  const message = document.querySelector(`#${input.id}-error`);
-  try {
-    const value = input.disabled ? [] : parseMatrix(input);
-    mathView.fieldError(input, message, "");
-    return value;
-  } catch (error) {
-    mathView.fieldError(input, message, error.message);
+function readMatrix(matrix) {
+  const rows = Number(matrix.grid.dataset.rows);
+  const cols = Number(matrix.grid.dataset.cols);
+  if (matrix.rows.getAttribute("aria-invalid") === "true" || matrix.cols.getAttribute("aria-invalid") === "true") {
     return null;
   }
+  const value = Array.from({ length: rows }, () => Array(cols).fill(0));
+  const problems = [];
+  for (const cell of cellsOf(matrix)) {
+    const name = cell.getAttribute("aria-label").replace("Phần tử ", "");
+    const text = cell.value.trim();
+    cell.removeAttribute("aria-invalid");
+    try {
+      if (!text) throw new Error(`Ô ${name} đang trống.`);
+      value[cell.dataset.row][cell.dataset.col] = parseNumber(text, `Ô ${name}`);
+    } catch (error) {
+      cell.setAttribute("aria-invalid", "true");
+      problems.push(`Ô ${name}: ${error.message.replace(`Ô ${name} `, "")}`);
+    }
+  }
+  if (problems.length) {
+    const extra = problems.length > 1 ? ` (và ${problems.length - 1} ô khác)` : "";
+    matrix.error.textContent = problems[0] + extra;
+    cellsOf(matrix).find((cell) => cell.getAttribute("aria-invalid") === "true").focus();
+    return null;
+  }
+  matrix.error.textContent = "";
+  return value;
 }
 
 function formatValue(value) {
@@ -150,10 +237,8 @@ function resetFeedback(message) {
 }
 
 function loadPreset(preset) {
-  const asText = (matrix) => matrix?.map((row) => row.join(" ")).join("\n") ?? "";
-  matrixA.value = asText(preset.a);
-  matrixB.value = asText(preset.b);
-  [matrixA, matrixB].forEach(validateMatrix);
+  setMatrix(matrixA, preset.a);
+  if (preset.b) setMatrix(matrixB, preset.b);
   resetFeedback("Chọn “Kiểm tra và tính” để xem kết quả với dữ liệu hiện tại.");
 }
 
@@ -168,21 +253,18 @@ function selectExercise() {
     return item;
   });
   document.querySelector("#exercise-conditions").replaceChildren(...conditions);
-  document.querySelector("#matrix-a-label").textContent = exercise.labelA ?? "Ma trận A";
-  document.querySelector("#matrix-b-label").textContent = exercise.labelB ?? "Ma trận B";
-  matrixBField.hidden = !exercise.b;
-  matrixB.disabled = !exercise.b;
-  matrixB.required = Boolean(exercise.b);
+  matrixA.block.querySelector("legend").textContent = exercise.labelA ?? "Ma trận A";
+  matrixB.block.querySelector("legend").textContent = exercise.labelB ?? "Ma trận B";
+  matrixB.block.hidden = !exercise.b;
   edgeButton.textContent = exercise.edgeLabel;
   loadPreset(exercise);
 }
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const a = validateMatrix(matrixA);
-  const b = validateMatrix(matrixB);
-  if (!a || !b) {
-    (a ? matrixB : matrixA).focus();
+  const a = readMatrix(matrixA);
+  const b = matrixB.block.hidden ? undefined : readMatrix(matrixB);
+  if (!a || b === null) {
     return;
   }
   resetFeedback("Đang kiểm tra dữ liệu…");
@@ -190,7 +272,7 @@ form.addEventListener("submit", async (event) => {
   pendingRequest = request;
   try {
     const body = { operation: operation.value, a };
-    if (!matrixB.disabled) {
+    if (b) {
       body.b = b;
     }
     submit.disabled = true;
@@ -231,9 +313,12 @@ form.addEventListener("submit", async (event) => {
 operation.addEventListener("change", selectExercise);
 exampleButton.addEventListener("click", () => loadPreset(exercises[operation.value]));
 edgeButton.addEventListener("click", () => loadPreset(exercises[operation.value].edge));
-for (const input of [matrixA, matrixB]) {
-  input.addEventListener("input", () => {
-    validateMatrix(input);
+for (const matrix of matrices) {
+  matrix.rows.addEventListener("change", () => resizeMatrix(matrix));
+  matrix.cols.addEventListener("change", () => resizeMatrix(matrix));
+  matrix.grid.addEventListener("input", (event) => {
+    event.target.removeAttribute("aria-invalid");
+    matrix.error.textContent = "";
     resetFeedback("Dữ liệu đã thay đổi. Kiểm tra lại để xem kết quả.");
   });
 }

@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   color-scheme: light;
   font-family: "Segoe UI", system-ui, sans-serif;
   color: #172e28;
@@ -87,6 +87,42 @@ button:disabled { cursor: wait; opacity: .65; }
 .matrix-scroll { max-width: 100%; overflow-x: auto; }
 .matrix-table { border-collapse: collapse; margin: 4px 0; font-variant-numeric: tabular-nums; }
 .matrix-table td, .matrix-table th { padding: 4px 9px; border: 1px solid #dce9e0; text-align: right; white-space: nowrap; }
+/* Nhập ma trận theo lưới */
+.matrix-block { min-width: 0; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: #fafcfb; }
+.matrix-block legend { padding: 0 6px; color: var(--ink); font-weight: 650; font-size: .95rem; }
+.matrix-size { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-bottom: 10px; }
+.matrix-size label { display: grid; gap: 3px; color: var(--muted); font-size: .82rem; font-weight: 600; }
+.size-input {
+  width: 74px;
+  min-height: 38px;
+  padding: 6px 8px;
+  border: 1px solid #adc6b8;
+  border-radius: 7px;
+  color: var(--ink);
+  background: #fff;
+  text-align: center;
+  font-size: .95rem;
+}
+.size-input[aria-invalid="true"] { border-color: #9f241a; }
+.size-sep { padding-bottom: 8px; color: var(--muted); font-weight: 700; }
+.matrix-grid-container { max-width: 100%; overflow-x: auto; padding-bottom: 4px; }
+.matrix-grid { display: inline-grid; gap: 6px; padding: 10px; border: 1px solid #dce9e0; border-radius: 8px; background: #fff; }
+.matrix-cell { display: grid; justify-items: center; gap: 2px; }
+.matrix-cell-label { min-height: 14px; color: #6d8f81; font-size: .7rem; font-weight: 600; line-height: 1; }
+.matrix-cell-input {
+  width: 58px;
+  min-height: 38px;
+  padding: 5px 6px;
+  border: 1px solid #adc6b8;
+  border-radius: 6px;
+  color: var(--ink);
+  background: #fff;
+  text-align: center;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: .92rem;
+}
+.matrix-cell-input:focus { border-color: var(--accent); background: #f6fbf9; }
+.matrix-cell-input[aria-invalid="true"] { border-color: #9f241a; background: #fdf3f2; }
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -101,4 +137,5 @@ button:disabled { cursor: wait; opacity: .65; }
 
 @media (max-width: 770px) {
   .lesson-workspace { grid-template-columns: minmax(0, 1fr); }
+  .matrix-cell-input { width: 50px; min-height: 40px; font-size: .88rem; }
 }

@@ -30,19 +30,41 @@
               <option value="recognize">Nhận dạng ma trận</option>
             </select>
           </label>
-          <p id="matrix-help" class="guide">Mỗi hàng viết trên một dòng, các số cách nhau bằng dấu cách. Có thể nhập 0.5 hoặc 1/2. Tối đa 12 hàng và 12 cột.</p>
+
+          <p id="matrix-help" class="guide">Chọn kích cỡ rồi điền từng phần tử. Có thể nhập 0.5 hoặc 1/2. Tối đa 12 hàng và 12 cột.</p>
+
           <div class="lesson-fields">
-            <label class="field" for="matrix-a">
-              <span id="matrix-a-label">Ma trận A</span>
-              <textarea id="matrix-a" rows="4" spellcheck="false" aria-describedby="matrix-help matrix-a-error" required></textarea>
+            <fieldset class="matrix-block" id="matrix-a-container">
+              <legend id="matrix-a-label">Ma trận A</legend>
+              <div class="matrix-size">
+                <label for="rows-a">Số hàng
+                  <input type="number" id="rows-a" class="size-input" min="1" max="12" value="2" inputmode="numeric">
+                </label>
+                <span class="size-sep" aria-hidden="true">×</span>
+                <label for="cols-a">Số cột
+                  <input type="number" id="cols-a" class="size-input" min="1" max="12" value="2" inputmode="numeric">
+                </label>
+              </div>
+              <div id="matrix-a-grid" class="matrix-grid-container"></div>
               <span id="matrix-a-error" class="field-error" aria-live="polite"></span>
-            </label>
-            <label class="field" for="matrix-b" id="matrix-b-field" hidden>
-              <span id="matrix-b-label">Ma trận B</span>
-              <textarea id="matrix-b" rows="4" spellcheck="false" aria-describedby="matrix-help matrix-b-error" disabled></textarea>
+            </fieldset>
+
+            <fieldset class="matrix-block" id="matrix-b-container" hidden>
+              <legend id="matrix-b-label">Ma trận B</legend>
+              <div class="matrix-size">
+                <label for="rows-b">Số hàng
+                  <input type="number" id="rows-b" class="size-input" min="1" max="12" value="2" inputmode="numeric">
+                </label>
+                <span class="size-sep" aria-hidden="true">×</span>
+                <label for="cols-b">Số cột
+                  <input type="number" id="cols-b" class="size-input" min="1" max="12" value="2" inputmode="numeric">
+                </label>
+              </div>
+              <div id="matrix-b-grid" class="matrix-grid-container"></div>
               <span id="matrix-b-error" class="field-error" aria-live="polite"></span>
-            </label>
+            </fieldset>
           </div>
+
           <p id="form-error" class="form-error" role="alert" hidden></p>
           <div class="lesson-actions">
             <button class="primary" type="submit">Kiểm tra và tính</button>
